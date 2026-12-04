@@ -109,7 +109,7 @@
   </article>
   <article class="acard reveal" style="--rd:90ms">
    <div class="ahd"><img src="assets/jeb-256.webp" alt="Jeb" width="256" height="256" loading="lazy"><div><h3>Jeb</h3><span class="role">AI Sales Assistant</span></div></div>
-   <p class="one">Keeps our CRM up to date after every recorded meeting, and answers questions about your pipeline.</p>
+   <p class="one">Runs your email and SMS marketing campaigns, helps with back-end marketing and your brand visibility on search engines like Google and Bing, and keeps our CRM up to date.</p>
    <span class="soon">Pricing coming soon</span>
    <div class="acts"><a class="btn btn-teal" href="index.html#store" aria-label="Get started with Jeb">Get started <span class="arr">→</span></a><a class="more" href="agents/jeb-ai-sales-assistant.html">Learn more <span class="arr">→</span></a></div>
   </article>
@@ -251,7 +251,9 @@ function add(t,w){var d=document.createElement('div');d.className='m '+w;d.textC
 function chips(l){var c=document.createElement('div');c.className='chips';l.forEach(function(x){var k=document.createElement('button');k.textContent=x;k.onclick=function(){c.remove();ask(x)};c.appendChild(k)});b.appendChild(c)}
 var R=[[/price|cost|package|tier|much/i,'Starter is $500 a month, Professional is $850, and Premium is $1,750. Each has a $250 setup fee.'],
 [/snapshot|report|audit/i,'The Snapshot Report shows how your business looks online: listings, reviews, social, website and ads. Drop your details in the form near the top and our team will send it over.'],
-[/team|agent|who/i,'Our team has seven specialists: '+NAME+', Piper, Sunny, Reggie, Jeb, Magnus and Wes. Sunny handles social posts and blog articles, and Wes builds websites and reports.'],
+[/email|sms|text campaign|campaign|newsletter|follow-up|nurtur/i,'Jeb runs email and SMS marketing campaigns and helps with back-end marketing like follow-up sequences, list nurturing and re-engagement. He also helps your brand show up on search engines like Google and Bing, and keeps your CRM up to date after recorded sales calls.'],
+[/bing|search engine|brand visibility/i,'Jeb helps your brand show up in regular search engines like Google and Bing. Magnus covers how AI tools like ChatGPT and Perplexity talk about you.'],
+[/team|agent|who/i,'Our team has seven specialists: '+NAME+', Piper, Sunny, Reggie, Jeb, Magnus and Wes. Sunny handles social posts and blog articles, Jeb runs email and SMS campaigns and helps your brand show up on Google and Bing, and Wes builds websites and reports.'],
 [/human|person|call|talk|support/i,'Of course. Leave your name and best number and a strategist will reach out. (In the live site this books a call.)']];
 function ask(q){add(q,'me');setTimeout(function(){var a='Good question! A strategist can answer that on a quick call. Want me to set one up?';R.some(function(r){if(r[0].test(q)){a=r[1];return true}});add(a,'bot');chips(['Meet the team','How much is it?','Talk to a person'])},500)}
 function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');if(!started){started=true;add("Hi, I'm "+NAME+", your chat receptionist. I answer chats and messages around the clock. What can I help with?",'bot');chips(['Meet the team','How much is it?','Get a Snapshot Report'])}i.focus()}
