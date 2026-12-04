@@ -253,7 +253,6 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--rd,0ms)}
 .js .reveal.in{opacity:1;transform:none}
-.js .agent.reveal.in{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
 /* team dropdown */
 .nav .menu{align-items:center}
 .nav .dd{position:relative}
@@ -343,6 +342,122 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .char{transform:translate3d(0,var(--arc),0)!important}
  .chatmock .msg{opacity:1;transform:none}
 }
+/* motion */
+:root{--ease:cubic-bezier(.2,.7,.3,1)}
+/* marquee band */
+.marq{background:#fff;padding:26px 0 70px;overflow:hidden}
+.marq .mh{text-align:center;margin:0 0 18px}.marq .mh .eyebrow{margin:0}
+.mrow{display:flex;overflow:hidden;margin-top:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mtrack{display:flex;flex:none;gap:12px;margin:0;padding:0 12px 0 0;list-style:none;animation:marq 46s linear infinite}
+.mrow.rev .mtrack{animation-duration:54s;animation-direction:reverse}
+.mrow:hover .mtrack{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+.mp{display:flex;align-items:center;gap:10px;white-space:nowrap;background:#fff;border:1.5px solid rgba(18,163,154,.28);border-radius:999px;padding:10px 18px 10px 12px;font:600 .92rem Inter,sans-serif;color:var(--ink);transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.mp svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);flex:none}
+.mp:hover{background:var(--teal-l);border-color:var(--teal);transform:translateY(-2px)}
+/* page progress + header polish */
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--teal),var(--mint));transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+header.site{transition:box-shadow .3s}header.site.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+/* cursor glow (created by JS, fine pointers only) */
+.glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(95,211,203,.36),rgba(18,163,154,.15) 38%,transparent 68%);will-change:transform}
+.glow.on{opacity:1}
+.htext,.stage,.ahg{z-index:1}
+/* typed text caret */
+.caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--teal);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* keyframes */
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes charIn{from{opacity:0;translate:0 46px;scale:.82}to{opacity:1;translate:0 0;scale:1}}
+@keyframes popIn{0%{opacity:0;translate:0 26px;scale:.8}60%{opacity:1;translate:0 -5px;scale:1.04}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-11px) rotate(.8deg)}}
+@keyframes breathe{0%,100%{scale:.94}50%{scale:1.1}}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+@keyframes sweep{from{transform:translateX(-170%) skewX(-18deg)}to{transform:translateX(360%) skewX(-18deg)}}
+@keyframes sweepIdle{0%,72%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(360%) skewX(-18deg)}}
+@keyframes npop{0%{opacity:0;scale:.5;rotate:-14deg}70%{opacity:1;scale:1.12;rotate:3deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ringPing{0%{box-shadow:0 0 0 0 rgba(95,211,203,.55)}100%{box-shadow:0 0 0 14px rgba(95,211,203,0)}}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 rgba(95,211,203,.6)}100%{box-shadow:0 0 0 12px rgba(95,211,203,0)}}
+@keyframes jiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}95%{transform:rotate(-8deg)}98%{transform:rotate(5deg)}}
+@keyframes openDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* transitions kept alive after a reveal finishes (the reveal transition would otherwise swallow hover) */
+.js .reveal.done{transition:opacity .35s,transform .35s var(--ease),box-shadow .35s,border-color .35s,background-color .35s;transition-delay:0s}
+.tilting,.js .reveal.done.tilting{transition:transform .14s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+.js .tl-item.reveal:not(.in){transform:translateX(34px)}
+.js .tl-item.reveal.in.active{transform:translateX(6px)}
+.js .flow li.reveal.in.cur{transform:translateX(6px)}
+.js .bstep.reveal.in.cur{transform:translateY(-3px)}
+.tl-item .tm,.pt .pr{font-variant-numeric:tabular-nums}
+.tl::after{box-shadow:0 0 14px rgba(95,211,203,.65)}
+.steps::before{transform-origin:0 50%}
+.bstep,.flow li{transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.bstep.cur,.flow li.cur{border-color:rgba(18,163,154,.55);box-shadow:0 22px 50px rgba(14,26,43,.11)}
+.ibox,.card .ico,.f .ico,.wt .ico,.ctrlg .ico,.ctrl .ico{transition:transform .35s var(--ease)}
+.card:hover .ibox,.card:hover>.ico,.f:hover .ico,.wt:hover .ico,.ctrlg .c:hover .ico,.ctrl li:hover .ico{transform:rotate(-7deg) scale(1.12)}
+.chans li,.need li,.others a{transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.chans li:hover,.others a:hover{transform:translateY(-3px)}
+.need li:hover{transform:translateX(4px)}
+.matrix tbody tr{transition:background .25s}.matrix tbody tr:hover{background:var(--teal-l)}
+.faq details[open] p{animation:openDown .4s var(--ease)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-teal::after,.btn-navy::after{content:"";position:absolute;top:0;bottom:0;left:0;width:52%;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5) 50%,transparent);transform:translateX(-170%) skewX(-18deg)}
+.btn-navy::after{background:linear-gradient(105deg,transparent,rgba(95,211,203,.4) 50%,transparent)}
+.btn-teal:hover::after,.btn-navy:hover::after{animation:sweep .85s var(--ease)}
+@media (prefers-reduced-motion:no-preference){
+ /* load-in */
+ .js .hero .htext>.eyebrow,.js .hero .htext>h1,.js .hero .htext>.lead,.js .hero .htext>.hbtns,.js .hero .htext>.checks,
+ .js .ahero .txt>*,.js .ahero .wrap:not(.ahg)>*{animation:rise .85s var(--ease) backwards;animation-delay:calc(var(--k,0) * 110ms + 80ms)}
+ .htext>:nth-child(2),.txt>:nth-child(2),.ahero .wrap:not(.ahg)>:nth-child(2){--k:1}
+ .htext>:nth-child(3),.txt>:nth-child(3),.ahero .wrap:not(.ahg)>:nth-child(3){--k:2}
+ .htext>:nth-child(4),.txt>:nth-child(4),.ahero .wrap:not(.ahg)>:nth-child(4){--k:3}
+ .htext>:nth-child(5),.txt>:nth-child(5),.ahero .wrap:not(.ahg)>:nth-child(5){--k:4}
+ .txt>:nth-child(1),.ahero .wrap:not(.ahg)>:nth-child(1){--k:0}
+ .txt>:nth-child(6){--k:5}
+ /* hero lineup: staggered entrance, then a lazy float */
+ .js .char{animation:charIn .9s var(--ease) backwards;animation-delay:calc(var(--i) * 110ms + 350ms)}
+ .char .bob{animation:float calc(5.2s + var(--i) * .35s) ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
+ .char .halo{animation:breathe 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
+ .stage::after{animation:glowPulse 6s ease-in-out infinite}
+ .cluster img{animation-name:float}
+ /* illustration chips pop in, then keep bobbing */
+ .js .chip-ill,.js .fig .chip-ill{animation:popIn .75s var(--ease) 1.1s backwards,bob 7s ease-in-out 1.85s infinite}
+ .js .chip-call,.js .fig .chip-ill.c2{animation:popIn .75s var(--ease) 1.5s backwards,bob 7s ease-in-out -3s infinite}
+ .chip-call img{animation:jiggle 4.5s ease-in-out 3s infinite;transform-origin:50% 60%}
+ /* agent page portrait */
+ .js .fig img.cut{animation:charIn 1s var(--ease) .25s backwards,float 7s ease-in-out 1.25s infinite;translate:calc(var(--mx,0) * 10px) calc(var(--my,0) * 6px);transition:translate .5s var(--ease)}
+ .fig::before{animation:breathe 6s ease-in-out infinite}
+ .cta .fig2 img{animation:float 7.5s ease-in-out infinite}
+ /* chat-bubble logo eyes blink every few seconds */
+ svg.logo circle{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.5s ease-in-out infinite}
+ footer svg.logo circle{animation-duration:7.5s;animation-delay:-2.5s}
+ .brand:hover svg.logo circle{animation:blink .5s ease-in-out}
+ /* ambient button shine, hero primary only */
+ .js .hero .hbtns .btn-teal::after,.js .ahero .hbtns .btn-teal::after{animation:sweepIdle 6.5s ease-in-out 3s infinite}
+ .js .hero .hbtns .btn-teal:hover::after,.js .ahero .hbtns .btn-teal:hover::after{animation:sweep .85s var(--ease)}
+ /* how it works path draws in; numbers pop */
+ .js .steps:not(.live)::before{transform:scaleX(0)}
+ .js .steps.live::before{animation:drawX 1.3s var(--ease) .2s backwards}
+ .js .step.in .n,.js .bstep.in .n{animation:npop .7s var(--ease) backwards;animation-delay:calc(var(--rd,0ms) + 150ms)}
+ .js .bstep.in.cur .n,.flow li.cur::before{animation:ringPing 1.6s ease-out infinite}
+ .flow li::before{transition:transform .35s var(--ease)}.flow li.cur::before{transform:scale(1.1)}
+ /* timeline */
+ .tl-item.active::before{animation:dotPing 1.6s ease-out infinite}
+ .tl-item.active img{animation:ringPing 1.8s ease-out infinite}
+ .tl::after{animation:glowPulse 2.4s ease-in-out infinite}
+ /* chat mock plays as a sequence (JS adds .seq) */
+ .chatmock.seq .msg{opacity:0;transform:translateY(10px) scale(.97);transform-origin:0 100%;transition:opacity .35s,transform .45s var(--ease);transition-delay:0s}
+ .chatmock.seq .msg.me{transform-origin:100% 100%}
+ .chatmock.seq .msg.show{opacity:1;transform:none}
+ .callmock .acts span{transition:transform .25s var(--ease),background .25s}.callmock .acts span:hover{transform:translateY(-2px);background:rgba(18,163,154,.32)}
+}
+@media (prefers-reduced-motion:reduce){
+ .mrow{-webkit-mask-image:none;mask-image:none}
+ .mtrack{flex-wrap:wrap;justify-content:center;animation:none;padding:0 16px}
+ .mtrack[aria-hidden]{display:none}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -405,6 +520,12 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
   </form>
  </div>
 </div></div>
+
+<section class="marq" aria-label="Channels and tools your agents work with">
+ <p class="mh reveal"><span class="eyebrow">Works with</span></p>
+ <div class="mrow"><ul class="mtrack"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Website chat</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone calls</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>Text messages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendar bookings</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span>Review requests</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google Business Profile</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>AI search</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span>WordPress blogs</span></li></ul><ul class="mtrack" aria-hidden="true"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Website chat</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone calls</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>Text messages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendar bookings</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span>Review requests</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google Business Profile</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>AI search</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span>WordPress blogs</span></li></ul></div>
+ <div class="mrow rev"><ul class="mtrack"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Facebook</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Instagram</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>LinkedIn</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>TikTok</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>X</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Google Meet</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Microsoft Teams</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Our CRM</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Monthly reports</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg><span>Approve before it posts</span></li></ul><ul class="mtrack" aria-hidden="true"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Facebook</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Instagram</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>LinkedIn</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>TikTok</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>X</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Google Meet</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Microsoft Teams</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Our CRM</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Monthly reports</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg><span>Approve before it posts</span></li></ul></div>
+</section>
 
 <section class="sec soft" id="team"><div class="wrap">
  <div class="center reveal"><span class="eyebrow">Meet the team</span><h2>Seven specialists. One team. All yours.</h2><p class="lead">Each agent owns one job and shares notes with the others, so nothing falls through the cracks. Tap a card to see what they do.</p></div>
@@ -673,8 +794,14 @@ b.addEventListener('click',function(e){e.stopPropagation();var o=d.classList.tog
 d.addEventListener('keydown',function(e){if(e.key==='Escape'){d.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus()}})});
 document.addEventListener('click',function(e){document.querySelectorAll('.dd.open').forEach(function(d){if(!d.contains(e.target)){d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false')}})})})();
 /* scroll reveal */
-(function(){var els=document.querySelectorAll('.reveal');if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
+(function(){var auto='.need li,.chans li,.ctrl li,.start>div,.others a,.matrix tbody tr';
+document.querySelectorAll(auto).forEach(function(e){e.classList.add('reveal')});
+var els=Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+if(reduce||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in','done')});return}
+ /* stagger siblings that have no hand-set delay */
+els.forEach(function(e){if(e.style.getPropertyValue('--rd'))return;var sib=Array.prototype.filter.call(e.parentNode.children,function(c){return c.classList.contains('reveal')});if(sib.length>1)e.style.setProperty('--rd',(sib.indexOf(e)%6)*90+'ms')});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;var t=x.target;t.classList.add('in');io.unobserve(t);
+ var d=parseFloat(t.style.getPropertyValue('--rd'))||0;setTimeout(function(){t.classList.add('done')},d+850)})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});els.forEach(function(e){io.observe(e)})})();
 /* hero parallax */
 (function(){if(reduce)return;var h=document.getElementById('top'),raf=0,mx=0,my=0;
 h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(set)});
@@ -698,7 +825,60 @@ document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('c
 function upd(){var r=tl.getBoundingClientRect(),vh=window.innerHeight,mid=vh*.55;var p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
  var best=null,bd=1e9;items.forEach(function(it){var b=it.getBoundingClientRect(),c=b.top+b.height/2,d=Math.abs(c-mid);if(d<bd&&b.top<vh&&b.bottom>0){bd=d;best=it}});items.forEach(function(it){it.classList.toggle('active',it===best)})}
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
-if(reduce||!('IntersectionObserver' in window)){cm.classList.add('play')}else{new IntersectionObserver(function(es,o){if(es[0].isIntersecting){cm.classList.add('play');o.disconnect()}},{threshold:.4}).observe(cm)}})();
+if(reduce||!('IntersectionObserver' in window)){cm.classList.add('play')}else{new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(window.__seq)window.__seq(cm);else cm.classList.add('play')}},{threshold:.4}).observe(cm)}})();
+/* motion */
+(function(){var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))},root=document.documentElement;
+var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches,ticking=false;
+ /* scroll progress bar + header shadow */
+var hdr=document.querySelector('header.site');
+function onScroll(){ticking=false;var h=root.scrollHeight-window.innerHeight;root.style.setProperty('--sp',h>0?Math.min(1,window.scrollY/h).toFixed(4):0);if(hdr)hdr.classList.toggle('scrolled',window.scrollY>8)}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+if(reduce)return;
+ /* soft teal glow that eases toward the cursor inside the hero */
+if(fine)$('.hero,.ahero').forEach(function(h){var g=document.createElement('span');g.className='glow';g.setAttribute('aria-hidden','true');h.insertBefore(g,h.firstChild);
+ var tx=0,ty=0,x=0,y=0,on=false,raf=0;
+ function loop(){x+=(tx-x)*.11;y+=(ty-y)*.11;g.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';raf=(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0}
+ h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!on){on=true;x=tx;y=ty;g.classList.add('on')}if(!raf)raf=requestAnimationFrame(loop)});
+ h.addEventListener('pointerleave',function(){on=false;g.classList.remove('on')})});
+ /* agent-page portrait leans slightly toward the cursor (home hero already has its own parallax) */
+if(fine)$('.ahero').forEach(function(h){var raf=0,mx=0,my=0;function set(){raf=0;h.style.setProperty('--mx',mx.toFixed(3));h.style.setProperty('--my',my.toFixed(3))}
+ h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;if(!raf)raf=requestAnimationFrame(set)});
+ h.addEventListener('pointerleave',function(){mx=0;my=0;if(!raf)raf=requestAnimationFrame(set)})});
+ /* gentle 3D tilt + lift on hover */
+function tilt(el,max,lift){var raf=0,ev=null;
+ el.addEventListener('pointerenter',function(){el.classList.add('tilting')});
+ el.addEventListener('pointermove',function(e){if(el.classList.contains('flipped'))return;ev=e;if(!raf)raf=requestAnimationFrame(function(){raf=0;var r=el.getBoundingClientRect(),px=(ev.clientX-r.left)/r.width-.5,py=(ev.clientY-r.top)/r.height-.5;
+  el.style.transform='perspective(900px) rotateX('+(-py*max).toFixed(2)+'deg) rotateY('+(px*max).toFixed(2)+'deg) translateY(-'+lift+'px)'})});
+ el.addEventListener('pointerleave',function(){el.classList.remove('tilting');el.style.transform=''})}
+if(fine){$('#team .agent').forEach(function(e){tilt(e,8,8)});$('.pt').forEach(function(e){tilt(e,5,6)});
+ $('.card,.f,.wt,.ctrlg .c,.step').forEach(function(e){tilt(e,5,4)})}
+ /* count-up for the real package prices (set to 0 only when it starts) */
+if('IntersectionObserver' in window){var cio=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;cio.unobserve(x.target);count(x.target)})},{threshold:.6});
+ $('.pt .pr,.pt .meta').forEach(function(el){cio.observe(el)})}
+function count(el){var t=el.firstChild;if(!t||t.nodeType!==3)return;var m=t.nodeValue.match(/^(\D*)([\d,]+)(.*)$/);if(!m)return;var end=parseInt(m[2].replace(/,/g,''),10),comma=m[2].indexOf(',')>-1,t0=0;
+ (function f(n){if(!t0)t0=n;var p=Math.min(1,(n-t0)/1100),v=Math.round(end*(1-Math.pow(1-p,3)));t.nodeValue=m[1]+(comma?v.toLocaleString('en-US'):v)+m[3];if(p<1)requestAnimationFrame(f)})(performance.now())}
+ /* path line draws when the steps scroll into view */
+if('IntersectionObserver' in window){var sio=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('live');sio.unobserve(x.target)}})},{threshold:.25});$('.steps').forEach(function(s){sio.observe(s)})}
+ /* highlight the step nearest the middle of the screen */
+var spy=$('.bstep,.flow li'),sraf=0;
+if(spy.length){var upd=function(){sraf=0;var mid=window.innerHeight*.5,best=null,bd=1e9;spy.forEach(function(s){var b=s.getBoundingClientRect();if(b.bottom<0||b.top>window.innerHeight)return;var d=Math.abs(b.top+b.height/2-mid);if(d<bd){bd=d;best=s}});spy.forEach(function(s){s.classList.toggle('cur',s===best)})};
+ window.addEventListener('scroll',function(){if(!sraf)sraf=requestAnimationFrame(upd)},{passive:true});upd()}
+ /* typed text in the illustration chips */
+function typeNode(el,node,text,cb){var i=0;el.classList.add('caret');node.nodeValue='';(function step(){i++;node.nodeValue=text.slice(0,i);if(i<text.length)setTimeout(step,28+Math.random()*26);else{setTimeout(function(){el.classList.remove('caret')},900);if(cb)cb()}})()}
+if(!window.__still)$('.chip-ill').forEach(function(chip,k){var box=chip.querySelector('div'),node=box&&box.lastChild;if(!node||node.nodeType!==3||node.nodeValue.length<10)return;
+ var first=node.nodeValue,lines=chip.classList.contains('chip-chat')?[first,'“I can book that for you.”','“Want a text confirmation?”']:[first],n=0;
+ var h=box.offsetHeight;if(h)box.style.minHeight=h+'px';node.nodeValue='';
+ function play(){typeNode(box,node,lines[n],function(){if(lines.length>1)setTimeout(function(){n=(n+1)%lines.length;play()},2600)})}
+ setTimeout(play,1900+k*500)});
+ /* chat illustration: messages arrive one by one, with a typing bubble before each reply */
+window.__seq=function(cm){if(window.__still){cm.classList.add('play');return}var bd=cm.querySelector('.bd'),ms=$('.msg',cm),typ=cm.querySelector('.typing'),i=0;
+ ms.forEach(function(m){m._t=m.textContent;m.style.minHeight=m.offsetHeight+'px';m.textContent=''});cm.classList.add('seq');if(typ)typ.style.display='none';
+ function next(){if(i>=ms.length){if(typ){bd.appendChild(typ);typ.style.display='inline-flex'}return}
+  var m=ms[i++],bot=m.classList.contains('bot');
+  function say(){if(typ)typ.style.display='none';m.classList.add('show');var j=0;m.classList.add('caret');(function s(){j+=2;m.textContent=m._t.slice(0,j);if(j<m._t.length)setTimeout(s,22);else{m.classList.remove('caret');setTimeout(next,bot?900:500)}})()}
+  if(bot&&typ){bd.insertBefore(typ,m);typ.style.display='inline-flex';setTimeout(say,900)}else setTimeout(say,300)}
+ setTimeout(next,250)};
+})();
 /* demo chat widget */
 (function(){var fab=document.getElementById('chatFab'),box=document.getElementById('chat'),b=document.getElementById('chatB'),i=document.getElementById('chatI'),started=false;
 function add(t,w){var d=document.createElement('div');d.className='m '+w;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}

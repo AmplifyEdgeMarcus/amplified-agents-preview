@@ -242,7 +242,6 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 /* reveal */
 .js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1);transition-delay:var(--rd,0ms)}
 .js .reveal.in{opacity:1;transform:none}
-.js .agent.reveal.in{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
 /* team dropdown */
 .nav .menu{align-items:center}
 .nav .dd{position:relative}
@@ -331,6 +330,122 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .js .reveal{opacity:1;transform:none}
  .char{transform:translate3d(0,var(--arc),0)!important}
  .chatmock .msg{opacity:1;transform:none}
+}
+/* motion */
+:root{--ease:cubic-bezier(.2,.7,.3,1)}
+/* marquee band */
+.marq{background:#fff;padding:26px 0 70px;overflow:hidden}
+.marq .mh{text-align:center;margin:0 0 18px}.marq .mh .eyebrow{margin:0}
+.mrow{display:flex;overflow:hidden;margin-top:12px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.mtrack{display:flex;flex:none;gap:12px;margin:0;padding:0 12px 0 0;list-style:none;animation:marq 46s linear infinite}
+.mrow.rev .mtrack{animation-duration:54s;animation-direction:reverse}
+.mrow:hover .mtrack{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-100%)}}
+.mp{display:flex;align-items:center;gap:10px;white-space:nowrap;background:#fff;border:1.5px solid rgba(18,163,154,.28);border-radius:999px;padding:10px 18px 10px 12px;font:600 .92rem Inter,sans-serif;color:var(--ink);transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.mp svg{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);flex:none}
+.mp:hover{background:var(--teal-l);border-color:var(--teal);transform:translateY(-2px)}
+/* page progress + header polish */
+header.site::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--teal),var(--mint));transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+header.site{transition:box-shadow .3s}header.site.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.28)}
+/* cursor glow (created by JS, fine pointers only) */
+.glow{position:absolute;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .5s;background:radial-gradient(circle,rgba(95,211,203,.36),rgba(18,163,154,.15) 38%,transparent 68%);will-change:transform}
+.glow.on{opacity:1}
+.htext,.stage,.ahg{z-index:1}
+/* typed text caret */
+.caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--teal);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+/* keyframes */
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes charIn{from{opacity:0;translate:0 46px;scale:.82}to{opacity:1;translate:0 0;scale:1}}
+@keyframes popIn{0%{opacity:0;translate:0 26px;scale:.8}60%{opacity:1;translate:0 -5px;scale:1.04}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-11px) rotate(.8deg)}}
+@keyframes breathe{0%,100%{scale:.94}50%{scale:1.1}}
+@keyframes glowPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+@keyframes sweep{from{transform:translateX(-170%) skewX(-18deg)}to{transform:translateX(360%) skewX(-18deg)}}
+@keyframes sweepIdle{0%,72%{transform:translateX(-170%) skewX(-18deg)}100%{transform:translateX(360%) skewX(-18deg)}}
+@keyframes npop{0%{opacity:0;scale:.5;rotate:-14deg}70%{opacity:1;scale:1.12;rotate:3deg}100%{opacity:1;scale:1;rotate:0deg}}
+@keyframes drawX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ringPing{0%{box-shadow:0 0 0 0 rgba(95,211,203,.55)}100%{box-shadow:0 0 0 14px rgba(95,211,203,0)}}
+@keyframes dotPing{0%{box-shadow:0 0 0 0 rgba(95,211,203,.6)}100%{box-shadow:0 0 0 12px rgba(95,211,203,0)}}
+@keyframes jiggle{0%,86%,100%{transform:rotate(0)}89%{transform:rotate(-14deg)}92%{transform:rotate(12deg)}95%{transform:rotate(-8deg)}98%{transform:rotate(5deg)}}
+@keyframes openDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* transitions kept alive after a reveal finishes (the reveal transition would otherwise swallow hover) */
+.js .reveal.done{transition:opacity .35s,transform .35s var(--ease),box-shadow .35s,border-color .35s,background-color .35s;transition-delay:0s}
+.tilting,.js .reveal.done.tilting{transition:transform .14s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+.js .tl-item.reveal:not(.in){transform:translateX(34px)}
+.js .tl-item.reveal.in.active{transform:translateX(6px)}
+.js .flow li.reveal.in.cur{transform:translateX(6px)}
+.js .bstep.reveal.in.cur{transform:translateY(-3px)}
+.tl-item .tm,.pt .pr{font-variant-numeric:tabular-nums}
+.tl::after{box-shadow:0 0 14px rgba(95,211,203,.65)}
+.steps::before{transform-origin:0 50%}
+.bstep,.flow li{transition:border-color .4s,box-shadow .4s,transform .4s var(--ease)}
+.bstep.cur,.flow li.cur{border-color:rgba(18,163,154,.55);box-shadow:0 22px 50px rgba(14,26,43,.11)}
+.ibox,.card .ico,.f .ico,.wt .ico,.ctrlg .ico,.ctrl .ico{transition:transform .35s var(--ease)}
+.card:hover .ibox,.card:hover>.ico,.f:hover .ico,.wt:hover .ico,.ctrlg .c:hover .ico,.ctrl li:hover .ico{transform:rotate(-7deg) scale(1.12)}
+.chans li,.need li,.others a{transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.chans li:hover,.others a:hover{transform:translateY(-3px)}
+.need li:hover{transform:translateX(4px)}
+.matrix tbody tr{transition:background .25s}.matrix tbody tr:hover{background:var(--teal-l)}
+.faq details[open] p{animation:openDown .4s var(--ease)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn-teal::after,.btn-navy::after{content:"";position:absolute;top:0;bottom:0;left:0;width:52%;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.5) 50%,transparent);transform:translateX(-170%) skewX(-18deg)}
+.btn-navy::after{background:linear-gradient(105deg,transparent,rgba(95,211,203,.4) 50%,transparent)}
+.btn-teal:hover::after,.btn-navy:hover::after{animation:sweep .85s var(--ease)}
+@media (prefers-reduced-motion:no-preference){
+ /* load-in */
+ .js .hero .htext>.eyebrow,.js .hero .htext>h1,.js .hero .htext>.lead,.js .hero .htext>.hbtns,.js .hero .htext>.checks,
+ .js .ahero .txt>*,.js .ahero .wrap:not(.ahg)>*{animation:rise .85s var(--ease) backwards;animation-delay:calc(var(--k,0) * 110ms + 80ms)}
+ .htext>:nth-child(2),.txt>:nth-child(2),.ahero .wrap:not(.ahg)>:nth-child(2){--k:1}
+ .htext>:nth-child(3),.txt>:nth-child(3),.ahero .wrap:not(.ahg)>:nth-child(3){--k:2}
+ .htext>:nth-child(4),.txt>:nth-child(4),.ahero .wrap:not(.ahg)>:nth-child(4){--k:3}
+ .htext>:nth-child(5),.txt>:nth-child(5),.ahero .wrap:not(.ahg)>:nth-child(5){--k:4}
+ .txt>:nth-child(1),.ahero .wrap:not(.ahg)>:nth-child(1){--k:0}
+ .txt>:nth-child(6){--k:5}
+ /* hero lineup: staggered entrance, then a lazy float */
+ .js .char{animation:charIn .9s var(--ease) backwards;animation-delay:calc(var(--i) * 110ms + 350ms)}
+ .char .bob{animation:float calc(5.2s + var(--i) * .35s) ease-in-out infinite;animation-delay:calc(var(--i) * -.9s)}
+ .char .halo{animation:breathe 5s ease-in-out infinite;animation-delay:calc(var(--i) * -.6s)}
+ .stage::after{animation:glowPulse 6s ease-in-out infinite}
+ .cluster img{animation-name:float}
+ /* illustration chips pop in, then keep bobbing */
+ .js .chip-ill,.js .fig .chip-ill{animation:popIn .75s var(--ease) 1.1s backwards,bob 7s ease-in-out 1.85s infinite}
+ .js .chip-call,.js .fig .chip-ill.c2{animation:popIn .75s var(--ease) 1.5s backwards,bob 7s ease-in-out -3s infinite}
+ .chip-call img{animation:jiggle 4.5s ease-in-out 3s infinite;transform-origin:50% 60%}
+ /* agent page portrait */
+ .js .fig img.cut{animation:charIn 1s var(--ease) .25s backwards,float 7s ease-in-out 1.25s infinite;translate:calc(var(--mx,0) * 10px) calc(var(--my,0) * 6px);transition:translate .5s var(--ease)}
+ .fig::before{animation:breathe 6s ease-in-out infinite}
+ .cta .fig2 img{animation:float 7.5s ease-in-out infinite}
+ /* chat-bubble logo eyes blink every few seconds */
+ svg.logo circle{transform-box:fill-box;transform-origin:50% 50%;animation:blink 5.5s ease-in-out infinite}
+ footer svg.logo circle{animation-duration:7.5s;animation-delay:-2.5s}
+ .brand:hover svg.logo circle{animation:blink .5s ease-in-out}
+ /* ambient button shine, hero primary only */
+ .js .hero .hbtns .btn-teal::after,.js .ahero .hbtns .btn-teal::after{animation:sweepIdle 6.5s ease-in-out 3s infinite}
+ .js .hero .hbtns .btn-teal:hover::after,.js .ahero .hbtns .btn-teal:hover::after{animation:sweep .85s var(--ease)}
+ /* how it works path draws in; numbers pop */
+ .js .steps:not(.live)::before{transform:scaleX(0)}
+ .js .steps.live::before{animation:drawX 1.3s var(--ease) .2s backwards}
+ .js .step.in .n,.js .bstep.in .n{animation:npop .7s var(--ease) backwards;animation-delay:calc(var(--rd,0ms) + 150ms)}
+ .js .bstep.in.cur .n,.flow li.cur::before{animation:ringPing 1.6s ease-out infinite}
+ .flow li::before{transition:transform .35s var(--ease)}.flow li.cur::before{transform:scale(1.1)}
+ /* timeline */
+ .tl-item.active::before{animation:dotPing 1.6s ease-out infinite}
+ .tl-item.active img{animation:ringPing 1.8s ease-out infinite}
+ .tl::after{animation:glowPulse 2.4s ease-in-out infinite}
+ /* chat mock plays as a sequence (JS adds .seq) */
+ .chatmock.seq .msg{opacity:0;transform:translateY(10px) scale(.97);transform-origin:0 100%;transition:opacity .35s,transform .45s var(--ease);transition-delay:0s}
+ .chatmock.seq .msg.me{transform-origin:100% 100%}
+ .chatmock.seq .msg.show{opacity:1;transform:none}
+ .callmock .acts span{transition:transform .25s var(--ease),background .25s}.callmock .acts span:hover{transform:translateY(-2px);background:rgba(18,163,154,.32)}
+}
+@media (prefers-reduced-motion:reduce){
+ .mrow{-webkit-mask-image:none;mask-image:none}
+ .mtrack{flex-wrap:wrap;justify-content:center;animation:none;padding:0 16px}
+ .mtrack[aria-hidden]{display:none}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
 /* ===== multi-page additions ===== */
