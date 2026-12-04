@@ -1,5 +1,5 @@
-# Amplified Agents site mockup (preview)
+# Amplified Agents website (preview)
 
-A shareable design preview of the Amplified Agents website. This is a mockup, not the live site.
+Static preview of the Amplified Agents website, served at www.amplifiedagents.ai.
 
 Search engines are asked not to index it (`robots.txt` and a `noindex, nofollow` meta tag on every page).
