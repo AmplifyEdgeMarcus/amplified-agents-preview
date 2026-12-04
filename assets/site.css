@@ -331,6 +331,10 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .char{transform:translate3d(0,var(--arc),0)!important}
  .chatmock .msg{opacity:1;transform:none}
 }
+.pt-go{margin-top:auto;padding-top:18px;font:800 .92rem Inter,sans-serif;color:var(--teal-d);display:inline-flex;gap:6px;align-items:center}
+.pt-go .arr{transition:transform .2s}.pt:hover .pt-go .arr{transform:translateX(5px)}
+.pt.hot .pt-go{color:var(--mint)}
+.pt>p:nth-last-child(2):not(.pr){margin-bottom:0}
 /* store */
 .store{background:linear-gradient(180deg,#fff 0,var(--teal-l) 100%);scroll-margin-top:70px}
 .store .center .lead a{color:var(--teal-d);font-weight:700}
