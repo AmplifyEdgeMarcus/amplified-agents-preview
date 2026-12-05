@@ -678,6 +678,24 @@ main section[id]{scroll-margin-top:86px}
 .matrix td:first-child a:hover{color:var(--teal-d)}
 .matrix img{width:36px;height:36px;border-radius:50%;background:#F3F4F6}
 .matrix small{display:block;color:var(--muted);font-weight:500}
+@media (max-width:760px){
+ /* agent table becomes one stacked card per agent; desktop table unchanged */
+ .matrix-wrap{overflow:visible}
+ .matrix,.matrix tbody,.matrix tr,.matrix td{display:block;width:100%;box-sizing:border-box}
+ .matrix{border:0;border-radius:0;background:transparent;overflow:visible}
+ .matrix thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .matrix tbody{display:grid;gap:14px}
+ .matrix tbody tr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+ .matrix td{padding:0;border:0}
+ .matrix tr:last-child td{border-bottom:0}
+ .matrix td:first-child{white-space:normal}
+ .matrix td:first-child a{align-items:center;gap:12px;font-size:1.02rem}
+ .matrix td:first-child span{min-width:0;overflow-wrap:anywhere}
+ .matrix img{width:46px;height:46px;flex:none}
+ .matrix td[data-label]{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+ .matrix td[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;font:800 .7rem Montserrat,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-d)}
+ #where:has(.matrix){padding-bottom:120px} /* room so the last card scrolls clear of the floating chat button */
+}
 @media (max-width:1024px){.parts{grid-template-columns:repeat(3,1fr)}.feat{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
  .ahg,.two{grid-template-columns:1fr}.ahg{min-height:0}.ahg .txt{padding-bottom:0}.fig{height:auto;margin-top:8px}.fig .chip-ill{display:none}.fig img.cut{width:min(340px,80%)}
