@@ -5,9 +5,8 @@
 # domain). www.amplifiedagents.ai already 301s to that apex in domain settings,
 # so there is no host redirect here. CNAME stays for GitHub Pages.
 #
-# Indexing stays off:
-#   robots.txt  →  Disallow: /
-#   every page  →  <meta name="robots" content="noindex, nofollow">
+# Indexing is on. /thank-you keeps a noindex meta and is omitted from
+# sitemap.xml. robots.txt allows crawling and points at the sitemap.
 
 [build]
   publish = "."
@@ -25,7 +24,7 @@
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     X-XSS-Protection = "0"
-    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; manifest-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://cdn.apigateway.co https://*.googleusercontent.com; media-src 'self' https://cdn.apigateway.co; font-src 'self' https://fonts.gstatic.com data: https://cdn.apigateway.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.apigateway.co; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://cdn.apigateway.co; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://firestore.googleapis.com https://*.apigateway.co; frame-src 'self' blob:"
 
 # Retired URLs. The HTML files stay so GitHub Pages can keep its meta refresh.
 # force = true so Netlify sends a real 301 even though those files exist.
@@ -34,13 +33,13 @@
 
 [[redirects]]
   from = "/pricing"
-  to = "/"
+  to = "/packages"
   status = 301
   force = true
 
 [[redirects]]
   from = "/pricing.html"
-  to = "/"
+  to = "/packages"
   status = 301
   force = true
 
@@ -132,6 +131,12 @@
 [[redirects]]
   from = "/thank-you.html"
   to = "/thank-you"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/packages.html"
+  to = "/packages"
   status = 301
   force = true
 
