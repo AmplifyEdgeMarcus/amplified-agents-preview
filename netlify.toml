@@ -1,0 +1,86 @@
+# No-build static site. GitHub Pages serves this repo today; Netlify
+# publishes the same files when DNS moves. CNAME stays for GitHub Pages.
+#
+# Indexing stays off until that move:
+#   robots.txt  →  Disallow: /
+#   every page  →  <meta name="robots" content="noindex, nofollow">
+
+[build]
+  publish = "."
+  command = ""
+
+[build.processing]
+  skip_processing = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-XSS-Protection = "0"
+    Content-Security-Policy = "default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; frame-ancestors 'none'; img-src 'self' data:; media-src 'self'; font-src 'self' https://fonts.gstatic.com data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'self' 'unsafe-inline'; connect-src 'self'"
+
+# Retired URLs. The HTML files stay so GitHub Pages can keep its meta refresh.
+# force = true so Netlify sends a real 301 even though those files exist.
+[[redirects]]
+  from = "/pricing"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pricing.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/what-you-get"
+  to = "/agents/wes-website-report-builder.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/what-you-get.html"
+  to = "/agents/wes-website-report-builder.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/penn-blogger"
+  to = "/agents/sunny-social-media-content-manager.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/penn-blogger.html"
+  to = "/agents/sunny-social-media-content-manager.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/magnus-ai-search-specialist"
+  to = "/agents/magnus-brand-visibility-specialist.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/magnus-ai-search-specialist.html"
+  to = "/agents/magnus-brand-visibility-specialist.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/sunny-social-media-manager"
+  to = "/agents/sunny-social-media-content-manager.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/sunny-social-media-manager.html"
+  to = "/agents/sunny-social-media-content-manager.html"
+  status = 301
+  force = true
