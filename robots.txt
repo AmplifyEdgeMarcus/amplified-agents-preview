@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /
 
-Sitemap: https://www.amplifiedagents.ai/sitemap.xml
+Sitemap: https://amplifiedagents.ai/sitemap.xml

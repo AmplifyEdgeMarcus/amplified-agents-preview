@@ -1,7 +1,11 @@
-# No-build static site. GitHub Pages serves this repo today; Netlify
-# publishes the same files when DNS moves. CNAME stays for GitHub Pages.
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# No-build static site. Netlify publishes this folder as-is.
+# Canonical host is the apex https://amplifiedagents.ai (the Netlify primary
+# domain). www.amplifiedagents.ai already 301s to that apex in domain settings,
+# so there is no host redirect here. CNAME stays for GitHub Pages.
 #
-# Indexing stays off until that move:
+# Indexing stays off:
 #   robots.txt  →  Disallow: /
 #   every page  →  <meta name="robots" content="noindex, nofollow">
 
@@ -25,6 +29,9 @@
 
 # Retired URLs. The HTML files stay so GitHub Pages can keep its meta refresh.
 # force = true so Netlify sends a real 301 even though those files exist.
+# Targets are the extensionless path of the page they already forwarded to,
+# so the address bar does not stop on a *.html URL.
+
 [[redirects]]
   from = "/pricing"
   to = "/"
@@ -39,48 +46,133 @@
 
 [[redirects]]
   from = "/what-you-get"
-  to = "/agents/wes-website-report-builder.html"
+  to = "/agents/wes-website-report-builder"
   status = 301
   force = true
 
 [[redirects]]
   from = "/what-you-get.html"
-  to = "/agents/wes-website-report-builder.html"
+  to = "/agents/wes-website-report-builder"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/penn-blogger"
-  to = "/agents/sunny-social-media-content-manager.html"
+  to = "/agents/sunny-social-media-content-manager"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/penn-blogger.html"
-  to = "/agents/sunny-social-media-content-manager.html"
+  to = "/agents/sunny-social-media-content-manager"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/magnus-ai-search-specialist"
-  to = "/agents/magnus-brand-visibility-specialist.html"
+  to = "/agents/magnus-brand-visibility-specialist"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/magnus-ai-search-specialist.html"
-  to = "/agents/magnus-brand-visibility-specialist.html"
+  to = "/agents/magnus-brand-visibility-specialist"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/sunny-social-media-manager"
-  to = "/agents/sunny-social-media-content-manager.html"
+  to = "/agents/sunny-social-media-content-manager"
   status = 301
   force = true
 
 [[redirects]]
   from = "/agents/sunny-social-media-manager.html"
-  to = "/agents/sunny-social-media-content-manager.html"
+  to = "/agents/sunny-social-media-content-manager"
+  status = 301
+  force = true
+
+# Clean URLs. Pretty URLs already serves /page from page.html (and / from
+# index.html). These rules match only the literal *.html request. They do not
+# match /page, and nothing rewrites /page back to /page.html, so a request for
+# the clean path is not sent through the rule again.
+# force is required because the .html file exists; without it Netlify serves
+# the file and the redirect never runs.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/how-it-works.html"
+  to = "/how-it-works"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/terms"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sitemap.html"
+  to = "/sitemap"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/callie-chat-receptionist.html"
+  to = "/agents/callie-chat-receptionist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/piper-voice-receptionist.html"
+  to = "/agents/piper-voice-receptionist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/sunny-social-media-content-manager.html"
+  to = "/agents/sunny-social-media-content-manager"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/reggie-reputation-specialist.html"
+  to = "/agents/reggie-reputation-specialist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/jeb-ai-sales-assistant.html"
+  to = "/agents/jeb-ai-sales-assistant"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/magnus-brand-visibility-specialist.html"
+  to = "/agents/magnus-brand-visibility-specialist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/agents/wes-website-report-builder.html"
+  to = "/agents/wes-website-report-builder"
   status = 301
   force = true
