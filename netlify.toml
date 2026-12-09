@@ -141,6 +141,12 @@
   force = true
 
 [[redirects]]
+  from = "/time-savings-calculator.html"
+  to = "/time-savings-calculator"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/agents/callie-chat-receptionist.html"
   to = "/agents/callie-chat-receptionist"
   status = 301
