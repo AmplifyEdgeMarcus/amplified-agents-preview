@@ -751,3 +751,40 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .legal .sms-pledge{background:var(--teal-l);border:1px solid rgba(18,163,154,.3);border-radius:14px;padding:14px 16px}
 .legal li .path{display:block;font-weight:500;color:var(--muted);font-size:.88rem;margin-top:2px}
 @media (max-width:900px){.legalg{grid-template-columns:1fr;gap:28px}.legal-toc{position:relative;top:0}}
+
+/* time savings calculator */
+#calculator{scroll-margin-top:calc(var(--header-h) + 16px)}
+.calc.ts-calc{grid-template-columns:minmax(0,1.35fr) minmax(260px,.82fr)}
+.ts-calc fieldset{border:0;margin:0;padding:0;min-width:0}
+.ts-calc legend{font:800 .76rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);padding:14px 0 2px}
+.ts-note{color:var(--muted);font-size:.92rem;margin:0 0 16px}
+.ts-wage{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ts-wage label{font-weight:700;font-size:.95rem}
+.ts-wage .calc-field{width:148px;flex:0 0 auto}
+.ts-wage .ts-per{color:var(--muted);font-size:.9rem;font-weight:600}
+.ts-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,240px);gap:10px 16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
+.ts-row:first-of-type{border-top:0}
+.ts-who{display:flex;gap:12px;align-items:center;min-width:0}
+.ts-who img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#F3F4F6;flex:none;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(18,163,154,.4)}
+.ts-who label{display:block;font-weight:700;font-size:.95rem;line-height:1.3;color:var(--ink);cursor:pointer}
+.ts-who small{display:block;margin-top:2px;font-weight:600;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.ts-who small a{font-weight:700}
+.ts-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:10px;align-items:center;min-width:0}
+.ts-ctrl>*{min-width:0}
+.ts-ctrl input[type=range]{width:100%;max-width:100%;height:44px;margin:0;accent-color:#0C7F78;cursor:pointer;background:transparent}
+.ts-num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;min-height:44px}
+.ts-num:focus-within{border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,163,154,.15)}
+.ts-num input{border:0;outline:0;width:100%;min-width:0;font:600 16px Inter,sans-serif;padding:10px 2px 10px 10px;background:transparent;color:var(--ink)}
+.ts-num span{padding-right:8px;color:var(--muted);font-size:.75rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.ts-calc .calc-out{max-height:calc(100vh - 110px);overflow:auto}
+@media (max-width:900px){
+ .calc.ts-calc{grid-template-columns:1fr}
+ .ts-calc .calc-out{max-height:none;overflow:visible;position:static}
+}
+.ts-reset{margin-top:6px;background:none;border:0;padding:12px 0;color:var(--teal-d);font:700 .92rem Inter,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ts-foot{margin:18px 0 0;max-width:760px;font-size:.85rem;color:var(--muted);line-height:1.5}
+.ts-calc .calc-tile b, .ts-calc output{font-variant-numeric:tabular-nums}
+.ts-calc output{font:inherit;color:inherit}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:1100px){.ts-row{grid-template-columns:1fr;gap:8px}}
+@media (max-width:420px){.ts-ctrl{grid-template-columns:1fr}.ts-num{max-width:160px}}
