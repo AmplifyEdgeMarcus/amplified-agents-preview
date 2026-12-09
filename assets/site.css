@@ -258,6 +258,10 @@ footer h4{color:#fff;font-size:.95rem;margin:0 0 14px}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .fcontact{margin-top:18px!important;gap:10px!important}.fcontact a,.fcontact .floc{display:inline-flex;align-items:center;gap:10px;font-weight:600}.fcontact svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(18,163,154,.16);color:var(--mint);flex:none;transition:background .2s}.fcontact a:hover svg{background:rgba(18,163,154,.32)}
+.fsocial{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.fsocial a{display:inline-flex;color:#C5D2E0;line-height:0}
+.fsocial a:hover{color:#12A39A}
+.fsocial svg{width:20px;height:20px;display:block}
 .sister{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);margin-top:44px;padding-top:22px}
 .sister .ae{display:inline-flex;align-items:center;gap:10px}
 /* chat widget */
