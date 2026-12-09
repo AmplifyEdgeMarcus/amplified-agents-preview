@@ -588,6 +588,9 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .vframe>*{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vcap{margin:12px 4px 0;font-weight:700;font-family:Montserrat,sans-serif;font-size:1rem}
 .vcap small{display:block;font:500 .88rem Inter,sans-serif;color:var(--muted);margin-top:3px}
+.vstage{max-width:920px;margin:32px auto 0}
+.vstage .vcap{text-align:center}
+.vstage + .team{margin-top:52px}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:44px}
 .scard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .scard:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(14,26,43,.12)}
@@ -690,7 +693,10 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .save-stats li:first-child{border-top:0;padding-top:2px}
 .save-stats b{font:800 1.65rem Montserrat,sans-serif;letter-spacing:-.03em;color:#fff;line-height:1.05}
 .save-stats span{color:#C5D4E2;font-size:.92rem;font-weight:600}
-@media (max-width:800px){.saveband{padding:48px 0}.savegrid{grid-template-columns:1fr;gap:22px}.save-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.save-stats li{border-top:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 10px}.save-stats b{font-size:1.25rem}}
+.save-watch{max-width:920px;margin:40px auto 0}
+.saveband .save-watch .vcap{color:#fff;text-align:center}
+.saveband .save-watch .vcap small{color:#C5D4E2}
+@media (max-width:800px){.saveband{padding:48px 0}.savegrid{grid-template-columns:1fr;gap:22px}.save-watch{margin-top:28px}.save-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.save-stats li{border-top:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 10px}.save-stats b{font-size:1.25rem}}
 @media (max-width:420px){.save-stats{grid-template-columns:1fr}.save-stats b{font-size:1.45rem}}
 
 </style>
@@ -781,6 +787,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 
 <section class="sec soft" id="team"><div class="wrap">
  <div class="center reveal"><span class="eyebrow">Meet the team</span><h2>Seven specialists. One team. All yours.</h2><p class="lead">Each agent owns one job and shares notes with the others, so nothing falls through the cracks. Tap a card to see what they do.</p></div>
+ <div class="vstage reveal"><div class="vframe"><video controls preload="none" playsinline poster="assets/video/team-overview-poster.jpg" aria-label="Meet the Amplified Agents team"><source src="assets/video/team-overview.mp4" type="video/mp4">Your browser can&#39;t play this video.</video></div><p class="vcap">Meet the Amplified Agents team<small>All seven specialists, and why they work as one team.</small></p></div>
  <div class="team">
 <article class="agent reveal" style="--rd:0ms" tabindex="0" data-agent="chat" aria-expanded="false" aria-label="Callie, Chat Receptionist. Press Enter to see what Callie does.">
  <div class="inner">
@@ -928,7 +935,8 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 </div></section>
 
 <section class="saveband" id="savings">
- <div class="wrap savegrid">
+ <div class="wrap">
+  <div class="savegrid">
   <div class="reveal">
    <span class="eyebrow">Example</span>
    <h2>How much time could your AI team give back?</h2>
@@ -943,6 +951,11 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
     <li><b>about 65 hrs</b><span>a month</span></li>
     <li><b>about $3,248</b><span>a month at $50/hr</span></li>
    </ul>
+  </div>
+  </div>
+  <div class="save-watch reveal">
+   <div class="vframe"><video controls preload="none" playsinline poster="assets/video/time-savings-whiteboard-poster.jpg" aria-label="Whiteboard explainer of time and money an Amplified Agents team can give back"><source src="assets/video/time-savings-whiteboard.mp4" type="video/mp4">Your browser can&#39;t play this video.</video></div>
+   <p class="vcap">The same example, on a whiteboard<small>About two minutes, including how Wes builds a website. Then try your own numbers.</small></p>
   </div>
  </div>
 </section>

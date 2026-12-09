@@ -544,6 +544,9 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .vframe>*{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 .vcap{margin:12px 4px 0;font-weight:700;font-family:Montserrat,sans-serif;font-size:1rem}
 .vcap small{display:block;font:500 .88rem Inter,sans-serif;color:var(--muted);margin-top:3px}
+.vstage{max-width:920px;margin:32px auto 0}
+.vstage .vcap{text-align:center}
+.shead + .vstage{margin-top:0}
 .sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-top:44px}
 .scard{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .scard:hover{transform:translateY(-5px);box-shadow:0 22px 48px rgba(14,26,43,.12)}
