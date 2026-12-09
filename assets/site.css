@@ -288,13 +288,14 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .js .reveal.in{opacity:1;transform:none}
 .js main[id].reveal,.js main [id].reveal{scroll-margin-top:calc(var(--header-h) + 20px + var(--reveal-y))}
 /* team dropdown */
-.nav .menu{align-items:center}
+.nav .menu{align-items:center;flex-wrap:nowrap}
+.nav .menu>li{flex:none}
 .nav .menu a,.nav .menu .dd-btn{white-space:nowrap}
-@media (min-width:901px) and (max-width:1180px){.nav .menu{gap:2px}.nav .menu>li>a,.nav .menu .dd-btn{padding-left:8px;padding-right:8px;font-size:.88rem}.hdr-cta{padding-left:14px;padding-right:14px;font-size:.88rem}}
+@media (min-width:901px) and (max-width:1180px){.nav .menu{gap:18px}.nav .menu>li>a,.nav .menu .dd-btn{font-size:.92rem}.hdr-cta{padding-left:14px;padding-right:14px;font-size:.88rem}}
 .hdr-cta{white-space:nowrap;flex-shrink:0}
-@media (min-width:901px) and (max-width:1010px){.brand svg{height:40px;width:auto}.nav .menu>li:has(>a[href$="#contact"]){display:none}.nav .menu>li>a,.nav .menu .dd-btn{padding-left:6px;padding-right:6px;font-size:.84rem}.hdr-cta{padding-left:12px;padding-right:12px;font-size:.84rem}}
+@media (min-width:901px) and (max-width:1010px){.brand svg{height:48px;width:auto}.nav .menu{gap:14px}.nav .menu>li>a,.nav .menu .dd-btn{font-size:.88rem}.hdr-cta{padding-left:12px;padding-right:12px;font-size:.84rem}}
 .nav .dd{position:relative}
-.dd-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#D6DEE8;font:500 .95rem Inter,sans-serif;cursor:pointer}
+.dd-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:0;color:#D6DEE8;font:500 .95rem Inter,sans-serif;cursor:pointer;position:relative}
 .dd-btn:hover,.dd.open .dd-btn{color:#fff}.dd-btn svg{transition:transform .2s}.dd.open .dd-btn svg,.dd:hover .dd-btn svg{transform:rotate(180deg)}
 .nav .dd .dd-menu{display:none;position:absolute;top:100%;left:-18px;margin:0;padding:10px;width:300px;background:#fff;border-radius:18px;box-shadow:0 30px 70px rgba(14,26,43,.35);list-style:none;gap:2px;flex-direction:column}
 .nav .dd .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px}
@@ -308,6 +309,9 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .nav .dd .dd-menu span{color:var(--muted);font-size:.8rem;line-height:1.25}.nav .dd .dd-menu b{color:var(--ink)}
 .nav .dd .dd-menu .all a{justify-content:center;font-weight:700;color:var(--teal-d);border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px;padding-top:11px}
 .nav a[aria-current="page"]{color:#fff}.nav a[aria-current="page"]::after{transform:scaleX(1)}
+.nav .dd:has(> .dd-menu a[aria-current="page"]) > .dd-btn{color:#fff}
+.nav .dd:has(> .dd-menu a[aria-current="page"]) > .dd-btn::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--teal)}
+.nav .dd .dd-menu a[aria-current="page"]{background:var(--teal-l);color:var(--ink);font-weight:700}
 /* home: four steps, getting started strip, where they work, control */
 .steps.four{grid-template-columns:repeat(4,1fr)}.steps.four::before{left:12%;right:12%}
 .steps .ico{color:var(--teal-d);margin-bottom:10px}
@@ -345,6 +349,8 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .nav .dd{padding:0}.dd-btn{font-weight:700;color:#fff;pointer-events:none}.dd-btn svg{display:none}
  .nav.open .dd .dd-menu{display:grid;grid-template-columns:1fr 1fr;position:static;width:auto;background:none;box-shadow:none;padding:8px 0 0;gap:4px}
  .nav .dd .dd-menu::before{display:none}.nav .dd .dd-menu a{padding:6px;color:#D6DEE8}.nav .dd .dd-menu a:hover{background:rgba(255,255,255,.06)}
+ .nav .dd:has(> .dd-menu a[aria-current="page"]) > .dd-btn::after{display:none}
+ .nav.open .dd .dd-menu a[aria-current="page"]{background:rgba(255,255,255,.1);color:#fff}
  .nav .dd .dd-menu b{color:#fff}.nav .dd .dd-menu span{color:#9FB0C3}.nav .dd .dd-menu img{width:30px;height:30px}
  .nav .dd .dd-menu .all{grid-column:1/-1}.nav .dd .dd-menu .all a{border-top-color:rgba(255,255,255,.1);color:var(--mint)}
  .steps,.pteaser{grid-template-columns:1fr}.steps::before{display:none}.where{grid-template-columns:1fr 1fr}
