@@ -44,18 +44,6 @@
   force = true
 
 [[redirects]]
-  from = "/what-you-get"
-  to = "/agents/wes-website-report-builder"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/what-you-get.html"
-  to = "/agents/wes-website-report-builder"
-  status = 301
-  force = true
-
-[[redirects]]
   from = "/agents/penn-blogger"
   to = "/agents/sunny-social-media-content-manager"
   status = 301
@@ -107,6 +95,12 @@
 [[redirects]]
   from = "/how-it-works.html"
   to = "/how-it-works"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/what-you-get.html"
+  to = "/what-you-get"
   status = 301
   force = true
 
