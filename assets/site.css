@@ -850,10 +850,28 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .addon-cta .hbtns{justify-content:flex-start}
 .addon-contact{margin:16px 0 0;font-weight:600}
 .addon-contact a{font-weight:700}
-.addon-fine{margin:14px 0 0;color:var(--muted);font-size:.9rem}
-@media (max-width:1100px){.addon-tiers{grid-template-columns:1fr}}
+.pteaser.addon-seo{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px;padding-top:16px;align-items:stretch}
+.pteaser.addon-seo .pt{min-width:0;padding:26px 18px}
+.pteaser.addon-seo .pr{font-size:2rem}
+.pteaser.addon-seo .pr.pr-custom{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em}
+.pteaser.addon-seo .pt-feats{font-size:.88rem}
+.addon-footnote{margin:16px 0 0;max-width:740px;color:var(--muted)}
+.pteaser.addon-ads{grid-template-columns:minmax(0,820px);margin-top:8px;padding-top:16px;justify-content:start}
+.pteaser.addon-ads .pt{min-width:0}
+.pteaser.addon-ads .pt-desc{margin-bottom:18px}
+#seo-aeo,#paid-ads{scroll-margin-top:calc(var(--header-h) + 36px)}
+@media (max-width:1100px){
+ .addon-tiers{grid-template-columns:1fr}
+ .pteaser.addon-seo{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .pteaser.addon-seo .pt{padding:28px 22px}
+ .pteaser.addon-seo .pr{font-size:2.3rem}
+ .pteaser.addon-seo .pr.pr-custom{font-size:1.65rem}
+ .pteaser.addon-seo .pt-feats{font-size:.93rem}
+}
 @media (max-width:700px){
  .addon-once{grid-template-columns:1fr;max-width:none}
  .addon-cta{padding:22px 18px}
  .addon-cta .hbtns .btn{width:100%}
+ .pteaser.addon-seo{grid-template-columns:1fr}
+ .pteaser.addon-ads{grid-template-columns:minmax(0,1fr)}
 }
