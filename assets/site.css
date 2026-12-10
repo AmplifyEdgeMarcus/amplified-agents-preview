@@ -822,6 +822,10 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 @media (prefers-reduced-motion: reduce){.get{transition:none}.get:hover{transform:none}}
 
 /* additional services on /packages */
+.pt-with{margin:0 0 14px;font-size:.92rem;line-height:1.45}
+.pt-with b{display:block;font:800 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-d);margin-bottom:4px}
+.pt.hot .pt-with{color:#E6EEF5}
+.pt.hot .pt-with b{color:var(--mint)}
 #add-ons article[id]{scroll-margin-top:calc(var(--header-h) + 36px)}
 .addon-intro{max-width:740px}
 .addon-intro .lead{max-width:740px}
