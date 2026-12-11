@@ -891,11 +891,14 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .tl-item .watches{margin-top:8px}
 .wt .watches{margin-top:10px}
 .get .watches{margin:0 0 12px}
-.pt .watches{margin:-4px 0 14px}
+.pt .watches{display:flex;flex-flow:row wrap;align-items:center;gap:4px 10px;margin:2px 0 12px}
+.pt .watch{align-items:center;gap:4px;font-size:.78rem;line-height:1.25;white-space:nowrap}
 .ts-who .watches{margin-top:4px}
 .matrix td:first-child .watches{margin-top:8px;max-width:16rem;white-space:normal}
 .cta .watch,.cta .watch svg{color:#5FD3CB}
 @media (max-width:600px){
  .watch{font-size:.78rem}
  .wt .watches,.others .other{gap:4px}
+ .pt .watches{gap:3px 8px}
+ .pt .watch{font-size:.75rem}
 }
