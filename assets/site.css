@@ -448,8 +448,8 @@ header.site{transition:box-shadow .3s}header.site.scrolled{box-shadow:0 10px 30p
 .bstep.cur,.flow li.cur{border-color:rgba(18,163,154,.55);box-shadow:0 22px 50px rgba(14,26,43,.11)}
 .ibox,.card .ico,.f .ico,.wt .ico,.ctrlg .ico,.ctrl .ico{transition:transform .35s var(--ease)}
 .card:hover .ibox,.card:hover>.ico,.f:hover .ico,.wt:hover .ico,.ctrlg .c:hover .ico,.ctrl li:hover .ico{transform:rotate(-7deg) scale(1.12)}
-.chans li,.need li,.others a{transition:transform .25s var(--ease),box-shadow .25s,background .25s}
-.chans li:hover,.others a:hover{transform:translateY(-3px)}
+.chans li,.need li,.others a:not(.watch){transition:transform .25s var(--ease),box-shadow .25s,background .25s}
+.chans li:hover,.others a:not(.watch):hover{transform:translateY(-3px)}
 .need li:hover{transform:translateX(4px)}
 .matrix tbody tr{transition:background .25s}.matrix tbody tr:hover{background:var(--teal-l)}
 .faq details[open] p{animation:openDown .4s var(--ease)}
@@ -694,9 +694,10 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .need{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .need li{position:relative;padding:14px 16px 14px 50px;background:#fff;border:1px solid var(--line);border-radius:14px}
 .need li::before{content:"";position:absolute;left:16px;top:15px;width:22px;height:22px;border-radius:6px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/14px no-repeat}
-.others{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.others a{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;border-radius:999px;padding:5px 14px 5px 5px;font-size:.88rem;font-weight:600;transition:background .2s}
-.others a:hover{background:rgba(18,163,154,.3)}
+.others{display:flex;flex-wrap:wrap;gap:14px 12px;margin-top:22px;align-items:flex-start}
+.others .other{display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:min(100%,280px)}
+.others a:not(.watch){display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;text-decoration:none;border-radius:999px;padding:5px 14px 5px 5px;font-size:.88rem;font-weight:600;transition:background .2s}
+.others a:not(.watch):hover{background:rgba(18,163,154,.3)}
 .others img{width:30px;height:30px;border-radius:50%;background:#F3F4F6}
 .cta .fig2{display:flex;justify-content:center}.cta .fig2 img{width:min(360px,80%);height:auto;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4));-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent 100%);mask-image:linear-gradient(180deg,#000 85%,transparent 100%)}
 /* how-it-works page */
@@ -877,4 +878,27 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
  .addon-cta .hbtns .btn{width:100%}
  .pteaser.addon-seo{grid-template-columns:1fr}
  .pteaser.addon-ads{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Watch links to each agent's explainer */
+.watches{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px;max-width:100%}
+.watch{display:inline-flex;align-items:flex-start;gap:6px;max-width:100%;color:#0C7F78;font:600 .82rem/1.35 Inter,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.watch svg{flex:none;margin-top:1px;color:#12A39A}
+.watch:hover{text-decoration:underline;text-underline-offset:2px}
+.watch:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+.front .watches{margin:-4px 0 14px}
+.back .watch,.back .watch svg,.day .watch,.day .watch svg,.pt.hot .watch,.pt.hot .watch svg{color:#12A39A}
+.tl-item .watches{margin-top:8px}
+.wt .watches{margin-top:10px}
+.get .watches{margin:0 0 12px}
+.pt .watches{display:flex;flex-flow:row wrap;align-items:center;gap:4px 10px;margin:2px 0 12px}
+.pt .watch{align-items:center;gap:4px;font-size:.78rem;line-height:1.25;white-space:nowrap}
+.ts-who .watches{margin-top:4px}
+.matrix td:first-child .watches{margin-top:8px;max-width:16rem;white-space:normal}
+.cta .watch,.cta .watch svg{color:#5FD3CB}
+@media (max-width:600px){
+ .watch{font-size:.78rem}
+ .wt .watches,.others .other{gap:4px}
+ .pt .watches{gap:3px 8px}
+ .pt .watch{font-size:.75rem}
 }
