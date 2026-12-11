@@ -271,7 +271,6 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .fsocial a:hover{color:#12A39A}
 .fsocial svg{width:20px;height:20px;display:block}
 .sister{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);margin-top:44px;padding-top:22px}
-.sister .ae{display:inline-flex;align-items:center;gap:10px}
 /* chat widget */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;width:66px;height:66px;border-radius:50%;border:0;padding:0;background:var(--teal);box-shadow:0 12px 30px rgba(14,26,43,.35),0 0 0 4px rgba(18,163,154,.25);cursor:pointer;overflow:visible;transition:transform .2s}
 .chat-fab:hover{transform:scale(1.07)}
