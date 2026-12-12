@@ -981,3 +981,47 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
  .ov{padding:22px 18px}
  .page-maps .hbtns .btn{width:100%;justify-content:center;white-space:normal}
 }
+
+/* individual product pages */
+.page-product .sec{padding:72px 0}
+.page-product .shead{margin-bottom:28px}
+.page-product .shead h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.prod-ask{font:900 clamp(1.6rem,3vw,2rem) Montserrat,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.prod-included{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.prod-included li{padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.prod-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.prod-tier{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 20px}
+.prod-tier .style{font:800 .74rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d);margin:0 0 6px}
+.prod-tier h3{margin:0 0 8px}
+.prod-tier .pr{font:900 2rem Montserrat,sans-serif;margin:0 0 8px;letter-spacing:-.03em}
+.prod-tier .pr small{font-size:.95rem;font-weight:600;color:var(--muted)}
+.prod-tier .pr.pr-custom{font-size:1.35rem}
+.prod-tier ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
+.prod-related{display:flex;flex-wrap:wrap;gap:10px}
+.prod-related a{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--navy);text-decoration:none;font-weight:700;border-radius:999px;padding:10px 16px}
+.prod-related a:hover{border-color:var(--teal);color:var(--teal-d)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cmp th,.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{background:var(--navy);color:#fff;font-family:Montserrat,sans-serif}
+.cmp tbody th{font-family:Montserrat,sans-serif;font-size:.92rem}
+.page-product .ahero .vstage{max-width:1200px;margin:0 auto;padding:0 24px 40px}
+section.sec#products{border-top:1px solid rgba(14,26,43,.08)}
+.ahero .vcap a{color:var(--mint)}
+#products{scroll-margin-top:calc(var(--header-h) + 12px)}
+.pteaser.prod-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}
+.pteaser.prod-grid .pr.pr-ask{font-size:1.45rem;line-height:1.15;letter-spacing:-.02em}
+.pt h3 a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pt h3 a:hover{color:var(--teal-d)}
+.prod-tier h3,.page-product h3{scroll-margin-top:calc(var(--header-h) + 16px)}
+@media (max-width:800px){
+ .prod-tiers,.pteaser.prod-grid{grid-template-columns:1fr}
+ .page-product .sec{padding:56px 0}
+ .page-product .hbtns .btn,.page-product .cta .hbtns .btn{width:100%;justify-content:center;white-space:normal;text-align:center}
+}
+@media (max-width:700px){
+ .cmp,.cmp tbody,.cmp tr,.cmp td,.cmp tbody th{display:block;width:100%}
+ .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .cmp td[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;font:800 .7rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d)}
+ .cmp tbody th{padding-bottom:0;border-bottom:0}
+}
