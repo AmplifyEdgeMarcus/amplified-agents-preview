@@ -946,3 +946,38 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
  .post-cta{padding:22px 18px}
  .post-cta .btn{width:100%}
 }
+
+/* /maps-ranking — Online Visibility levels */
+.ov-stack{display:grid;gap:22px}
+.ov{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 34px 28px;border-top:6px solid var(--teal)}
+.ov-pro{border-top-color:#38BDF8}
+.ov-prem{border-top-color:#A78BFA}
+.ov-pill{display:inline-block;margin:0 0 12px;border-radius:999px;padding:5px 12px;font:800 .72rem Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.ov-std .ov-pill{background:var(--teal-l);color:var(--teal-d)}
+.ov-pro .ov-pill{background:#E0F2FE;color:#0369A1}
+.ov-prem .ov-pill{background:#EDE9FE;color:#6D28D9}
+.ov h2{font-size:clamp(1.45rem,2.4vw,2.05rem);margin:0 0 12px}
+.ov > p{color:#3D4A5A;max-width:72ch;line-height:1.7}
+.ov-list{list-style:none;margin:4px 0 8px;padding:0;display:grid;gap:12px}
+.ov-list li{position:relative;padding-left:28px;color:#3D4A5A;line-height:1.65}
+.ov-list li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--teal)}
+.ov-pro .ov-list li::before{background:#38BDF8}
+.ov-prem .ov-list li::before{background:#A78BFA}
+.ov-list b{color:var(--ink)}
+.ov-who{margin:18px 0 8px;font-weight:800;color:var(--ink)}
+.ov-agents{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ov-agent{display:flex;gap:14px;align-items:flex-start;margin:14px 0 0;padding:16px 18px;border-radius:16px;background:var(--bg)}
+.ov-agents .ov-agent{margin:0}
+.ov-agent img{width:56px;height:56px;border-radius:50%;flex:none;background:#F3F4F6;object-fit:cover}
+.ov-agent p{margin:0;color:#3D4A5A;line-height:1.6}
+.ov-agent a{font-weight:700}
+.maps-video{margin-top:8px;padding-bottom:48px}
+.ahero .vcap{color:#fff;text-align:center}
+.ahero .vcap small{color:#C5D2E0}
+.maps-help{margin-top:18px}
+.pt-products a{font-weight:700}
+.pt.hot .pt-products a{color:var(--mint)}
+@media (max-width:700px){
+ .ov{padding:22px 18px}
+ .page-maps .hbtns .btn{width:100%;justify-content:center;white-space:normal}
+}
