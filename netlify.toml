@@ -207,6 +207,12 @@
   force = true
 
 [[redirects]]
+  from = "/blog/ai-email-and-text-campaigns.html"
+  to = "/blog/ai-email-and-text-campaigns"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/blog/what-ai-native-means-for-your-small-business.html"
   to = "/blog/what-ai-native-means-for-your-small-business"
   status = 301
