@@ -931,6 +931,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .post p,.post li{color:#3D4A5A;line-height:1.75}
 .post ul,.post ol{margin:0 0 1em;padding-left:1.25em}
 .post li{margin:0 0 .45em}
+.post .vframe{margin:0.35em 0 0}
 .post .faq{margin-top:8px}
 .post-cta{background:radial-gradient(500px 180px at 100% 0,rgba(18,163,154,.35),transparent 60%),var(--navy);color:#fff;border-radius:22px;padding:28px 28px 24px;margin-top:36px}
 .post-cta h2{color:#fff;font-size:1.45rem;margin:0 0 8px}
