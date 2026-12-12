@@ -189,6 +189,12 @@
   force = true
 
 [[redirects]]
+  from = "/maps-ranking.html"
+  to = "/maps-ranking"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/blog.html"
   to = "/blog"
   status = 301
