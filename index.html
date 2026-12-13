@@ -12,12 +12,12 @@
 <meta property="og:title" content="Amplified Agents | Your In-House AI Marketing Team">
 <meta property="og:description" content="Seven AI specialists answer leads, earn reviews, post on social, build your web pages and keep you found on Google and AI search.">
 <meta property="og:url" content="https://amplifiedagents.ai/">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: Your marketing team never clocks out">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/home.png">
 <meta name="twitter:title" content="Amplified Agents | Your In-House AI Marketing Team">
 <meta name="twitter:description" content="Seven AI specialists answer leads, earn reviews, post on social, build your web pages and keep you found on Google and AI search.">
 <!-- /social -->
@@ -726,15 +726,283 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Amplified Agents",
-  "url": "https://amplifiedagents.ai",
-  "email": "info@amplifiedagents.ai",
-  "telephone": "+1-469-215-9582",
-  "logo": "https://amplifiedagents.ai/assets/logo/lockup-wide-on-white.png",
-  "sameAs": ["https://www.facebook.com/amplifiedagents", "https://www.linkedin.com/company/amplifiedagents/", "https://www.youtube.com/@amplifiedagents"]
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService",
+        "MarketingAgency"
+      ],
+      "@id": "https://amplifiedagents.ai/#organization",
+      "name": "Amplified Agents",
+      "url": "https://amplifiedagents.ai",
+      "description": "Seven AI specialists answer leads, earn reviews, post on social, build your web pages and keep you found on Google and AI search.",
+      "email": "info@amplifiedagents.ai",
+      "telephone": "+1-469-215-9582",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://amplifiedagents.ai/assets/logo/lockup-wide-on-white.png"
+      },
+      "image": "https://amplifiedagents.ai/assets/og/home.png",
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "knowsAbout": [
+        "AI agents for marketing",
+        "AI marketing for small businesses",
+        "local SEO",
+        "Google Maps ranking",
+        "AI search visibility (AEO)",
+        "reputation management",
+        "social media management",
+        "AI receptionist"
+      ],
+      "sameAs": [
+        "https://www.facebook.com/amplifiedagents",
+        "https://www.linkedin.com/company/amplifiedagents/",
+        "https://www.youtube.com/@amplifiedagents"
+      ],
+      "hasOfferCatalog": {
+        "@id": "https://amplifiedagents.ai/#offer-catalog"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://amplifiedagents.ai/#website",
+      "name": "Amplified Agents",
+      "url": "https://amplifiedagents.ai",
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/#webpage",
+      "url": "https://amplifiedagents.ai/",
+      "name": "Amplified Agents | Your In-House AI Marketing Team",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "primaryImageOfPage": "https://amplifiedagents.ai/assets/og/home.png",
+      "subjectOf": [
+        {
+          "@id": "https://youtu.be/Kym9oOzmIIM"
+        }
+      ]
+    },
+    {
+      "@type": "OfferCatalog",
+      "@id": "https://amplifiedagents.ai/#offer-catalog",
+      "name": "Amplified Agents packages",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "@id": "https://amplifiedagents.ai/packages#site-starter",
+          "name": "Site Starter",
+          "url": "https://amplifiedagents.ai/packages#site-starter",
+          "description": "A website you run yourself. Comes with Wes, Website & Report Builder. One-time setup fee of $600.",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "899",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://amplifiedagents.ai/packages#presence-power",
+          "name": "Presence Power",
+          "url": "https://amplifiedagents.ai/packages#presence-power",
+          "description": "Listings, reviews, social and AI receptionists. No website included. Comes with Callie, Piper, Reggie, and Sunny. One-time setup fee of $800.",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "1199",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle",
+          "name": "Growth Bundle",
+          "url": "https://amplifiedagents.ai/packages#growth-bundle",
+          "description": "Everything in Site Starter and Presence Power, plus Campaigns Pro. Comes with Wes, Callie, Piper, Reggie, and Sunny. Jeb is not included. One-time setup fee of $1,000.",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "1699",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "@id": "https://amplifiedagents.ai/packages#full-workforce",
+          "name": "Full Workforce",
+          "url": "https://amplifiedagents.ai/packages#full-workforce",
+          "description": "All 7 agents, with everything in Site Starter, Presence Power and Growth Bundle. One-time setup fee of $2,000.",
+          "priceCurrency": "USD",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2499",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.youtube.com/@amplifiedagents#channel",
+      "name": "Amplified Agents on YouTube",
+      "url": "https://www.youtube.com/@amplifiedagents",
+      "mainEntity": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      }
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://youtu.be/Kym9oOzmIIM",
+      "name": "How Much Time and Money Can AI Agents Save You? | Amplified Agents (Whiteboard)",
+      "description": "A short whiteboard from Amplified Agents on how much time an AI team can take off your plate. It runs just under two minutes. The hours in the example on the home page are a sample, not a promise.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/Kym9oOzmIIM/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Kym9oOzmIIM",
+      "contentUrl": "https://youtu.be/Kym9oOzmIIM",
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "creator": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "author": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.youtube.com/@amplifiedagents#channel"
+      },
+      "uploadDate": "2026-12-11"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the agents real people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. They're AI tools, each set up for one job."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when an agent doesn't know the answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It says so instead of guessing. Callie lets your team follow up, and Piper offers to take a message and gets the caller's details for a callback."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my team take over a conversation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. When someone on your team replies in a chat, Callie steps back for an hour so you can handle it. Piper can transfer calls to the right person."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will anything post without my OK?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not unless you want it to. Sunny can save social posts and blog articles as drafts for your review. Reggie holds negative or sensitive review replies for approval. Magnus lists his changes so you can approve them all at once or one by one."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do the agents get their information?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From what you share: your website, business basics like hours and services, FAQs, price lists, policies and documents. Reviewing it about once a month keeps answers current."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do they speak other languages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Callie replies in over 40 languages and detects the visitor's language automatically. Piper can respond in more than one language too."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will they sound like my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can be trained on your services, FAQs and tone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who sets everything up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You set things up with our help. We walk you through connecting your accounts and getting each agent ready."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where is Piper available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Piper, the Voice Receptionist, is available for businesses in the U.S."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's in the Snapshot Report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A look at your listings, reviews, social, website and ads compared with what customers see when they search for you."
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
+<style>.yt-more{margin:10px 0 0;text-align:center;font:600 .92rem/1.4 Inter,system-ui,sans-serif}.yt-more a{color:#0C7F78}.saveband .yt-more a,.ahero .yt-more a{color:#5FD3CB}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -977,6 +1245,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
     <iframe src="https://www.youtube-nocookie.com/embed/Kym9oOzmIIM" title="How Much Time and Money Can AI Agents Save You? | Amplified Agents (Whiteboard)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
    </div>
    <p class="vcap">How much time and money AI agents can save you<small>A short whiteboard from Amplified Agents. Just under two minutes.</small></p>
+<p class="yt-more"><a href="https://www.youtube.com/@amplifiedagents" target="_blank" rel="noopener">Watch more on our YouTube channel</a></p>
   </div>
  </div>
 </section>

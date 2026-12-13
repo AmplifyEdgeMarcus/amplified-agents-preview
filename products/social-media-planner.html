@@ -12,12 +12,12 @@
 <meta property="og:title" content="Social Media Planner | Amplified Agents">
 <meta property="og:description" content="Plan and publish posts across your social pages. Pro comes with Presence Power. Premium comes with the Growth Bundle and Full Workforce. Sunny helps.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/social-media-planner">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/social-media-planner.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: Social Media Planner">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/social-media-planner.png">
 <meta name="twitter:title" content="Social Media Planner | Amplified Agents">
 <meta name="twitter:description" content="Plan and publish posts across your social pages. Pro comes with Presence Power. Premium comes with the Growth Bundle and Full Workforce. Sunny helps.">
 <!-- /social -->
@@ -34,14 +34,74 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/social-media-planner#service",
       "name": "Social Media Planner",
+      "serviceType": "Social media management",
       "description": "Plan and publish posts across your social pages. Pro comes with Presence Power. Premium comes with the Growth Bundle and Full Workforce. Sunny helps.",
       "url": "https://amplifiedagents.ai/products/social-media-planner",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/sunny-social-media-content-manager#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#presence-power"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/social-media-planner#webpage",
+      "url": "https://amplifiedagents.ai/products/social-media-planner",
+      "name": "Social Media Planner | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/social-media-planner#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/social-media-planner#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/social-media-planner#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Social Media Planner",
+          "item": "https://amplifiedagents.ai/products/social-media-planner"
+        }
+      ]
     },
     {
       "@type": "FAQPage",

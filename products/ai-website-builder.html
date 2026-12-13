@@ -12,12 +12,12 @@
 <meta property="og:title" content="AI Website Builder | Amplified Agents">
 <meta property="og:description" content="Build and edit your website from a plain description. Free, Standard, and Pro come with Amplified Agents packages. Wes helps on the packages that include him.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/ai-website-builder">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/ai-website-builder.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: AI Website Builder">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/ai-website-builder.png">
 <meta name="twitter:title" content="AI Website Builder | Amplified Agents">
 <meta name="twitter:description" content="Build and edit your website from a plain description. Free, Standard, and Pro come with Amplified Agents packages. Wes helps on the packages that include him.">
 <!-- /social -->
@@ -34,14 +34,77 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/ai-website-builder#service",
       "name": "AI Website Builder",
+      "serviceType": "Website builder",
       "description": "Build and edit your website from a plain description. Free, Standard, and Pro come with Amplified Agents packages. Wes helps on the packages that include him.",
       "url": "https://amplifiedagents.ai/products/ai-website-builder",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/wes-website-report-builder#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#site-starter"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#presence-power"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/ai-website-builder#webpage",
+      "url": "https://amplifiedagents.ai/products/ai-website-builder",
+      "name": "AI Website Builder | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/ai-website-builder#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/ai-website-builder#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/ai-website-builder#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Website Builder",
+          "item": "https://amplifiedagents.ai/products/ai-website-builder"
+        }
+      ]
     },
     {
       "@type": "FAQPage",

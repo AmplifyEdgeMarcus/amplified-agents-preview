@@ -12,12 +12,12 @@
 <meta property="og:title" content="Campaigns Pro | Amplified Agents">
 <meta property="og:description" content="Campaigns Pro writes an email or a text from what you want to say, or starts from a template. It comes with the Growth Bundle and Full Workforce.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/campaigns-pro">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/campaigns-pro.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: Campaigns Pro">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/campaigns-pro.png">
 <meta name="twitter:title" content="Campaigns Pro | Amplified Agents">
 <meta name="twitter:description" content="Campaigns Pro writes an email or a text from what you want to say, or starts from a template. It comes with the Growth Bundle and Full Workforce.">
 <!-- /social -->
@@ -34,14 +34,98 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/campaigns-pro#service",
       "name": "Campaigns Pro",
+      "serviceType": "Email and text campaigns",
       "description": "Campaigns Pro writes an email or a text from what you want to say, or starts from a template. It comes with the Growth Bundle and Full Workforce.",
       "url": "https://amplifiedagents.ai/products/campaigns-pro",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/jeb-ai-sales-assistant#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "https://youtu.be/yd8xWXO9bCI"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/campaigns-pro#webpage",
+      "url": "https://amplifiedagents.ai/products/campaigns-pro",
+      "name": "Campaigns Pro | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/campaigns-pro#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/campaigns-pro#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/campaigns-pro#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Campaigns Pro",
+          "item": "https://amplifiedagents.ai/products/campaigns-pro"
+        }
+      ]
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://youtu.be/yd8xWXO9bCI",
+      "name": "AI Email and Text Campaigns That Work With Your AI Agents",
+      "description": "Campaigns Pro writes your email or text, or starts from a template. Build a few steps, pick who gets it and which days it sends, and see what was delivered, opened, and clicked.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/yd8xWXO9bCI/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/yd8xWXO9bCI",
+      "contentUrl": "https://youtu.be/yd8xWXO9bCI",
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "creator": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "author": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.youtube.com/@amplifiedagents#channel"
+      },
+      "uploadDate": "2026-12-12"
     },
     {
       "@type": "FAQPage",
@@ -79,20 +163,6 @@
           }
         }
       ]
-    },
-    {
-      "@type": "VideoObject",
-      "name": "AI Email and Text Campaigns That Work With Your AI Agents",
-      "description": "Campaigns Pro writes your email or text, or starts from a template. Build a few steps, pick who gets it and which days it sends, and see what was delivered, opened, and clicked.",
-      "thumbnailUrl": "https://i.ytimg.com/vi/yd8xWXO9bCI/hqdefault.jpg",
-      "uploadDate": "2026-12-12",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/yd8xWXO9bCI",
-      "contentUrl": "https://www.youtube.com/watch?v=yd8xWXO9bCI",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
-      }
     }
   ]
 }
@@ -140,6 +210,7 @@
    <iframe src="https://www.youtube-nocookie.com/embed/yd8xWXO9bCI" title="AI Email and Text Campaigns That Work With Your AI Agents" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
   </div>
   <p class="vcap">AI Email and Text Campaigns That Work With Your AI Agents<small>The same video is on the <a href="/blog/ai-email-and-text-campaigns">blog post about Campaigns Pro</a>.</small></p>
+<p class="yt-more"><a href="https://www.youtube.com/@amplifiedagents" target="_blank" rel="noopener">Watch more on our YouTube channel</a></p>
  </div>
 </section>
 

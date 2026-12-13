@@ -12,12 +12,12 @@
 <meta property="og:title" content="Self-Updating CRM | Amplified Agents">
 <meta property="og:description" content="A customer list that updates itself after recorded calls and meetings. Jeb keeps it current. It comes with Full Workforce.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/self-updating-crm">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/self-updating-crm.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: Self-Updating CRM">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/self-updating-crm.png">
 <meta name="twitter:title" content="Self-Updating CRM | Amplified Agents">
 <meta name="twitter:description" content="A customer list that updates itself after recorded calls and meetings. Jeb keeps it current. It comes with Full Workforce.">
 <!-- /social -->
@@ -34,14 +34,68 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/self-updating-crm#service",
       "name": "Self-Updating CRM",
+      "serviceType": "Customer relationship management",
       "description": "A customer list that updates itself after recorded calls and meetings. Jeb keeps it current. It comes with Full Workforce.",
       "url": "https://amplifiedagents.ai/products/self-updating-crm",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/jeb-ai-sales-assistant#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/self-updating-crm#webpage",
+      "url": "https://amplifiedagents.ai/products/self-updating-crm",
+      "name": "Self-Updating CRM | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/self-updating-crm#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/self-updating-crm#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/self-updating-crm#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Self-Updating CRM",
+          "item": "https://amplifiedagents.ai/products/self-updating-crm"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
