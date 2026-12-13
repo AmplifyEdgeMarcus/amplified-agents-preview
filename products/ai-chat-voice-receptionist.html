@@ -12,12 +12,12 @@
 <meta property="og:title" content="AI Chat and Voice Receptionist | Amplified Agents">
 <meta property="og:description" content="Callie answers chats and texts. Piper answers phone calls. The AI Chat and Voice Receptionist comes with Presence Power, the Growth Bundle, and Full Workforce.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/ai-chat-voice-receptionist">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/ai-chat-voice-receptionist.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: AI Chat and Voice Receptionist">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/ai-chat-voice-receptionist.png">
 <meta name="twitter:title" content="AI Chat and Voice Receptionist | Amplified Agents">
 <meta name="twitter:description" content="Callie answers chats and texts. Piper answers phone calls. The AI Chat and Voice Receptionist comes with Presence Power, the Growth Bundle, and Full Workforce.">
 <!-- /social -->
@@ -34,14 +34,77 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist#service",
       "name": "AI Chat and Voice Receptionist",
+      "serviceType": "AI receptionist",
       "description": "Callie answers chats and texts. Piper answers phone calls. The AI Chat and Voice Receptionist comes with Presence Power, the Growth Bundle, and Full Workforce.",
       "url": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/callie-chat-receptionist#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/agents/piper-voice-receptionist#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#presence-power"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist#webpage",
+      "url": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist",
+      "name": "AI Chat and Voice Receptionist | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "AI Chat and Voice Receptionist",
+          "item": "https://amplifiedagents.ai/products/ai-chat-voice-receptionist"
+        }
+      ]
     },
     {
       "@type": "FAQPage",

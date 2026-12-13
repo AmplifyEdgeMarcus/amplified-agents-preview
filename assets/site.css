@@ -1030,3 +1030,6 @@ section.sec#products{border-top:1px solid rgba(14,26,43,.08)}
  .cmp td[data-label]::before{content:attr(data-label);display:block;margin-bottom:4px;font:800 .7rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--teal-d)}
  .cmp tbody th{padding-bottom:0;border-bottom:0}
 }
+.yt-more{margin:10px 0 0;text-align:center;font:600 .92rem/1.4 Inter,system-ui,sans-serif}
+.yt-more a{color:var(--teal-d)}
+.saveband .yt-more a,.ahero .yt-more a{color:var(--mint)}

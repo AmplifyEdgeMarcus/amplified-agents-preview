@@ -12,12 +12,12 @@
 <meta property="og:title" content="SEO and AEO Tiers | Amplified Agents">
 <meta property="og:description" content="Search and AI search work in four monthly tiers: Local at $1,500, Multi-Location at $2,500, Regional at $3,500, and Market Leader at custom pricing. No tier promises a ranking.">
 <meta property="og:url" content="https://amplifiedagents.ai/products/seo-aeo">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/seo-aeo.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: SEO and AEO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/seo-aeo.png">
 <meta name="twitter:title" content="SEO and AEO Tiers | Amplified Agents">
 <meta name="twitter:description" content="Search and AI search work in four monthly tiers: Local at $1,500, Multi-Location at $2,500, Regional at $3,500, and Market Leader at custom pricing. No tier promises a ranking.">
 <!-- /social -->
@@ -34,44 +34,137 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/products/seo-aeo#service",
       "name": "SEO/AEO",
+      "serviceType": "Search and AI search",
       "description": "Search and AI search work in four monthly tiers: Local at $1,500, Multi-Location at $2,500, Regional at $3,500, and Market Leader at custom pricing. No tier promises a ranking.",
       "url": "https://amplifiedagents.ai/products/seo-aeo",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
       },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/magnus-brand-visibility-specialist#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/maps-ranking#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/products/google-business-profile-optimization#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/products/listing-sync#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/citation-builder#service"
+        }
+      ],
       "offers": [
         {
           "@type": "Offer",
           "name": "SEO/AEO Tier 1, Local",
-          "price": "1500",
+          "url": "https://amplifiedagents.ai/products/seo-aeo",
+          "description": "Search and AI search work for about two to three service areas. Billed monthly. No tier promises a ranking or a mention in an AI answer.",
           "priceCurrency": "USD",
-          "description": "Billed monthly. Built for about two to three service areas. No tier promises a ranking or a mention in an AI answer.",
-          "url": "https://amplifiedagents.ai/products/seo-aeo#tier-1"
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "1500",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
         },
         {
           "@type": "Offer",
           "name": "SEO/AEO Tier 2, Multi-Location",
-          "price": "2500",
+          "url": "https://amplifiedagents.ai/products/seo-aeo",
+          "description": "Tier 1, plus more areas, more content and link building. Billed monthly. No tier promises a ranking or a mention in an AI answer.",
           "priceCurrency": "USD",
-          "description": "Billed monthly. Tier 1, plus more areas, more content, and link building. No tier promises a ranking or a mention in an AI answer.",
-          "url": "https://amplifiedagents.ai/products/seo-aeo#tier-2"
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "2500",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
         },
         {
           "@type": "Offer",
           "name": "SEO/AEO Tier 3, Regional",
-          "price": "3500",
+          "url": "https://amplifiedagents.ai/products/seo-aeo",
+          "description": "Tier 2, plus digital PR and call tracking. Billed monthly. No tier promises a ranking or a mention in an AI answer.",
           "priceCurrency": "USD",
-          "description": "Billed monthly. Tier 2, plus digital PR and call tracking. No tier promises a ranking or a mention in an AI answer.",
-          "url": "https://amplifiedagents.ai/products/seo-aeo#tier-3"
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "3500",
+            "priceCurrency": "USD",
+            "billingDuration": "P1M",
+            "referenceQuantity": {
+              "@type": "QuantitativeValue",
+              "value": 1,
+              "unitCode": "MON"
+            }
+          }
         },
         {
           "@type": "Offer",
           "name": "SEO/AEO Tier 4, Market Leader",
-          "description": "Custom pricing, billed monthly. Tier 3 at a larger scale, with a dedicated growth lead. No tier promises a ranking or a mention in an AI answer.",
-          "url": "https://amplifiedagents.ai/products/seo-aeo#tier-4"
+          "url": "https://amplifiedagents.ai/products/seo-aeo",
+          "description": "Tier 3 at a larger scale, with a dedicated growth lead. Custom pricing. No tier promises a ranking or a mention in an AI answer."
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/products/seo-aeo#webpage",
+      "url": "https://amplifiedagents.ai/products/seo-aeo",
+      "name": "SEO and AEO Tiers | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/products/seo-aeo#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/products/seo-aeo#service"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/products/seo-aeo#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SEO/AEO",
+          "item": "https://amplifiedagents.ai/products/seo-aeo"
         }
       ]
     },

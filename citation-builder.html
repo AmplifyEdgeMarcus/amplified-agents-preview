@@ -12,12 +12,12 @@
 <meta property="og:title" content="Citation Builder: Get Your Business Details Right on More Sites | Amplified Agents">
 <meta property="og:description" content="Citation Builder sends your business name, address and phone to the data networks that directories and apps copy from, tracks each submission, and helps Google trust your listing on Maps.">
 <meta property="og:url" content="https://amplifiedagents.ai/citation-builder">
-<meta property="og:image" content="https://amplifiedagents.ai/og-image.png">
+<meta property="og:image" content="https://amplifiedagents.ai/assets/og/citation-builder.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Amplified Agents logo">
+<meta property="og:image:alt" content="Amplified Agents: Citation Builder">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://amplifiedagents.ai/og-image.png">
+<meta name="twitter:image" content="https://amplifiedagents.ai/assets/og/citation-builder.png">
 <meta name="twitter:title" content="Citation Builder: Get Your Business Details Right on More Sites | Amplified Agents">
 <meta name="twitter:description" content="Citation Builder sends your business name, address and phone to the data networks that directories and apps copy from, tracks each submission, and helps Google trust your listing on Maps.">
 <!-- /social -->
@@ -34,14 +34,86 @@
   "@graph": [
     {
       "@type": "Service",
+      "@id": "https://amplifiedagents.ai/citation-builder#service",
       "name": "Citation Builder",
+      "serviceType": "Citation building",
       "description": "Citation Builder sends your business name, address and phone to the data networks that directories and apps copy from, tracks each submission, and helps Google trust your listing on Maps.",
       "url": "https://amplifiedagents.ai/citation-builder",
       "provider": {
-        "@type": "Organization",
-        "name": "Amplified Agents",
-        "url": "https://amplifiedagents.ai/"
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United States"
+      },
+      "isRelatedTo": [
+        {
+          "@id": "https://amplifiedagents.ai/agents/reggie-reputation-specialist#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/maps-ranking#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/products/listing-sync#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/products/reputation-manager#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/products/google-business-profile-optimization#service"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#presence-power"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#growth-bundle"
+        },
+        {
+          "@id": "https://amplifiedagents.ai/packages#full-workforce"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://amplifiedagents.ai/citation-builder#webpage",
+      "url": "https://amplifiedagents.ai/citation-builder",
+      "name": "Citation Builder: Get Your Business Details Right on More Sites | Amplified Agents",
+      "isPartOf": {
+        "@id": "https://amplifiedagents.ai/#website"
+      },
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://amplifiedagents.ai/citation-builder#breadcrumb"
+      },
+      "about": {
+        "@id": "https://amplifiedagents.ai/citation-builder#service"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://amplifiedagents.ai/citation-builder#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://amplifiedagents.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Packages",
+          "item": "https://amplifiedagents.ai/packages"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Citation Builder",
+          "item": "https://amplifiedagents.ai/citation-builder"
+        }
+      ]
     },
     {
       "@type": "FAQPage",
