@@ -325,11 +325,9 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .about-team img{width:72px;height:72px;border-radius:50%;background:#F3F4F6}
 .about-team h3{margin:10px 0 4px;font-size:1.05rem}
 .about-team p{margin:0;color:var(--muted);font-size:.9rem}
-.founder{display:flex;gap:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;max-width:720px}
-.founder-av{width:96px;height:96px;border-radius:50%;background:#0E1A2B;color:#5FD3CB;display:grid;place-items:center;font:800 1.6rem Montserrat,sans-serif;flex:none}
 .ways{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ways article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-@media(max-width:800px){.statrow,.ways{grid-template-columns:1fr}.founder{align-items:flex-start}}
+@media(max-width:800px){.statrow,.ways{grid-template-columns:1fr}}
 
 @media (min-width:901px) and (max-width:1180px){.nav{gap:8px}.nav .menu{gap:8px}.hdr-phone{font-size:.8rem;gap:6px}.hdr-cta{padding-left:10px;padding-right:10px;font-size:.78rem}.brand .logo,.brand svg{height:40px;width:auto}}
 .nav .dd{position:relative}
