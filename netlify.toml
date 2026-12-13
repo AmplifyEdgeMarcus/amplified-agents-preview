@@ -303,7 +303,25 @@
   force = true
 
 [[redirects]]
+  from = "/products/full-service-agency.html"
+  to = "/products/full-service-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/done-for-you-website"
+  to = "/products/full-service-agency"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/products/done-for-you-website.html"
-  to = "/products/done-for-you-website"
+  to = "/products/full-service-agency"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
   status = 301
   force = true

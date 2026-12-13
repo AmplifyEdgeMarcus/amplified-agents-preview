@@ -1179,6 +1179,7 @@ def sitemaps_and_redirects() -> None:
 
 
 def main() -> None:
+    raise SystemExit("Already applied. The Done-For-You Website is now the Full-Service Agency page. Do not re-run.")
     assert_lengths()
     # Clone new pages from the builder before global replacements, then fix everything.
     write_dfy()
