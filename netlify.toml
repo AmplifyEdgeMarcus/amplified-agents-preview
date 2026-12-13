@@ -295,3 +295,15 @@
   to = "/products/seo-aeo"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/done-for-you-website.html"
+  to = "/products/done-for-you-website"
+  status = 301
+  force = true
