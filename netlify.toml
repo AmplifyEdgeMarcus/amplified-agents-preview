@@ -235,3 +235,63 @@
   to = "/blog/online-reviews-and-local-listings"
   status = 301
   force = true
+
+[[redirects]]
+  from = "/products/ai-website-builder.html"
+  to = "/products/ai-website-builder"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/listing-sync.html"
+  to = "/products/listing-sync"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/citation-builder.html"
+  to = "/citation-builder"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/reputation-manager.html"
+  to = "/products/reputation-manager"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/google-business-profile-optimization.html"
+  to = "/products/google-business-profile-optimization"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/social-media-planner.html"
+  to = "/products/social-media-planner"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/campaigns-pro.html"
+  to = "/products/campaigns-pro"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/ai-chat-voice-receptionist.html"
+  to = "/products/ai-chat-voice-receptionist"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/self-updating-crm.html"
+  to = "/products/self-updating-crm"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/products/seo-aeo.html"
+  to = "/products/seo-aeo"
+  status = 301
+  force = true
