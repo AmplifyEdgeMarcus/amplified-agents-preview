@@ -1,15 +1,12 @@
 /* Pushes custom events to dataLayer for GTM-TX3VPNSL.
    GA4 (G-CW6NZWDRBD) loads only from the container, not from this file.
 
-   chat_open fires once per page view, and only after a user action: a click
-   on a control that calls openChat(), or a click that focuses the chat
-   launcher iframe. Widget startup resizes are ignored.
-
-   chat_message_sent and chat_lead fire only when the widget posts
-   {type:"webchat:analytics"} with that event name, or with message_sent /
-   chat_message / lead / lead_captured. The parent script already copies that
-   payload onto dataLayer. It exposes sendMessage, fillMessage, and clear,
-   and has no lead or message callback.
+   Chat events are translated from the widget's own dataLayer events.
+   Nothing here infers chat_open from resize, focus, or page load.
+   The first inbx_web_chat_clicked_fab_openclose_widget per page view
+   becomes chat_open. The first inbx_web_chat_clicked_send_message or
+   inbx_web_chat_start_chat becomes chat_message_sent. The first
+   inbx_web_chat_lead_captured becomes chat_lead.
 
    scroll_depth is measured on the element that actually scrolls (the
    document, or the largest overflow container when the document does not).
@@ -36,25 +33,6 @@
     return window.location.href;
   }
 
-  var chatOpened = false;
-
-  function markChatOpen() {
-    if (chatOpened) return;
-    chatOpened = true;
-    push("chat_open", { page_location: pageLocation() });
-  }
-
-  function wrapOpenChat() {
-    if (typeof window.openChat !== "function" || window.openChat.__tracked) return;
-    var original = window.openChat;
-    function wrapped() {
-      markChatOpen();
-      return original.apply(this, arguments);
-    }
-    wrapped.__tracked = true;
-    window.openChat = wrapped;
-  }
-
   document.addEventListener(
     "click",
     function (event) {
@@ -77,10 +55,6 @@
           page_location: pageLocation(),
         });
         return;
-      }
-      var onclick = el.getAttribute("onclick") || "";
-      if (onclick.indexOf("openChat") !== -1) {
-        markChatOpen();
       }
       var isButton = el.classList && el.classList.contains("btn");
       var isPrimary =
@@ -122,60 +96,59 @@
     });
   }
 
-  wrapOpenChat();
-  document.addEventListener("DOMContentLoaded", wrapOpenChat);
+  var chatOpenFired = false;
+  var chatMessageFired = false;
+  var chatLeadFired = false;
+  var scanned = 0;
 
-  function isChatLauncher(node) {
-    if (!node || node.nodeType !== 1) return false;
-    if (node.tagName === "IFRAME") {
-      var id = node.id || "";
-      if (id.indexOf("webchat-floating-iframe-") === 0) return true;
-      if (node.getAttribute("data-widget-id")) return true;
+  function translateChat(entry) {
+    if (!entry || typeof entry !== "object") return;
+    var name = entry.event;
+    if (name === "inbx_web_chat_clicked_fab_openclose_widget") {
+      if (chatOpenFired) return;
+      chatOpenFired = true;
+      push("chat_open", { page_location: pageLocation(), source_event: name });
+      return;
     }
-    if (node.classList && node.classList.contains("chat-fab")) return true;
-    return false;
+    if (name === "inbx_web_chat_clicked_send_message" || name === "inbx_web_chat_start_chat") {
+      if (chatMessageFired) return;
+      chatMessageFired = true;
+      push("chat_message_sent", { page_location: pageLocation(), source_event: name });
+      return;
+    }
+    if (name === "inbx_web_chat_lead_captured") {
+      if (chatLeadFired) return;
+      chatLeadFired = true;
+      push("chat_lead", { page_location: pageLocation(), source_event: name });
+    }
   }
 
-  document.addEventListener(
-    "click",
-    function (event) {
-      var node = event.target;
-      if (node && node.nodeType !== 1) node = node.parentElement;
-      if (isChatLauncher(node) || (node && node.closest && isChatLauncher(node.closest("iframe, .chat-fab")))) {
-        markChatOpen();
-      }
-    },
-    true
-  );
+  function scanChatEvents() {
+    var layer = window.dataLayer;
+    for (var i = scanned; i < layer.length; i++) translateChat(layer[i]);
+    scanned = layer.length;
+  }
 
-  document.addEventListener(
-    "focusin",
-    function (event) {
-      if (isChatLauncher(event.target)) markChatOpen();
-    },
-    true
-  );
-
-  window.addEventListener("blur", function () {
-    if (isChatLauncher(document.activeElement)) markChatOpen();
-  });
-
-  window.addEventListener("message", function (event) {
-    var data = event.data;
-    if (!data || typeof data !== "object" || data.type !== "webchat:analytics" || !data.detail) return;
-    var frame = document.querySelector('iframe[id^="webchat-floating-iframe-"]');
-    if (!frame || !frame.contentWindow || event.source !== frame.contentWindow) return;
-    var name = String(data.detail.event || data.detail.event_name || "");
-    var lower = name.toLowerCase();
-    var mapped = "";
-    if (lower === "chat_message_sent" || lower === "message_sent" || lower === "chat_message") {
-      mapped = "chat_message_sent";
-    } else if (lower === "chat_lead" || lower === "lead" || lower === "lead_captured") {
-      mapped = "chat_lead";
+  function hookDataLayer() {
+    var layer = window.dataLayer;
+    if (!layer || (layer.push && layer.push.__aaTracked)) return;
+    var nativePush = layer.push.bind(layer);
+    function trackedPush() {
+      var result = nativePush.apply(layer, arguments);
+      for (var i = 0; i < arguments.length; i++) translateChat(arguments[i]);
+      scanned = layer.length;
+      return result;
     }
-    if (!mapped || lower === mapped) return;
-    push(mapped, { page_location: pageLocation(), source_event: name });
-  });
+    trackedPush.__aaTracked = true;
+    layer.push = trackedPush;
+  }
+
+  hookDataLayer();
+  scanChatEvents();
+  window.setInterval(function () {
+    hookDataLayer();
+    scanChatEvents();
+  }, 500);
 
   var scrollThresholds = [25, 50, 75, 90];
   var scrollFired = {};
