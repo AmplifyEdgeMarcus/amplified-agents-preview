@@ -462,8 +462,9 @@ def css_fixes() -> None:
 .agency-ways p{color:var(--muted)}
 @media(max-width:800px){.agency-ways{grid-template-columns:1fr}}
 """
+    marker = "</style>\n<script src=\"https://cdn.apigateway.co/webchat-client..prod/sdk.js\""
     if ".agency-ways{" not in index:
-        index = index.replace("</style>\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-3CD3Y880T6\"></script>", agency_css + "</style>\n<script async src=\"https://www.googletagmanager.com/gtag/js?id=G-3CD3Y880T6\"></script>", 1)
+        index = index.replace(marker, agency_css + marker, 1)
     write(ROOT / "index.html", index)
 
 
@@ -1096,17 +1097,26 @@ def redirects() -> None:
 <meta name="twitter:title" content="{e(title)}">
 <meta name="twitter:description" content="{e(desc)}">"""
         body = f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
+new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+}})(window,document,'script','dataLayer','GTM-TX3VPNSL');</script>
+<!-- End Google Tag Manager -->
+<script src="/assets/js/tracking.js" defer></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 {social}
 <link rel="canonical" href="{canon}"><meta http-equiv="refresh" content="0; url={href}">
 <script>location.replace("{href}")</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/assets/logo/favicon-192.png" type="image/png" sizes="192x192"><link rel="icon" type="image/svg+xml" href="/assets/logo/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/assets/logo/favicon-32.png"><link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0E1A2B">
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3CD3Y880T6"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-3CD3Y880T6');</script>
 <script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="43fea12b-f349-11f1-8ccc-3e7571a5db54" defer></script>
 </head>
-<body style="font-family:Inter,Arial,sans-serif;padding:40px"><h1>{e(h1)}</h1><p>This page has moved. <a href="{href}">Continue to the new page</a>.</p></body></html>
+<body style="font-family:Inter,Arial,sans-serif;padding:40px"><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TX3VPNSL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) --><h1>{e(h1)}</h1><p>This page has moved. <a href="{href}">Continue to the new page</a>.</p></body></html>
 """
         write(ROOT / rel, body)
 
