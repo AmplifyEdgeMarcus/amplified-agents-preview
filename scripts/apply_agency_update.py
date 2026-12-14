@@ -199,7 +199,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
         "Growth Bundle and Full Workforce can add a one-time $500 website setup, separate from their regular setup fee."
     )
     extras = (
-        "Some individual products have a listed price. Custom Logo Design is $750 one-time. GBP Optimization is $299 a month. "
+        "Some individual products have a listed price. Custom Logo Design is $750 one-time. GBP Optimization is $399 a month. "
         "Google Maps Ranking is $499 a month. Full Service Maps + AI Rankings is $899 a month. "
         "Google Business Profile Re-verification is $350 one-time. Social Build Page is $500 one-time. "
         "The AI Team Care Plan is $49 a month. SEO/AEO is Tier 1, Local at $1,500 a month, Tier 2, Multi-Location at $2,500 a month, "
