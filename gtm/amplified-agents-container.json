@@ -644,7 +644,7 @@
                   {
                     "type": "TEMPLATE",
                     "key": "parameterValue",
-                    "value": "{{Scroll Depth Threshold}}"
+                    "value": "{{dlv - percent_scrolled}}"
                   }
                 ]
               }
@@ -915,34 +915,24 @@
         "accountId": "6437888365",
         "containerId": "327821675",
         "triggerId": "38",
-        "name": "Scroll Depth - vertical 25 50 75 90",
+        "name": "CE - scroll_depth",
         "fingerprint": "1734211800000",
-        "type": "SCROLL_DEPTH",
-        "parameter": [
+        "type": "CUSTOM_EVENT",
+        "customEventFilter": [
           {
-            "type": "TEMPLATE",
-            "key": "verticalThresholdUnits",
-            "value": "PERCENT"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "verticalThresholdsPercent",
-            "value": "25,50,75,90"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "verticalThresholdOn",
-            "value": "true"
-          },
-          {
-            "type": "BOOLEAN",
-            "key": "horizontalThresholdOn",
-            "value": "false"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "triggerStartOption",
-            "value": "WINDOW_LOAD"
+            "type": "EQUALS",
+            "parameter": [
+              {
+                "type": "TEMPLATE",
+                "key": "arg0",
+                "value": "{{_event}}"
+              },
+              {
+                "type": "TEMPLATE",
+                "key": "arg1",
+                "value": "scroll_depth"
+              }
+            ]
           }
         ]
       },
@@ -953,29 +943,7 @@
         "name": "Timer - 30s x 4 - All Pages",
         "fingerprint": "1734211800000",
         "type": "TIMER",
-        "parameter": [
-          {
-            "type": "TEMPLATE",
-            "key": "interval",
-            "value": "30000"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "limit",
-            "value": "4"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "eventName",
-            "value": "gtm.timer"
-          },
-          {
-            "type": "TEMPLATE",
-            "key": "uniqueTriggerId",
-            "value": "engagedTime30s"
-          }
-        ],
-        "filter": [
+        "autoEventFilter": [
           {
             "type": "MATCH_REGEX",
             "parameter": [
@@ -991,7 +959,19 @@
               }
             ]
           }
-        ]
+        ],
+        "eventName": {
+          "type": "TEMPLATE",
+          "value": "gtm.timer"
+        },
+        "interval": {
+          "type": "TEMPLATE",
+          "value": "30000"
+        },
+        "limit": {
+          "type": "TEMPLATE",
+          "value": "4"
+        }
       }
     ],
     "variable": [
@@ -1167,6 +1147,31 @@
             "type": "TEMPLATE",
             "key": "name",
             "value": "source_event"
+          }
+        ]
+      },
+      {
+        "accountId": "6437888365",
+        "containerId": "327821675",
+        "variableId": "49",
+        "name": "dlv - percent_scrolled",
+        "fingerprint": "1734211800000",
+        "type": "v",
+        "parameter": [
+          {
+            "type": "INTEGER",
+            "key": "dataLayerVersion",
+            "value": "2"
+          },
+          {
+            "type": "BOOLEAN",
+            "key": "setDefaultValue",
+            "value": "false"
+          },
+          {
+            "type": "TEMPLATE",
+            "key": "name",
+            "value": "percent_scrolled"
           }
         ]
       },
