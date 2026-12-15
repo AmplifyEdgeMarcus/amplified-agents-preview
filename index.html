@@ -74,12 +74,12 @@ footer.site .brand .logo{height:64px;max-width:100%}
   background:radial-gradient(800px 480px at 15% 0%,rgba(18,163,154,.30),transparent 60%),radial-gradient(900px 600px at 90% 30%,rgba(95,211,203,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%)}
 @supports not (min-height:1svh){.hero{min-height:calc(100vh - 71px)}}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
-.hero .eyebrow{color:var(--mint);margin-bottom:var(--hero-stack)}
+.hero .eyebrow{color:var(--mint);margin-bottom:10px}
 .htext{position:relative;text-align:center;max-width:1100px;margin:0 auto;width:100%}
-.hero h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.04;margin:0 0 var(--hero-stack)}
+.hero h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.04;margin:0 0 12px}
 .hero h1 .t{display:block;background:linear-gradient(90deg,#5FD3CB,#12A39A 50%,#9BE8E2);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-.hero .lead{color:#C5D2E0;margin:0 auto;font-size:1.08rem;max-width:720px}
+.hero .lead{color:#C5D2E0;margin:0 auto 16px;font-size:1.08rem;max-width:720px}
 .hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:var(--hero-cta-gap)}
 p:has(> .btn){margin-top:var(--hero-cta-gap)}
 .checks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:12px 0 0;color:#B9C6D6;font-size:.92rem}
@@ -108,8 +108,8 @@ p:has(> .btn){margin-top:var(--hero-cta-gap)}
 .chip-chat{left:0;bottom:0}.chip-call{right:0;bottom:0;animation-delay:-3s}
 @media (max-height:820px) and (min-width:901px){
   .hero{padding-top:14px}
-  .hero h1{font-size:clamp(1.9rem,3.5vw,3rem);margin:0 0 var(--hero-stack)}
-  .hero .lead{font-size:1.02rem}
+  .hero h1{font-size:clamp(1.9rem,3.5vw,3rem);margin:0 0 10px}
+  .hero .lead{margin-bottom:12px;font-size:1.02rem}
   .checks{margin-top:10px}
   .char{width:clamp(72px,11.6vw,150px)}
   .stage{padding-bottom:128px}
@@ -288,7 +288,7 @@ section{position:relative}
 .pkg-mini .who{margin:10px 0 0;color:var(--ink);font-size:.88rem;line-height:1.4;font-weight:600}
 .pkg-mini.hot .who{color:#E7F7F5}
 .pkg-mini .tag{position:absolute;top:-13px;right:18px;background:var(--teal);color:#fff;font:800 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.pkg-cta{text-align:center;margin:var(--hero-cta-gap) 0 0}
+.pkg-cta{text-align:center;margin:32px 0 0}
 .pkg-cta .btn{min-width:220px;justify-content:center}
 @media (max-width:1100px){.pkg-strip{grid-template-columns:repeat(2,1fr);gap:24px}}
 @media (max-width:640px){.pkg-strip{grid-template-columns:1fr}}
@@ -399,7 +399,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 /* home: four steps, getting started strip, where they work, control */
 .steps.four{grid-template-columns:repeat(4,1fr)}.steps.four::before{left:12%;right:12%}
 .steps .ico{color:var(--teal-d);margin-bottom:10px}
-.morelink{margin-top:var(--hero-cta-gap);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.morelink{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .start{margin-top:48px;display:grid;grid-template-columns:auto repeat(3,1fr);gap:14px;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px}
 .start>b{align-self:center;font:800 1rem Montserrat,sans-serif;padding:0 10px}
 .start div{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line);font-size:.92rem;color:var(--muted)}
@@ -454,13 +454,13 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 @media (max-width:600px){
  :root{--hero-stack:14px;--hero-cta-gap:26px}
  .wrap{padding:0 18px}
- .hero{min-height:0;padding-top:10px;padding-bottom:76px}.hero .lead{font-size:.95rem;line-height:1.45}
+ .hero{min-height:0;padding-top:10px;padding-bottom:76px}.hero .lead{font-size:.95rem;line-height:1.45;margin-bottom:12px}
  .checks{gap:6px 12px;font-size:.8rem;margin-top:8px}
  .stage{order:-1;margin:0 auto 8px;padding:2px 8px 16px;width:100%}
  .lineup{flex-wrap:wrap;max-width:400px;margin:0 auto;gap:4px 6px;align-items:flex-end}
  .char{width:calc((100% - 18px) / 4);max-width:88px;margin:0;transform:none}
  .stage::after{bottom:4px;height:56px}
- .hero h1{font-size:1.9rem;margin:0 0 var(--hero-stack)}.hero .eyebrow{font-size:.64rem;margin-bottom:var(--hero-stack)}.hbtns{gap:8px}.hbtns .btn{padding:10px 16px}
+ .hero h1{font-size:1.9rem;margin:0 0 8px}.hero .eyebrow{font-size:.64rem;margin-bottom:6px}.hbtns{gap:8px}.hbtns .btn{padding:10px 16px}
  .cluster img{width:17vw;margin:0 -3vw}.cluster img:nth-child(odd){margin-bottom:14px}
  .char .tag{display:none}
  .snap{padding:20px;border-radius:20px}.snap form{grid-template-columns:1fr;grid-template-areas:"biz" "web" "name" "phone" "email" "consent" "go" "fine"}.snap .go{width:100%;justify-self:stretch}
@@ -775,6 +775,133 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 .agency-ways h3{margin:0 0 8px}
 .agency-ways p{color:var(--muted)}
 @media(max-width:800px){.agency-ways{grid-template-columns:1fr}}
+
+/* Home redesign */
+main.hm .hm-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(700px 420px at 12% 0%,rgba(95,211,203,.35),transparent 55%),radial-gradient(900px 520px at 90% 20%,rgba(18,163,154,.45),transparent 60%),linear-gradient(165deg,#0E1A2B 0%,#0C3B44 55%,#0E6A64 100%);padding:78px 0 92px}
+main.hm .hm-hero .eyebrow{margin-bottom:var(--hero-stack)}
+main.hm .hm-hero h1{font:900 clamp(2.7rem,6.2vw,5.2rem)/.98 Montserrat,sans-serif;letter-spacing:-.045em;margin:0 0 var(--hero-stack);max-width:12ch}
+main.hm .hm-hero .lead{max-width:36rem;color:#E4F4F2;font-size:1.15rem;margin:0}
+main.hm .hm-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.9fr);gap:48px;align-items:center}
+main.hm .hm-video{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:perspective(1100px) rotateY(-7deg);border:2px solid transparent;background:linear-gradient(#0E1A2B,#0E1A2B) padding-box,linear-gradient(120deg,#5FD3CB,#12A39A,#1AA8C9) border-box}
+main.hm .yt-lite{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#0E1A2B;cursor:pointer;color:#fff}
+main.hm .yt-lite img{width:100%;height:100%;object-fit:cover;display:block}
+main.hm .yt-lite .play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#12A39A;display:grid;place-items:center;box-shadow:0 12px 30px rgba(18,163,154,.45)}
+main.hm .hm-sec{padding:108px 0}
+main.hm .hm-sec h2{font:900 clamp(2rem,4.4vw,3.6rem)/1.02 Montserrat,sans-serif;letter-spacing:-.04em;margin:8px 0 14px}
+main.hm .hm-sec .lead{max-width:40rem;color:#3D4A5A;font-size:1.08rem}
+main.hm .hm-need{background:linear-gradient(180deg,#E7FAF8 0%,#fff 70%)}
+main.hm .hm-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+main.hm .hm-chip{border:1px solid #12A39A;background:#fff;color:#0E1A2B;border-radius:999px;padding:10px 16px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+main.hm .hm-chip.on{background:#0E1A2B;color:#fff;border-color:#0E1A2B}
+main.hm .hm-need-out{min-height:3.2rem;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px rgba(18,163,154,.12)}
+main.hm .hm-need-out a{color:#0C7F78;font-weight:700}
+main.hm .hm-agents{color:#fff;background:radial-gradient(600px 400px at 20% 0%,rgba(95,211,203,.35),transparent 60%),radial-gradient(700px 480px at 90% 80%,rgba(26,168,201,.35),transparent 55%),linear-gradient(180deg,#0E1A2B,#0A3C44)}
+main.hm .hm-agents h2,main.hm .hm-agents .lead{color:#fff}
+main.hm .hm-agents .lead{color:#D5E8E6}
+main.hm .hm-stage{position:relative;height:480px;perspective:1400px;margin-top:10px;touch-action:pan-y}
+main.hm .hm-spin{position:absolute;inset:0;transform-style:preserve-3d}
+main.hm .hm-card{position:absolute;left:50%;top:50%;width:230px;height:330px;margin:-165px 0 0 -115px;background:none;border:0;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .45s}
+main.hm .hm-card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s}
+main.hm .hm-card.is-flip .hm-card-inner{transform:rotateY(180deg)}
+main.hm .hm-front,main.hm .hm-back{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:16px;text-align:center}
+main.hm .hm-front{justify-content:flex-start;background:linear-gradient(#fff,#F4FFFE) padding-box,linear-gradient(140deg,var(--tint,#12A39A),#5FD3CB) border-box;border:3px solid transparent;color:#0E1A2B;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+main.hm .hm-front img{width:100%;height:200px;object-fit:cover;object-position:center 18%;border-radius:18px;margin-bottom:10px;background:#E7FAF8}
+main.hm .hm-front b{font:800 1.15rem Montserrat,sans-serif}
+main.hm .hm-front span,main.hm .hm-back span{color:#5B6777;font-size:.9rem}
+main.hm .hm-back{transform:rotateY(180deg);background:linear-gradient(180deg,#fff,#E7FAF8);color:#0E1A2B;border:3px solid var(--tint,#12A39A);justify-content:center;gap:8px}
+main.hm .hm-back p{margin:0;font-size:.92rem;line-height:1.45}
+main.hm .hm-back a{color:#0C7F78;font-weight:800}
+main.hm .hm-card.is-hot .hm-front{box-shadow:0 0 0 4px var(--tint,#12A39A),0 20px 50px rgba(18,163,154,.45)}
+main.hm .hm-nav{display:flex;gap:10px;justify-content:center;margin-top:8px}
+main.hm .hm-nav button{width:46px;height:46px;border-radius:50%;border:0;background:#12A39A;color:#fff;font-size:1.3rem;cursor:pointer}
+main.hm .hm-how{background:#fff}
+main.hm .hm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+main.hm .hm-step{border-radius:26px;padding:28px 22px;min-height:190px;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#12A39A,#5FD3CB,#1AA8C9) border-box;border:2px solid transparent}
+main.hm .hm-step .n{font:900 2rem Montserrat,sans-serif;color:#12A39A}
+main.hm .hm-step h3{margin:6px 0}
+main.hm .hm-day{color:#fff;background:radial-gradient(500px 280px at 0% 20%,rgba(95,211,203,.3),transparent 60%),linear-gradient(180deg,#07141c,#0E1A2B 40%,#0C4A4A)}
+main.hm .hm-day h2,main.hm .hm-day .lead{color:#fff}
+main.hm .hm-day .lead{color:#D5E8E6}
+main.hm .hm-tl{list-style:none;margin:28px 0 0;padding:0;position:relative}
+main.hm .hm-tl::before{content:"";position:absolute;left:16px;top:8px;bottom:8px;width:3px;background:rgba(255,255,255,.18)}
+main.hm .hm-tl::after{content:"";position:absolute;left:16px;top:8px;width:3px;height:calc(var(--p,0) * (100% - 16px));background:linear-gradient(#5FD3CB,#12A39A);max-height:calc(100% - 16px)}
+main.hm .hm-tl li{position:relative;padding:0 0 28px 52px;opacity:.4;transition:opacity .35s}
+main.hm .hm-tl li.on{opacity:1}
+main.hm .hm-tl li::before{content:"";position:absolute;left:8px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--tint,#12A39A);box-shadow:0 0 0 6px rgba(18,163,154,.25)}
+main.hm .hm-tl time{display:block;font:800 .8rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5FD3CB}
+main.hm .hm-tl h3{margin:2px 0 4px;font-size:1.25rem}
+main.hm .hm-day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:36px;align-items:start}
+main.hm .hm-tl li{cursor:pointer}
+main.hm .hm-tl li:focus{outline:none}
+main.hm .hm-tl li:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+main.hm .hm-actor{position:sticky;top:96px}
+main.hm .hm-actor-card{position:relative;border-radius:32px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 18px 22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px rgba(95,211,203,.35),0 24px 60px rgba(0,0,0,.28);overflow:hidden}
+main.hm .hm-actor-glow{position:absolute;left:8%;right:8%;top:8%;height:62%;border-radius:50%;background:radial-gradient(circle,var(--tint,#12A39A),transparent 68%);filter:blur(2px);opacity:.9}
+main.hm .hm-actor-img{position:relative;width:min(100%,260px);height:300px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:hmBob 4.6s ease-in-out infinite}
+main.hm .hm-actor-card.is-in .hm-actor-img{animation:hmSlide .48s ease,hmBob 4.6s ease-in-out .48s infinite}
+main.hm .hm-job{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:#12A39A;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(18,163,154,.4);animation:hmBob 3.2s ease-in-out infinite}
+main.hm .hm-job svg{width:22px;height:22px}
+main.hm .hm-actor-name{position:relative;margin-top:8px;font:800 1.35rem Montserrat,sans-serif}
+@keyframes hmBob{50%{transform:translateY(-10px) rotateY(-8deg) rotateX(4deg)}}
+@keyframes hmSlide{from{opacity:0;transform:translateX(36px) rotateY(-16deg)}to{opacity:1;transform:none}}
+main.hm .hm-save{background:linear-gradient(180deg,#F3FFFD,#E3F7F5)}
+main.hm .hm-slider{background:#fff;border-radius:28px;padding:28px;max-width:640px;box-shadow:0 16px 40px rgba(18,163,154,.15)}
+main.hm .hm-slider input{width:100%;accent-color:#12A39A}
+main.hm .hm-slider strong{font:900 3rem Montserrat,sans-serif;color:#0E1A2B}
+main.hm .hm-slider > p:last-of-type{margin-bottom:0}
+main.hm .hm-slider > .btn{margin-top:var(--hero-cta-gap)}
+main.hm .hm-pkgs{background:#fff}
+main.hm .hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+main.hm .hm-pkg{display:block;text-decoration:none;color:#0E1A2B;background:#fff;border-radius:24px;padding:22px 18px;border:2px solid #E2E7EC;transition:transform .25s,border-color .25s,box-shadow .25s}
+main.hm .hm-pkg.on,main.hm .hm-pkg:hover{border-color:#12A39A;transform:translateY(-6px);box-shadow:0 18px 40px rgba(18,163,154,.18);background:linear-gradient(180deg,#fff,#F3FFFD)}
+main.hm .hm-pkg b{display:block;font:800 1.15rem Montserrat,sans-serif}
+main.hm .hm-pkg .pr{font:900 1.8rem Montserrat,sans-serif;margin:8px 0 4px}
+main.hm .hm-pkg .pr small{font-size:.85rem;font-weight:600;color:#5B6777}
+main.hm .hm-pkg p{margin:0;color:#5B6777}
+main.hm .hm-agency{color:#fff;background:radial-gradient(640px 320px at 100% 0%,rgba(95,211,203,.4),transparent 55%),linear-gradient(120deg,#0E1A2B,#0C7F78)}
+main.hm .hm-agency h2,.hm-agency .lead{color:#fff}
+main.hm .hm-agency .lead{color:#E7F6F4}
+main.hm .hm-trust{background:linear-gradient(180deg,#fff,#E9F8F6)}
+main.hm .hm-trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+main.hm .hm-trust-row article{background:#fff;border-radius:24px;padding:28px 18px;text-align:center;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(160deg,#12A39A,#5FD3CB) border-box}
+main.hm .hm-trust-row strong{display:block;font:900 clamp(2rem,4vw,3.2rem)/1 Montserrat,sans-serif;color:#0E1A2B}
+main.hm .hm-faq details{background:#fff;border-radius:18px;padding:14px 18px;margin:10px 0;border:1px solid #D5EDEA}
+main.hm .hm-faq h3{margin:0;font-size:1.05rem}
+main.hm .hm-faq p{color:#3D4A5A}
+main.hm .hm-close{background:linear-gradient(180deg,#0E1A2B,#12343a);color:#fff}
+main.hm .hm-close h2,.hm-close .lead{color:#fff}
+main.hm .hm-close .lead{color:#D5E8E6}
+main.hm .hm-close-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+main.hm .snap{display:block;background:#fff;color:#0E1A2B;border-radius:28px;padding:22px;box-shadow:none}
+main.hm .snap h3{margin:0 0 6px;color:#0E1A2B}
+main.hm .snap form{grid-template-columns:1fr 1fr;grid-template-areas:"biz web" "name phone" "email email" "consent consent" "go go" "fine fine"}
+main.hm .center{text-align:center}
+main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
+@media (max-width:900px){
+ main.hm .hm-split,main.hm .hm-steps,main.hm .hm-grid,main.hm .hm-trust-row,main.hm .hm-close-grid{grid-template-columns:1fr}
+ main.hm .hm-video{transform:none}
+ main.hm .hm-stage{height:auto;perspective:none}
+ main.hm .hm-spin{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;transform:none !important;padding-bottom:12px}
+ main.hm .hm-card{position:relative;left:auto;top:auto;margin:0;flex:0 0 78%;height:300px;scroll-snap-align:center;transform:none !important}
+ main.hm .hm-sec{padding:72px 0}
+ main.hm .hm-day-grid{grid-template-columns:1fr}
+ main.hm .hm-actor{position:sticky;top:64px;z-index:3;order:-1}
+ main.hm .hm-actor-card{min-height:0;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 14px;margin-bottom:8px}
+ main.hm .hm-actor-glow{height:100%;top:0}
+ main.hm .hm-actor-img{width:92px;height:92px;object-fit:cover;object-position:center 15%;border-radius:22px}
+ main.hm .hm-job{right:10px;top:10px;width:34px;height:34px}
+ main.hm .snap form{grid-template-columns:1fr;grid-template-areas:"biz" "web" "name" "phone" "email" "consent" "go" "fine"}
+}
+@media (prefers-reduced-motion: reduce){
+ main.hm .hm-video{transform:none}
+ main.hm .hm-card-inner{transition:none}
+ main.hm .hm-stage{height:auto;perspective:none}
+ main.hm .hm-spin{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;transform:none !important}
+ main.hm .hm-card{position:relative;left:auto;top:auto;margin:0;width:auto;height:280px;transform:none !important}
+ main.hm .hm-actor-img,main.hm .hm-job,main.hm .hm-actor-card.is-in .hm-actor-img{animation:none}
+ main.hm .hm-actor-img{transition:opacity .25s}
+}
+
 </style>
 <script src="https://cdn.apigateway.co/webchat-client..prod/sdk.js" data-widget-id="43fea12b-f349-11f1-8ccc-3e7571a5db54" defer></script>
 <script type="application/ld+json">
@@ -866,7 +993,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
       "primaryImageOfPage": "https://amplifiedagents.ai/assets/og/home.png",
       "subjectOf": [
         {
-          "@id": "https://youtu.be/Kym9oOzmIIM"
+          "@id": "https://youtu.be/jCa2G5Ujong"
         }
       ]
     },
@@ -967,12 +1094,12 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
     },
     {
       "@type": "VideoObject",
-      "@id": "https://youtu.be/Kym9oOzmIIM",
-      "name": "How Much Time and Money Can AI Agents Save You? | Amplified Agents (Whiteboard)",
-      "description": "A short whiteboard from Amplified Agents on how much time an AI team can take off your plate. It runs just under two minutes. The hours in the example on the home page are a sample, not a promise.",
-      "thumbnailUrl": "https://i.ytimg.com/vi/Kym9oOzmIIM/hqdefault.jpg",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/Kym9oOzmIIM",
-      "contentUrl": "https://youtu.be/Kym9oOzmIIM",
+      "@id": "https://youtu.be/jCa2G5Ujong",
+      "name": "Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing",
+      "description": "Meet the seven AI agents on the Amplified Agents marketing team.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/jCa2G5Ujong/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/jCa2G5Ujong",
+      "contentUrl": "https://youtu.be/jCa2G5Ujong",
       "publisher": {
         "@id": "https://amplifiedagents.ai/#organization"
       },
@@ -986,7 +1113,7 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
         "@id": "https://www.youtube.com/@amplifiedagents#channel"
       },
       "uploadDate": "2026-12-12",
-      "duration": "PT2M1S"
+      "duration": "PT1M24S"
     }
   ]
 }
@@ -1027,310 +1154,195 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
-<main id="main">
-<section class="hero" id="top">
- <div class="wrap htext">
-  <span class="eyebrow">Your in-house AI marketing team</span>
-  <h1>Your marketing team is hired. <span class="t">They never clock out.</span></h1>
-  <p class="lead">Seven AI specialists answer leads, earn reviews, post on social, build your web pages and keep you found on Google and AI search. Run them yourself, work with our team, or have us run them for you.</p>
-  <div class="hbtns"><a class="btn btn-teal" href="https://bookmenow.info/book/laurawillis/45-minute">Book a demo <span class="arr">→</span></a><a class="btn btn-ghost" href="#snapshot">Get my free Snapshot Report</a></div>
-  <ul class="checks"><li>Answers leads 24/7</li><li>Set up for you</li><li>One plain-English monthly report</li></ul>
-  <div class="chip-ill chip-chat" aria-hidden="true"><small>Illustration</small><img src="assets/chat-256.webp" alt=""><div><b>Callie · Chat</b>“Hi! How can I help today?”</div></div>
-  <div class="chip-ill chip-call" aria-hidden="true"><small>Illustration</small><img src="assets/piper-256.webp" alt=""><div><b>Piper · Voice</b>Answering a call <span class="wave"><i></i><i></i><i></i><i></i></span></div></div>
- </div>
- <div class="stage" id="stage">
-  <div class="lineup"><a class="char" href="#team" data-go="chat" style="--arc:8px;--s:1;--d:1;--i:0;z-index:7" aria-label="Meet Callie, Chat Receptionist"><span class="bob"><span class="halo"></span><img src="assets/cutouts/chat.webp" alt="" width="720" height="720"><span class="tag"><b>Callie</b>Chat Receptionist</span></span></a><a class="char" href="#team" data-go="piper" style="--arc:5px;--s:1;--d:1;--i:1;z-index:8" aria-label="Meet Piper, Voice Receptionist"><span class="bob"><span class="halo"></span><img src="assets/cutouts/piper.webp" alt="" width="720" height="720"><span class="tag"><b>Piper</b>Voice Receptionist</span></span></a><a class="char" href="#team" data-go="sunny" style="--arc:3px;--s:1;--d:1;--i:2;z-index:9" aria-label="Meet Sunny, Social Media &amp; Content Manager"><span class="bob"><span class="halo"></span><img src="assets/cutouts/sunny.webp" alt="" width="720" height="720"><span class="tag"><b>Sunny</b>Social Media &amp; Content Manager</span></span></a><a class="char" href="#team" data-go="reggie" style="--arc:0px;--s:1;--d:1;--i:3;z-index:10" aria-label="Meet Reggie, Reputation Specialist"><span class="bob"><span class="halo"></span><img src="assets/cutouts/reggie.webp" alt="" width="720" height="720"><span class="tag"><b>Reggie</b>Reputation Specialist</span></span></a><a class="char" href="#team" data-go="jeb" style="--arc:3px;--s:1;--d:1;--i:4;z-index:9" aria-label="Meet Jeb, AI Sales Assistant"><span class="bob"><span class="halo"></span><img src="assets/cutouts/jeb.webp" alt="" width="720" height="720"><span class="tag"><b>Jeb</b>AI Sales Assistant</span></span></a><a class="char" href="#team" data-go="magnus" style="--arc:5px;--s:1;--d:1;--i:5;z-index:8" aria-label="Meet Magnus, Brand Visibility Specialist"><span class="bob"><span class="halo"></span><img src="assets/cutouts/magnus.webp" alt="" width="720" height="720"><span class="tag"><b>Magnus</b>Brand Visibility Specialist</span></span></a><a class="char" href="#team" data-go="wes" style="--arc:8px;--s:1;--d:1;--i:6;z-index:7" aria-label="Meet Wes, Website &amp; Report Builder"><span class="bob"><span class="halo"></span><img src="assets/cutouts/wes.webp" alt="" width="720" height="720"><span class="tag"><b>Wes</b>Website &amp; Report Builder</span></span></a></div>
+<main id="main" class="hm">
+<section class="hm-hero" id="top">
+ <div class="wrap hm-split">
+  <div>
+   <span class="eyebrow">AI agents</span>
+   <h1>Your marketing team never clocks out.</h1>
+   <p class="lead">Seven AI agents, plus a team with over 25 years of marketing expertise. They answer, follow up, post, and keep you found. You stay in charge.</p>
+   <div class="hbtns"><a class="btn btn-teal" href="https://bookmenow.info/book/laurawillis/45-minute">Book a demo</a><a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a></div>
+  </div>
+  <div class="hm-video">
+   <button class="yt-lite" type="button" data-id="jCa2G5Ujong" data-title="Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing" aria-label="Play video: Meet Your AI Marketing Team">
+    <img src="https://i.ytimg.com/vi/jCa2G5Ujong/hqdefault.jpg" alt="" width="480" height="360" decoding="async">
+    <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.2v9.6l8-4.8z"/></svg></span>
+   </button>
+  </div>
  </div>
 </section>
 
-<section class="sec soft" id="agency"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">A full marketing agency</span><h2>Your AI team, backed by real marketers.</h2><p class="lead">You get AI agents that work around the clock and a professional, fully staffed marketing team that plans, builds and manages your marketing.</p><p class="lead">Our team brings over 25 years of marketing expertise. We are certified and trained in how to make the most of AI and integrate it with your marketing.</p></div>
- <div class="agency-ways">
-  <article class="reveal"><h3>Run the tools yourself</h3><p>Use the AI agents on your own, with our team there when you want a hand.</p></article>
-  <article class="reveal" style="--rd:80ms"><h3>Work with our team</h3><p>Plan the work together. Our marketers build and manage it with you.</p></article>
-  <article class="reveal" style="--rd:160ms"><h3><a href="/products/full-service-agency">Have our team run everything</a></h3><p>Our team runs the marketing for you, from the plan to the day-to-day work. <a href="/products/full-service-agency">See the Full-Service Agency</a>.</p></article>
- </div>
- <div class="hbtns reveal"><a class="btn btn-teal" href="#contact">Book a call <span class="arr">→</span></a><a class="btn btn-navy" href="mailto:info@amplifiedagents.ai">Email info@amplifiedagents.ai</a></div>
-</div></section>
-
-<div class="snap-band" id="snapshot"><div class="wrap">
- <div class="snap reveal">
-  <div><span class="eyebrow">Free</span><h2>Get your free Snapshot Report</h2><p class="small">See how your business shows up online: listings, reviews, social, website and ads.</p></div>
-  <form name="snapshot" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
-   <input type="hidden" name="form-name" value="snapshot">
-   <p class="hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-   <label class="fld-biz">Business name<input required name="business-name" autocomplete="organization"></label>
-   <label class="fld-web">Website<input name="website" type="url" placeholder="https://" autocomplete="url"></label>
-   <label class="fld-name">Your name<input required name="name" autocomplete="name"></label>
-   <label class="fld-phone">Phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
-   <label class="fld-email">Email<input required name="email" type="email" autocomplete="email"></label>
-   <label class="consent"><input type="checkbox" name="sms-consent" value="yes"><span>I agree to receive text messages from Amplified Agents about my request, scheduling and offers. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
-   <button class="btn btn-teal go" type="submit">Send my Snapshot Report</button>
-   <p class="fine">No obligation. We'll only use your details to send your report. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p>
-  </form>
- </div>
-</div></div>
-
-<section class="marq" aria-label="Channels and tools your agents work with">
- <p class="mh reveal"><span class="eyebrow">Works with</span></p>
- <div class="mrow"><ul class="mtrack"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Websites and landing pages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Website chat</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone calls</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>Text messages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendar bookings</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span>Review requests</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google Business Profile</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>AI search</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span>WordPress blogs</span></li></ul><ul class="mtrack" aria-hidden="true"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>Websites and landing pages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Website chat</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Phone calls</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>Text messages</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Calendar bookings</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span>Review requests</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google Business Profile</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg><span>AI search</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><span>WordPress blogs</span></li></ul></div>
- <div class="mrow rev"><ul class="mtrack"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Facebook</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Instagram</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>LinkedIn</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>TikTok</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>X</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Google Meet</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Microsoft Teams</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Our CRM</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email campaigns</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>SMS campaigns</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Monthly reports</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Dashboards behind a sign-in</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg><span>Approve before it posts</span></li></ul><ul class="mtrack" aria-hidden="true"><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Facebook</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>Instagram</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>LinkedIn</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>TikTok</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>X</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Google Meet</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Microsoft Teams</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Our CRM</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Email campaigns</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><span>SMS campaigns</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Monthly reports</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><span>Dashboards behind a sign-in</span></li><li class="mp"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg><span>Approve before it posts</span></li></ul></div>
-</section>
-
-<section class="sec soft" id="team"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">Meet the team</span><h2>Seven specialists. One team. All yours.</h2><p class="lead">Each agent owns one job and shares notes with the others, so nothing falls through the cracks. Tap a card to see what they do.</p></div>
- <div class="team">
-<article class="agent reveal" style="--rd:0ms" tabindex="0" data-agent="chat" aria-expanded="false" aria-label="Callie, Chat Receptionist. Press Enter to see what Callie does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/chat.webp" alt="Callie, the Chat Receptionist" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Chat Receptionist</span>
-   <h3>Callie</h3>
-   <p>Answers your website chat and messages 24/7 and books the lead.</p>
-   <div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Callie do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/chat-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Callie · Chat Receptionist</span>
-   <ul><li>Answers chat and messages 24/7</li><li>Saves the lead to your CRM and books the appointment</li><li>Lets your team take over any time</li></ul>
-   <div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><div class="bk-acts"><a class="more" href="/agents/callie-chat-receptionist">Meet Callie <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:80ms" tabindex="0" data-agent="piper" aria-expanded="false" aria-label="Piper, Voice Receptionist. Press Enter to see what Piper does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/piper.webp" alt="Piper, the Voice Receptionist" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Voice Receptionist</span>
-   <h3>Piper</h3>
-   <p>Answers your business phone calls 24/7, books appointments and passes hot leads to your team.</p>
-   <div class="watches"><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Piper do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/piper-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Piper · Voice Receptionist</span>
-   <ul><li>Answers calls around the clock</li><li>Books appointments and transfers calls</li><li>Takes a message when she doesn&#x27;t know</li></ul>
-   <div class="watches"><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><div class="bk-acts"><a class="more" href="/agents/piper-voice-receptionist">Meet Piper <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:160ms" tabindex="0" data-agent="sunny" aria-expanded="false" aria-label="Sunny, Social Media &amp; Content Manager. Press Enter to see what Sunny does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/sunny.webp" alt="Sunny, the Social Media &amp; Content Manager" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Social Media &amp; Content Manager</span>
-   <h3>Sunny</h3>
-   <p>Plans and writes your social posts and blog articles, saved as drafts for your OK.</p>
-   <div class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Sunny do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/sunny-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Sunny · Social Media &amp; Content Manager</span>
-   <ul><li>Plans and writes your social posts</li><li>Writes blog articles to help you get found</li><li>Saves drafts for your OK first</li></ul>
-   <div class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div><div class="bk-acts"><a class="more" href="/agents/sunny-social-media-content-manager">Meet Sunny <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:240ms" tabindex="0" data-agent="reggie" aria-expanded="false" aria-label="Reggie, Reputation Specialist. Press Enter to see what Reggie does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/reggie.webp" alt="Reggie, the Reputation Specialist" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Reputation Specialist</span>
-   <h3>Reggie</h3>
-   <p>Answers your reviews across several review sites and keeps your business listings accurate across directories.</p>
-   <div class="watches"><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Reggie do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/reggie-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Reggie · Reputation Specialist</span>
-   <ul><li>Monitors and replies to reviews across several review sites</li><li>Asks customers for reviews and holds negative ones for your OK</li><li>Keeps your business listings accurate across directories</li></ul>
-   <div class="watches"><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><div class="bk-acts"><a class="more" href="/agents/reggie-reputation-specialist">Meet Reggie <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:0ms" tabindex="0" data-agent="jeb" aria-expanded="false" aria-label="Jeb, AI Sales Assistant. Press Enter to see what Jeb does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/jeb.webp" alt="Jeb, the AI Sales Assistant" width="720" height="720" loading="lazy"></div>
-   <span class="plate">AI Sales Assistant</span>
-   <h3>Jeb</h3>
-   <p>Runs your email and SMS campaigns, helps with back-end marketing and your brand visibility, and keeps our CRM up to date.</p>
-   <div class="watches"><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Jeb do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/jeb-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Jeb · AI Sales Assistant</span>
-   <ul><li>Email and SMS campaigns, follow-ups and re-engagement</li><li>Helps your brand visibility through campaigns</li><li>Updates our CRM after recorded calls</li></ul>
-   <div class="watches"><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><div class="bk-acts"><a class="more" href="/agents/jeb-ai-sales-assistant">Meet Jeb <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:80ms" tabindex="0" data-agent="magnus" aria-expanded="false" aria-label="Magnus, Brand Visibility Specialist. Press Enter to see what Magnus does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/magnus.webp" alt="Magnus, the Brand Visibility Specialist" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Brand Visibility Specialist</span>
-   <h3>Magnus</h3>
-   <p>Looks at your brand, SEO, AEO and how you rank across search engines, then gives you insights on how to improve.</p>
-   <div class="watches"><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Magnus do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/magnus-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Magnus · Brand Visibility Specialist</span>
-   <ul><li>Reviews your brand, SEO and AEO</li><li>Tracks how you rank across search engines, including Google and Bing</li><li>Gives you insights on ways to improve</li></ul>
-   <div class="watches"><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><div class="bk-acts"><a class="more" href="/agents/magnus-brand-visibility-specialist">Meet Magnus <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
-<article class="agent reveal" style="--rd:160ms" tabindex="0" data-agent="wes" aria-expanded="false" aria-label="Wes, Website &amp; Report Builder. Press Enter to see what Wes does.">
- <div class="inner">
-  <div class="face front">
-   <div class="pop"><span class="ring"></span><img src="assets/cutouts/wes.webp" alt="Wes, the Website &amp; Report Builder" width="720" height="720" loading="lazy"></div>
-   <span class="plate">Website &amp; Report Builder</span>
-   <h3>Wes</h3>
-   <p>Builds your website, landing pages and simple tools from a plain-language description, and generates your reports.</p>
-   <div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><button class="flip" type="button" tabindex="-1" aria-hidden="true">What does Wes do? <span aria-hidden="true">↻</span></button>
-  </div>
-  <div class="face back">
-   <img class="mini" src="assets/wes-256.webp" alt="" width="256" height="256">
-   <span class="eyebrow">Wes · Website &amp; Report Builder</span>
-   <ul><li>Builds a website or landing page from what you describe</li><li>Makes quote calculators, booking pages and promo pages</li><li>Generates reports and dashboards behind a sign-in</li></ul>
-   <div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><div class="bk-acts"><a class="more" href="/agents/wes-website-report-builder">Meet Wes <span aria-hidden="true">→</span></a>
-   <button class="flip-back" type="button">Close <span aria-hidden="true">↺</span></button></div>
-  </div>
- </div>
-</article>
- </div>
-</div></section>
-
-<section class="sec" id="how"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">How it works</span><h2>How your team gets to work</h2><p class="lead">Every agent follows the same simple path. You stay in control the whole way.</p></div>
- <div class="steps four">
-  <div class="step reveal" style="--rd:0ms"><span class="n">1</span><h3>Connect your business</h3><p>We'll walk you through connecting what each agent needs: your website chat, phone line, calendar, social pages, Google profile and CRM.</p></div>
-  <div class="step reveal" style="--rd:100ms"><span class="n">2</span><h3>Train on your info</h3><p>Agents learn from your website, services, hours, FAQs, price lists and policies, and say so when they don't know.</p></div>
-  <div class="step reveal" style="--rd:200ms"><span class="n">3</span><h3>Go live</h3><p>Test privately first. When it looks right, switch on the channels you want. Start with one or two.</p></div>
-  <div class="step reveal" style="--rd:300ms"><span class="n">4</span><h3>Review and improve</h3><p>Read conversations, see what each agent used to answer, approve drafts and fine-tune over time.</p></div>
- </div>
- <div class="start reveal"><b>Getting started</b>
-  <div><strong><span>1</span>Get your Snapshot</strong>We show you where you're strong online and where you're missing leads.</div>
-  <div><strong><span>2</span>Talk with our team</strong>We recommend the agents that fit your business. Start small and add more as you grow.</div>
-  <div><strong><span>3</span>Pick how we work together</strong>Run the tools yourself, work with our team two hours a month, or have us run it for you.</div>
- </div>
- <p class="morelink"><a class="btn btn-navy" href="https://bookmenow.info/book/laurawillis/45-minute">Book a demo <span class="arr">→</span></a><a class="btn btn-teal" href="/how-it-works">See how it works in detail <span class="arr">→</span></a></p>
-</div></section>
-
-<section class="saveband" id="savings">
+<section class="hm-sec hm-need" id="need">
  <div class="wrap">
-  <div class="savegrid">
-  <div class="reveal">
-   <span class="eyebrow">Example</span>
-   <h2>How much time could your AI team give back?</h2>
-   <p class="lead">Example: 15 hours a week, about 65 hours a month, worth about $3,248 a month at $50 an hour.</p>
-   <p class="save-note">A sample. Your hours and your rate will differ.</p>
-   <a class="btn btn-teal" href="/time-savings-calculator">Calculate your savings <span class="arr">→</span></a>
+  <span class="eyebrow">Start here</span>
+  <h2>What do you need help with?</h2>
+  <p class="lead">Pick one. We will point you to the AI agent who does that job.</p>
+  <div class="hm-chips" role="group" aria-label="What do you need help with?">
+   <button class="hm-chip" type="button" data-need="calls">Missed calls</button>
+   <button class="hm-chip" type="button" data-need="reviews">Reviews</button>
+   <button class="hm-chip" type="button" data-need="social">Social media</button>
+   <button class="hm-chip" type="button" data-need="website">Website</button>
+   <button class="hm-chip" type="button" data-need="follow">Follow-ups</button>
+   <button class="hm-chip" type="button" data-need="found">Getting found on Google and AI</button>
   </div>
-  <div class="save-card reveal" style="--rd:120ms">
-   <p class="save-kicker">Example</p>
-   <ul class="save-stats">
-    <li><b>15 hrs</b><span>a week</span></li>
-    <li><b>about 65 hrs</b><span>a month</span></li>
-    <li><b>about $3,248</b><span>a month at $50/hr</span></li>
-   </ul>
-  </div>
-  </div>
-  <div class="save-watch reveal">
-   <div class="vframe">
-    <iframe src="https://www.youtube-nocookie.com/embed/Kym9oOzmIIM" title="How Much Time and Money Can AI Agents Save You? | Amplified Agents (Whiteboard)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <div class="hm-need-out" id="need-out" aria-live="polite"><p>Choose a job above. The matching agent lights up in the next section.</p></div>
+ </div>
+</section>
+
+<section class="hm-sec hm-agents" id="team">
+ <div class="wrap center">
+  <span class="eyebrow">The team</span>
+  <h2>Meet the seven AI agents.</h2>
+  <p class="lead">Drag the ring, or use the arrows. Tap a card to turn it over.</p>
+  <div class="hm-stage" id="hm-stage">
+   <div class="hm-spin" id="hm-spin">
+    <button class="hm-card" type="button" data-agent="callie" style="--i:0;--tint:#12A39A"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/chat.webp" alt="" width="720" height="720"><b>Callie</b><span>Chat Receptionist</span></span><span class="hm-back"><b>Callie</b><p>Answers website chat, texts, and social messages, and can save a name and number.</p><a href="/agents/callie-chat-receptionist">See Callie</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="piper" style="--i:1;--tint:#1AA8C9"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/piper.webp" alt="" width="720" height="720"><b>Piper</b><span>Voice Receptionist</span></span><span class="hm-back"><b>Piper</b><p>Answers the phone, takes a message, and can offer a time when your calendar is connected.</p><a href="/agents/piper-voice-receptionist">See Piper</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="sunny" style="--i:2;--tint:#3EC6B8"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/sunny.webp" alt="" width="720" height="720"><b>Sunny</b><span>Social and content</span></span><span class="hm-back"><b>Sunny</b><p>Plans and drafts social posts and blog articles. You can review them before they go out.</p><a href="/agents/sunny-social-media-content-manager">See Sunny</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="reggie" style="--i:3;--tint:#0E7C8A"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/reggie.webp" alt="" width="720" height="720"><b>Reggie</b><span>Reputation</span></span><span class="hm-back"><b>Reggie</b><p>Asks happy customers for reviews and can draft replies in your voice.</p><a href="/agents/reggie-reputation-specialist">See Reggie</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="jeb" style="--i:4;--tint:#5FD3CB"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/jeb.webp" alt="" width="720" height="720"><b>Jeb</b><span>Sales follow-up</span></span><span class="hm-back"><b>Jeb</b><p>Follows up after calls and meetings and keeps the customer list current.</p><a href="/agents/jeb-ai-sales-assistant">See Jeb</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="magnus" style="--i:5;--tint:#1E6F9F"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/magnus.webp" alt="" width="720" height="720"><b>Magnus</b><span>Search and AI answers</span></span><span class="hm-back"><b>Magnus</b><p>Checks how you show up in search and in AI answers, and lists changes for you to approve.</p><a href="/agents/magnus-brand-visibility-specialist">See Magnus</a></span></span></button>
+    <button class="hm-card" type="button" data-agent="wes" style="--i:6;--tint:#14968C"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/wes.webp" alt="" width="720" height="720"><b>Wes</b><span>Websites and reports</span></span><span class="hm-back"><b>Wes</b><p>Builds pages and reports from a plain description, then updates them when you ask.</p><a href="/agents/wes-website-report-builder">See Wes</a></span></span></button>
    </div>
-   <p class="vcap">How much time and money AI agents can save you<small>A short whiteboard from Amplified Agents. Just under two minutes.</small></p>
-<p class="yt-more"><a href="https://www.youtube.com/@amplifiedagents" target="_blank" rel="noopener">Watch more on our YouTube channel</a></p>
+  </div>
+  <div class="hm-nav"><button type="button" id="hm-prev" aria-label="Previous agent">‹</button><button type="button" id="hm-next" aria-label="Next agent">›</button></div>
+ </div>
+</section>
+
+<section class="hm-sec hm-how" id="how">
+ <div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>Three steps. Then it runs.</h2>
+  <div class="hm-steps">
+   <article class="hm-step reveal"><div class="n">1</div><h3>Talk with us</h3><p>Tell us about the business and what you want handled.</p></article>
+   <article class="hm-step reveal"><div class="n">2</div><h3>We set it up</h3><p>The AI agents go in place. You approve what goes live.</p></article>
+   <article class="hm-step reveal"><div class="n">3</div><h3>You review results</h3><p>See what happened, then adjust the plan with us.</p></article>
+  </div>
+  <p style="margin-top:22px"><a class="btn btn-navy" href="/how-it-works">See how it works</a></p>
+ </div>
+</section>
+
+<section class="hm-sec hm-day" id="day">
+ <div class="wrap">
+  <span class="eyebrow">A day with your team</span>
+  <h2>One day, seven jobs.</h2>
+  <p class="lead">A picture of how the day can go. These moments are examples, not a promise of results.</p>
+  <div class="hm-day-grid">
+  <ol class="hm-tl" id="hm-tl">
+   <li class="on" tabindex="0" data-agent="piper" style="--tint:#1AA8C9"><time>2:00 am</time><h3>Piper answers a call</h3><p>Someone calls after hours. Piper takes a message and the caller's name.</p></li>
+   <li tabindex="0" data-agent="callie" style="--tint:#12A39A"><time>7:30 am</time><h3>Callie catches a chat</h3><p>A visitor asks a question on the site. Callie answers from the facts you gave her.</p></li>
+   <li tabindex="0" data-agent="reggie" style="--tint:#0E7C8A"><time>9:00 am</time><h3>Reggie asks for a review</h3><p>After a finished job, Reggie sends a review request and can draft a reply.</p></li>
+   <li tabindex="0" data-agent="sunny" style="--tint:#3EC6B8"><time>12:00 pm</time><h3>Sunny drafts a post</h3><p>Sunny writes a social post for you to look at before it goes out.</p></li>
+   <li tabindex="0" data-agent="jeb" style="--tint:#5FD3CB"><time>2:00 pm</time><h3>Jeb follows up</h3><p>Jeb checks in with someone who called earlier and updates the customer list.</p></li>
+   <li tabindex="0" data-agent="wes" style="--tint:#14968C"><time>4:00 pm</time><h3>Wes updates a page</h3><p>You describe a change. Wes updates the page and the report.</p></li>
+   <li tabindex="0" data-agent="magnus" style="--tint:#1E6F9F"><time>6:00 pm</time><h3>Magnus checks how you show up</h3><p>Magnus looks at search and AI answers and lists what he would change.</p></li>
+  </ol>
+  <aside class="hm-actor" id="hm-actor" style="--tint:#1AA8C9">
+   <div class="hm-actor-card is-in" id="hm-actor-card">
+    <span class="hm-actor-glow" aria-hidden="true"></span>
+    <span class="hm-job" id="hm-job" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <img class="hm-actor-img" id="hm-actor-img" src="assets/cutouts/piper.webp" alt="" width="720" height="720">
+    <b class="hm-actor-name" id="hm-actor-name">Piper</b>
+   </div>
+  </aside>
   </div>
  </div>
 </section>
 
-<section class="sec soft" id="where"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">Where they work</span><h2>Your team works where your customers are</h2><p class="lead">Each agent works on the channels you connect. Start with one or two and add more any time.</p></div>
- <div class="where"><div class="wt reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>Website chat</h3><p>Always on in the chat window on your site.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div></div><div class="wt reveal" style="--rd:70ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><h3>Phone calls</h3><p>Answers on her own number or when you forward your line.</p><div class="who"><a href="/agents/piper-voice-receptionist" title="Piper · Voice Receptionist"><img src="assets/piper-256.webp" alt="Piper" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div></div><div class="wt reveal" style="--rd:140ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg><h3>Text messages</h3><p>Replies to texts, texts back after a missed call, and sends SMS campaigns.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a><a href="/agents/piper-voice-receptionist" title="Piper · Voice Receptionist"><img src="assets/piper-256.webp" alt="Piper" width="256" height="256"></a><a href="/agents/jeb-ai-sales-assistant" title="Jeb · AI Sales Assistant"><img src="assets/jeb-256.webp" alt="Jeb" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:210ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><h3>Facebook, Instagram &amp; WhatsApp</h3><p>Answers messages on the accounts you connect.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div></div><div class="wt reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3>Email</h3><p>Replies to email inquiries and sends your email campaigns.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a><a href="/agents/jeb-ai-sales-assistant" title="Jeb · AI Sales Assistant"><img src="assets/jeb-256.webp" alt="Jeb" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:70ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><h3>Your calendar</h3><p>Books appointments on your connected calendar.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a><a href="/agents/piper-voice-receptionist" title="Piper · Voice Receptionist"><img src="assets/piper-256.webp" alt="Piper" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div></div><div class="wt reveal" style="--rd:140ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><h3>Social posts</h3><p>Facebook business pages, Instagram, Google Business Profile, LinkedIn, TikTok and X.</p><div class="who"><a href="/agents/sunny-social-media-content-manager" title="Sunny · Social Media &amp; Content Manager"><img src="assets/sunny-256.webp" alt="Sunny" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></div></div><div class="wt reveal" style="--rd:210ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg><h3>Your blog</h3><p>Blog articles publish to a connected WordPress site for now.</p><div class="who"><a href="/agents/sunny-social-media-content-manager" title="Sunny · Social Media &amp; Content Manager"><img src="assets/sunny-256.webp" alt="Sunny" width="256" height="256"></a><a href="/agents/magnus-brand-visibility-specialist" title="Magnus · Brand Visibility Specialist"><img src="assets/magnus-256.webp" alt="Magnus" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><h3>Reviews</h3><p>Monitors and replies to reviews across several review sites.</p><div class="who"><a href="/agents/reggie-reputation-specialist" title="Reggie · Reputation Specialist"><img src="assets/reggie-256.webp" alt="Reggie" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:70ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><h3>Business profiles</h3><p>Google Business Profile, Bing, Apple and Facebook listings.</p><div class="who"><a href="/agents/magnus-brand-visibility-specialist" title="Magnus · Brand Visibility Specialist"><img src="assets/magnus-256.webp" alt="Magnus" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:140ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3>Search and AI answers</h3><p>Reviews how you rank across search engines and how AI tools like ChatGPT and Perplexity talk about you.</p><div class="who"><a href="/agents/magnus-brand-visibility-specialist" title="Magnus · Brand Visibility Specialist"><img src="assets/magnus-256.webp" alt="Magnus" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:210ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Your CRM</h3><p>New leads saved from chats and calls and from forms on your pages. Deals updated after recorded meetings.</p><div class="who"><a href="/agents/callie-chat-receptionist" title="Callie · Chat Receptionist"><img src="assets/chat-256.webp" alt="Callie" width="256" height="256"></a><a href="/agents/piper-voice-receptionist" title="Piper · Voice Receptionist"><img src="assets/piper-256.webp" alt="Piper" width="256" height="256"></a><a href="/agents/wes-website-report-builder" title="Wes · Website &amp; Report Builder"><img src="assets/wes-256.webp" alt="Wes" width="256" height="256"></a><a href="/agents/jeb-ai-sales-assistant" title="Jeb · AI Sales Assistant"><img src="assets/jeb-256.webp" alt="Jeb" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><h3>Your website</h3><p>Builds and updates pages from a plain-language description.</p><div class="who"><a href="/agents/wes-website-report-builder" title="Wes · Website &amp; Report Builder"><img src="assets/wes-256.webp" alt="Wes" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:70ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg><h3>Landing and promo pages</h3><p>Quote calculators, booking pages and promo pages, branded for you.</p><div class="who"><a href="/agents/wes-website-report-builder" title="Wes · Website &amp; Report Builder"><img src="assets/wes-256.webp" alt="Wes" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:140ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 20V10M12 20V4M6 20v-6"/></svg><h3>Reports and dashboards</h3><p>Performance reports and dashboards, kept behind a sign-in.</p><div class="who"><a href="/agents/wes-website-report-builder" title="Wes · Website &amp; Report Builder"><img src="assets/wes-256.webp" alt="Wes" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div><div class="wt reveal" style="--rd:210ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><h3>Lead forms</h3><p>Forms on your pages send new leads to your CRM.</p><div class="who"><a href="/agents/wes-website-report-builder" title="Wes · Website &amp; Report Builder"><img src="assets/wes-256.webp" alt="Wes" width="256" height="256"></a></div><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div></div></div>
-</div></section>
-
-<section class="sec wes-tease" id="websites"><div class="wrap"><div class="wg-split">
- <div class="reveal"><span class="eyebrow">Need a website?</span><h2>Wes builds it from a plain description</h2>
-  <p class="lead">Get a fast, secure site that's easy to update, with backups and AI chat built in. See sites, reports and tools built with Wes's builder.</p>
-  <div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></div><p style="margin-top:24px"><a class="btn btn-teal" href="/agents/wes-website-report-builder">Meet Wes <span class="arr">&rarr;</span></a></p></div>
- <div class="wg-vis reveal" style="--rd:120ms"><div class="bm" role="img" aria-label="Illustration of a simple local business website with a chat bubble"><span class="wg-tag">Illustration</span>
- <div class="bm-bar"><i></i><i></i><i></i><span class="bm-url"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>yourbusiness.com</span></div>
- <div class="bm-nav"><b>Your Business</b><span>Services &middot; About &middot; Contact</span></div>
- <div class="bm-hero"><p class="mock-title">Friendly service, close to home</p><p>See our services, check our hours and book in a few taps.</p><span class="bm-btn">Book now</span></div>
- <div class="bm-cards"><div>Services</div><div>Reviews</div><div>Contact</div></div>
- <div class="bm-chat"><div class="bub"><b>Chat</b>Hi! How can I help today?</div><img src="assets/chat-256.webp" alt=""></div>
-</div></div>
-</div></div></section>
-
-
-<section class="sec" id="control"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">You're in control</span><h2>The AI handles the routine. People make the calls.</h2><p class="lead">Your agents are tools your team directs. Here's how you stay in the loop.</p></div>
- <div class="ctrlg"><div class="c reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg><h3>A person can step in</h3><p>When someone on your team replies in a chat, Callie steps back for an hour. Piper can transfer calls to the right person.</p></div><div class="c reveal" style="--rd:90ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg><h3>Honest when unsure</h3><p>If an agent doesn't know, it says so and takes a message or passes it to your team, instead of guessing.</p></div><div class="c reveal" style="--rd:180ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg><h3>Approvals where it matters</h3><p>Social and blog posts can wait as drafts. Negative reviews wait for your OK. Search changes can be approved one by one.</p></div><div class="c reveal" style="--rd:0ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>Your rules</h3><p>Set the tone, topics and words to avoid. Optional guardrails can block personal info or unsafe content in text chats.</p></div><div class="c reveal" style="--rd:90ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><h3>See why it answered</h3><p>Each reply can show what information the agent used, so gaps are easy to fix.</p></div><div class="c reveal" style="--rd:180ms"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><h3>Undo any time</h3><p>Changes go live only when published, and earlier versions can be restored.</p></div></div>
-</div></section>
-
-<section class="sec day" id="day"><div class="wrap">
- <div class="reveal"><span class="eyebrow">24/7</span><h2>A day with your AI team</h2><p class="lead">You run the business. Your agents keep the marketing moving, nights and weekends included.</p></div>
- <div class="dgrid">
-  <div><ol class="tl" id="tl"><li class="tl-item reveal" data-agent="sunny"><span class="tm">6:00 AM</span><img src="assets/sunny-256.webp" alt="" width="256" height="256"><p><strong>Sunny</strong> posts today&#x27;s update to the social pages you&#x27;ve connected.<span class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></span></p></li><li class="tl-item reveal" data-agent="piper"><span class="tm">8:10 AM</span><img src="assets/piper-256.webp" alt="" width="256" height="256"><p><strong>Piper</strong> answers a call, books an appointment and passes the hot lead to your team.<span class="watches"><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></span></p></li><li class="tl-item reveal" data-agent="reggie"><span class="tm">9:15 AM</span><img src="assets/reggie-256.webp" alt="" width="256" height="256"><p><strong>Reggie</strong> replies to last night&#x27;s new review.<span class="watches"><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></span></p></li><li class="tl-item reveal" data-agent="wes"><span class="tm">10:45 AM</span><img src="assets/wes-256.webp" alt="" width="256" height="256"><p><strong>Wes</strong> builds a new landing page from a few sentences you typed.<span class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></span></p></li><li class="tl-item reveal" data-agent="magnus"><span class="tm">12:30 PM</span><img src="assets/magnus-256.webp" alt="" width="256" height="256"><p><strong>Magnus</strong> checks how you rank across search engines and shares a few ways to improve.<span class="watches"><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></span></p></li><li class="tl-item reveal" data-agent="sunny"><span class="tm">2:00 PM</span><img src="assets/sunny-256.webp" alt="" width="256" height="256"><p><strong>Sunny</strong> publishes a new blog article on schedule.<span class="watches"><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></span></p></li><li class="tl-item reveal" data-agent="jeb"><span class="tm">4:30 PM</span><img src="assets/jeb-256.webp" alt="" width="256" height="256"><p><strong>Jeb</strong> sends a follow-up email to new leads, then updates the deal after your recorded sales call.<span class="watches"><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how he works</a></span></p></li><li class="tl-item reveal" data-agent="chat"><span class="tm">9:40 PM</span><img src="assets/chat-256.webp" alt="" width="256" height="256"><p><strong>Callie</strong> answers a website chat and books the lead.<span class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Click here to watch the video of how she works</a></span></p></li></ol><p class="ex">Example day for illustration.</p></div>
-  <div class="mocks">
-   <div class="chatmock reveal" id="chatmock" aria-label="Illustration of a website chat with Callie">
-    <div class="hd"><img src="assets/chat-256.webp" alt=""><div><b>Callie · Amplified Agents</b><span>Chat Receptionist</span></div><span class="ill-label">Illustration</span></div>
-    <div class="bd">
-     <div class="msg me">Hi, do you have any openings this week?</div>
-     <div class="msg bot">Hi, I'm Callie, the AI assistant here. I can help with that. What's your name and the best number to reach you?</div>
-     <div class="msg me">It's Sam. Text me, please.</div>
-     <div class="msg bot">Thanks, Sam! I've passed your details to the team.</div>
-     <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
-    </div>
-   </div>
-   <div class="callmock reveal" style="--rd:150ms" aria-label="Illustration of Piper answering a phone call">
-    <span class="ill-label">Illustration</span>
-    <span class="pic"><img src="assets/piper-256.webp" alt=""></span>
-    <div><b>Piper is answering</b><span class="st">Incoming call to your business <span class="wave"><i></i><i></i><i></i><i></i></span></span></div>
-    <div class="acts"><span>Answers the call</span><span>Books the appointment</span><span>Passes the hot lead to your team</span></div>
-   </div>
+<section class="hm-sec hm-save" id="savings">
+ <div class="wrap">
+  <span class="eyebrow">A size check</span>
+  <h2>Hours in. Hours back.</h2>
+  <p class="lead">Move the slider. Monthly hours are the weekly hours times 4.33, the same math as the full calculator. This is your number, not a study.</p>
+  <div class="hm-slider">
+   <label for="hm-hours">Hours a week on these tasks: <b id="hm-week">8</b></label>
+   <input id="hm-hours" type="range" min="0" max="40" step="0.5" value="8">
+   <p><strong id="hm-month">34.6</strong></p>
+   <p>hours a month, if the AI agents take on the hours you enter.</p>
+   <a class="btn btn-teal" href="/time-savings-calculator">Open the full calculator</a>
   </div>
  </div>
-</div></section>
+</section>
 
-<section class="sec soft" id="packages"><div class="wrap">
- <div class="center reveal"><span class="eyebrow">Packages</span><h2>Choose how you work with your team</h2><p class="lead">Pick the help you need.</p></div>
- <div class="pkg-strip">
-  <article class="pkg-mini reveal" style="--rd:0ms"><a class="pkg-mini-go" href="/packages" aria-label="See the Site Starter package"></a><p class="style">Your website</p><h3>Site Starter</h3><p class="pr">$899<small>/mo</small></p><p class="desc">A website you run yourself.</p><p class="who">Comes with Wes, Website &amp; Report Builder.</p><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Wes works</a></div></article>
-  <article class="pkg-mini reveal" style="--rd:80ms"><a class="pkg-mini-go" href="/packages" aria-label="See the Presence Power package"></a><p class="style">Get found</p><h3>Presence Power</h3><p class="pr">$1,199<small>/mo</small></p><p class="desc">Listings, reviews, social and AI receptionists. No website included.</p><p class="who">Comes with Callie, Piper, Reggie, and Sunny.</p><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Callie works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Piper works</a><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Reggie works</a><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Sunny works</a></div></article>
-  <article class="pkg-mini hot reveal" style="--rd:160ms"><a class="pkg-mini-go" href="/packages" aria-label="See the Growth Bundle package"></a><span class="tag">Best value</span><p class="style">Site + presence</p><h3>Growth Bundle</h3><p class="pr">$1,699<small>/mo</small></p><p class="desc">Your website and online presence, together, for less.</p><p class="who">Comes with Wes, Callie, Piper, Reggie, and Sunny.</p><div class="watches"><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Wes works</a><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Callie works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Piper works</a><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Reggie works</a><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Sunny works</a></div></article>
-  <article class="pkg-mini reveal" style="--rd:240ms"><a class="pkg-mini-go" href="/packages" aria-label="See the Full Workforce package"></a><p class="style">AI handles it all</p><h3>Full Workforce</h3><p class="pr">$2,499<small>/mo</small></p><p class="desc">All 7 agents, with everything in Site Starter, Presence Power and Growth Bundle.</p><p class="who">Comes with Callie, Piper, Sunny, Reggie, Jeb, Magnus, and Wes, at Premium.</p><div class="watches"><a class="watch" href="/agents/callie-chat-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Callie works</a><a class="watch" href="/agents/piper-voice-receptionist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Piper works</a><a class="watch" href="/agents/sunny-social-media-content-manager#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Sunny works</a><a class="watch" href="/agents/reggie-reputation-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Reggie works</a><a class="watch" href="/agents/jeb-ai-sales-assistant#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Jeb works</a><a class="watch" href="/agents/magnus-brand-visibility-specialist#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Magnus works</a><a class="watch" href="/agents/wes-website-report-builder#video"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M10 8.2v7.6l6.2-3.8z"/></svg>Watch how Wes works</a></div></article>
+<section class="hm-sec hm-pkgs" id="packages">
+ <div class="wrap center">
+  <span class="eyebrow">Packages</span>
+  <h2>Four ways to start.</h2>
+  <p class="lead">Hover a card to compare. Site Starter setup is $600, or $1,100 if we build the website.</p>
+  <div class="hm-grid" id="hm-pkgs">
+   <a class="hm-pkg on" href="/packages#site-starter"><b>Site Starter</b><div class="pr">$899<small>/mo</small></div><p>Your website, with Wes. Setup $600, or $1,100 if we build it.</p></a>
+   <a class="hm-pkg" href="/packages#presence-power"><b>Presence Power</b><div class="pr">$1,199<small>/mo</small></div><p>Listings, reviews, social, and the receptionists. No website.</p></a>
+   <a class="hm-pkg" href="/packages#growth-bundle"><b>Growth Bundle</b><div class="pr">$1,699<small>/mo</small></div><p>Your website and online presence, together, for less.</p></a>
+   <a class="hm-pkg" href="/packages#full-workforce"><b>Full Workforce</b><div class="pr">$2,499<small>/mo</small></div><p>All seven AI agents. Optional $500 website setup.</p></a>
+  </div>
+  <div class="hbtns" style="justify-content:center"><a class="btn btn-teal" href="/packages">See packages</a><a class="btn btn-navy" href="/products">See all products</a></div>
  </div>
- <p class="pkg-cta reveal"><a class="btn btn-teal" href="/packages">See all packages <span class="arr">→</span></a></p>
-</div></section>
-<section class="sec" id="faq"><div class="wrap faqw">
- <div class="reveal"><span class="eyebrow">FAQ</span><h2>Good questions</h2><p class="lead">Short answers to the questions we hear most. The full list is on the FAQ page.</p></div>
- <div class="faq reveal" style="--rd:120ms">
-  <details><summary>Are the agents real people?</summary><p>No. They're AI tools, each set up for one job. Real marketers on our team can run them with you.</p></details>
-  <details><summary>Can your team run our marketing?</summary><p>Yes. Run the tools yourself, work with our team, or have us run everything for you.</p></details>
-  <details><summary>How much do the packages cost?</summary><p>Site Starter is $899 a month plus a $600 setup for the package alone. If our team builds the website, add $500, for a total setup fee of $1,100. Presence Power is $1,199 a month plus an $800 setup. Growth Bundle is $1,699 a month plus a $1,000 setup. Full Workforce is $2,499 a month plus a $2,000 setup.</p></details>
-  <details><summary>Will anything post without my OK?</summary><p>Not unless you want it to. Sunny can save posts as drafts. Reggie holds sensitive review replies. Magnus lists changes for your approval.</p></details>
-  <details><summary>What happens when an agent doesn't know the answer?</summary><p>It says so instead of guessing, and your team can follow up.</p></details>
-  <details><summary>How do I get started?</summary><p>Book a demo, or get a free Snapshot Report. Call (945) 307-4221 or email info@amplifiedagents.ai.</p></details>
- </div>
- <p class="reveal" style="margin-top:22px"><a class="btn btn-navy" href="/faq">See all FAQs <span class="arr">→</span></a></p>
-</div></section>
+</section>
 
-<section class="sec cta" id="contact"><div class="wrap ctag">
- <div class="reveal"><span class="eyebrow">Book a demo</span><h2>Ready to meet your team?</h2><p class="lead">Tell us about your business and we'll show you the agents that would help most. Email or call to book a demo, or start with a free Snapshot Report.</p><div class="hbtns"><a class="btn btn-teal" href="mailto:info@amplifiedagents.ai?subject=Book%20a%20demo">Email info@amplifiedagents.ai <span class="arr">→</span></a><a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a></div><p class="cta-alt"><a href="#snapshot">Or get your free Snapshot Report <span class="arr">→</span></a></p></div>
- <div class="cluster reveal" style="--rd:150ms" aria-hidden="true"><img src="assets/cutouts/chat.webp" alt="" width="720" height="720" style="--i:0"><img src="assets/cutouts/piper.webp" alt="" width="720" height="720" style="--i:1"><img src="assets/cutouts/sunny.webp" alt="" width="720" height="720" style="--i:2"><img src="assets/cutouts/reggie.webp" alt="" width="720" height="720" style="--i:3"><img src="assets/cutouts/jeb.webp" alt="" width="720" height="720" style="--i:4"><img src="assets/cutouts/magnus.webp" alt="" width="720" height="720" style="--i:5"><img src="assets/cutouts/wes.webp" alt="" width="720" height="720" style="--i:6"></div>
-</div></section>
+<section class="hm-sec hm-agency" id="agency">
+ <div class="wrap center">
+  <span class="eyebrow">Agency</span>
+  <h2>Or hire the whole team.</h2>
+  <p class="lead">Amplified Agents is a full-service marketing agency. We have worked with businesses small and large. A custom plan sits beyond the packages.</p>
+  <div class="hbtns" style="justify-content:center"><a class="btn btn-teal" href="/marketing-agency">See agency services</a></div>
+ </div>
+</section>
+
+<section class="hm-sec hm-trust" id="trust">
+ <div class="wrap center">
+  <span class="eyebrow">Experience</span>
+  <h2>Real experience. No invented numbers.</h2>
+  <div class="hm-trust-row">
+   <article><strong><span data-count="25">25</span>+</strong><span>years of marketing expertise</span></article>
+   <article><strong>Certified</strong><span>and trained in AI</span></article>
+   <article><strong>Any size</strong><span>all types of businesses, small and large</span></article>
+  </div>
+ </div>
+</section>
+
+<section class="hm-sec hm-faq" id="faq">
+ <div class="wrap">
+  <span class="eyebrow">Questions</span>
+  <h2>A few answers.</h2>
+  <details><summary><h3>Are the agents real people?</h3></summary><p>No. They are AI tools, each set up for one job. Real marketers on our team can set them up and run them with you.</p></details>
+  <details><summary><h3>Who are the seven agents?</h3></summary><p>Callie answers chat. Piper answers the phone. Sunny writes social posts and blog articles. Reggie looks after reviews and listings. Jeb follows up with leads. Magnus works on search and AI answers. Wes builds pages and reports.</p></details>
+  <details><summary><h3>Will anything post without my OK?</h3></summary><p>Not unless you want it to. Sunny can save posts as drafts. Reggie holds sensitive review replies. Magnus lists changes for your approval.</p></details>
+  <details><summary><h3>Does any package promise a ranking?</h3></summary><p>No. No package, Maps option, or SEO/AEO tier promises a ranking, a map position, or a mention in an AI answer.</p></details>
+  <details><summary><h3>How is the agency different from the packages?</h3></summary><p>The four packages are sets of tools and agents you can run yourself, work on with our team, or have us run. The agency plan is our team running the marketing for an agency fee.</p></details>
+  <details><summary><h3>How do I get started?</h3></summary><p>Book a demo, or get a free Snapshot Report. Call (945) 307-4221 or email info@amplifiedagents.ai.</p></details>
+  <p><a class="btn btn-navy" href="/faq">See all questions</a></p>
+ </div>
+</section>
+
+<section class="hm-sec hm-close" id="contact">
+ <div class="wrap hm-close-grid">
+  <div>
+   <span class="eyebrow">Start</span>
+   <h2>Book a demo.</h2>
+   <p class="lead">Tell us about the business. We will show you the AI agents that fit.</p>
+   <div class="hbtns"><a class="btn btn-teal" href="mailto:info@amplifiedagents.ai?subject=Book%20a%20demo">Email info@amplifiedagents.ai</a><a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a></div>
+  </div>
+  <div class="snap" id="snapshot">
+   <h3>Or get a free Snapshot Report</h3>
+   <p>See how the business shows up online.</p>
+   <form name="snapshot" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="snapshot">
+    <p class="hp" aria-hidden="true"><label>Don’t fill this out if you’re human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label class="fld-biz">Business name<input required name="business-name" autocomplete="organization"></label>
+    <label class="fld-web">Website<input name="website" type="url" placeholder="https://" autocomplete="url"></label>
+    <label class="fld-name">Your name<input required name="name" autocomplete="name"></label>
+    <label class="fld-phone">Phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="fld-email">Email<input required name="email" type="email" autocomplete="email"></label>
+    <label class="consent"><input type="checkbox" name="sms-consent" value="yes"><span>I agree to receive text messages from Amplified Agents about my request, scheduling and offers. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
+    <button class="btn btn-teal go" type="submit">Send my Snapshot Report</button>
+    <p class="fine">No obligation. We'll only use your details to send your report.</p>
+   </form>
+  </div>
+ </div>
+</section>
 </main>
+
+
 
 <footer class="site"><div class="wrap">
  <div class="fgrid">
@@ -1409,7 +1421,7 @@ window.flipAgent=function(id){var c=document.querySelector('#team .agent[data-ag
 document.querySelectorAll('[data-go]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();flipAgent(a.getAttribute('data-go'))})});
 })();
 /* day timeline: progress line + active item */
-(function(){var tl=document.getElementById('tl'),items=tl.querySelectorAll('.tl-item'),cm=document.getElementById('chatmock');
+(function(){var tl=document.getElementById('tl');if(!tl)return;var items=tl.querySelectorAll('.tl-item'),cm=document.getElementById('chatmock');if(!cm)return;
 function upd(){var r=tl.getBoundingClientRect(),vh=window.innerHeight,mid=vh*.55;var p=Math.max(0,Math.min(1,(mid-r.top)/r.height));tl.style.setProperty('--p',p.toFixed(3));
  var best=null,bd=1e9;items.forEach(function(it){var b=it.getBoundingClientRect(),c=b.top+b.height/2,d=Math.abs(c-mid);if(d<bd&&b.top<vh&&b.bottom>0){bd=d;best=it}});items.forEach(function(it){it.classList.toggle('active',it===best)})}
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
@@ -1481,5 +1493,174 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
   });
 })();
 </script>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.yt-lite').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id=btn.getAttribute('data-id');
+      var title=btn.getAttribute('data-title')||'Video';
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';
+      f.title=title;
+      f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen=true;
+      f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+      f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';
+      btn.replaceWith(f);
+    });
+  });
+  var needs={
+    calls:{agents:['piper','callie'],html:'<b>Piper</b> answers the phone. <b>Callie</b> answers chat. <a href="/agents/piper-voice-receptionist">See Piper</a> · <a href="/agents/callie-chat-receptionist">See Callie</a>'},
+    reviews:{agents:['reggie'],html:'<b>Reggie</b> asks for reviews and can draft replies. <a href="/agents/reggie-reputation-specialist">See Reggie</a>'},
+    social:{agents:['sunny'],html:'<b>Sunny</b> drafts social posts and blog articles. <a href="/agents/sunny-social-media-content-manager">See Sunny</a>'},
+    website:{agents:['wes'],html:'<b>Wes</b> builds pages and reports. <a href="/agents/wes-website-report-builder">See Wes</a>'},
+    follow:{agents:['jeb'],html:'<b>Jeb</b> follows up and keeps the customer list current. <a href="/agents/jeb-ai-sales-assistant">See Jeb</a>'},
+    found:{agents:['magnus'],html:'<b>Magnus</b> checks search and AI answers. <a href="/agents/magnus-brand-visibility-specialist">See Magnus</a>'}
+  };
+  var out=document.getElementById('need-out');
+  var cards=[].slice.call(document.querySelectorAll('.hm-card'));
+  document.querySelectorAll('.hm-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.hm-chip').forEach(function(c){c.classList.remove('on')});
+      chip.classList.add('on');
+      var info=needs[chip.getAttribute('data-need')];
+      cards.forEach(function(card){card.classList.toggle('is-hot', info.agents.indexOf(card.getAttribute('data-agent'))!==-1)});
+      out.innerHTML='<p>'+info.html+'</p>';
+    });
+  });
+  var stage=document.getElementById('hm-stage');
+  var focus=0, drag=false, lastX=0, moved=0, dir=0;
+  var wide=!reduce && window.matchMedia('(min-width:901px)').matches;
+  function layout(){
+    if(!wide) return;
+    cards.forEach(function(card,i){
+      var d=i-focus; if(d>3) d-=7; if(d<-3) d+=7;
+      var abs=Math.abs(d);
+      card.style.zIndex=String(20-abs);
+      card.style.opacity=abs>2?'0':'1';
+      card.style.transform='translate3d('+(d*210)+'px,0,'+(abs?-90:30)+'px) rotateY('+(d*-14)+'deg) scale('+(d===0?1:0.86)+')';
+    });
+  }
+  function step(n){ focus=(focus+n+7)%7; layout(); }
+  layout();
+  var prev=document.getElementById('hm-prev'), next=document.getElementById('hm-next');
+  if(prev) prev.addEventListener('click', function(){ step(-1); });
+  if(next) next.addEventListener('click', function(){ step(1); });
+  if(stage && wide){
+    stage.addEventListener('pointerdown', function(e){ if(e.target.closest('a')) return; drag=true; moved=0; dir=0; lastX=e.clientX; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove', function(e){ if(!drag) return; var dx=e.clientX-lastX; lastX=e.clientX; moved+=Math.abs(dx); dir=dx; });
+    stage.addEventListener('pointerup', function(){ drag=false; if(moved>36) step(dir>0?-1:1); });
+    stage.addEventListener('pointercancel', function(){ drag=false; });
+  }
+  cards.forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(e.target.closest('a')) return;
+      if(moved>8){ moved=0; return; }
+      card.classList.toggle('is-flip');
+    });
+    if(!reduce && window.matchMedia('(hover:hover)').matches){
+      var face=card.querySelector('.hm-front');
+      card.addEventListener('pointermove', function(e){
+        if(card.classList.contains('is-flip')) return;
+        var r=card.getBoundingClientRect();
+        var rx=((e.clientY-r.top)/r.height-.5)*-8;
+        var ry=((e.clientX-r.left)/r.width-.5)*8;
+        face.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
+      });
+      card.addEventListener('pointerleave', function(){ face.style.transform=''; });
+    }
+  });
+  var tl=document.getElementById('hm-tl');
+  var actor=document.getElementById('hm-actor');
+  var actorImg=document.getElementById('hm-actor-img');
+  var actorName=document.getElementById('hm-actor-name');
+  var actorJob=document.getElementById('hm-job');
+  var actorCard=document.getElementById('hm-actor-card');
+  var cast={
+    piper:{name:'Piper',src:'assets/cutouts/piper.webp',tint:'#1AA8C9',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'},
+    callie:{name:'Callie',src:'assets/cutouts/chat.webp',tint:'#12A39A',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'},
+    reggie:{name:'Reggie',src:'assets/cutouts/reggie.webp',tint:'#0E7C8A',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'},
+    sunny:{name:'Sunny',src:'assets/cutouts/sunny.webp',tint:'#3EC6B8',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'},
+    jeb:{name:'Jeb',src:'assets/cutouts/jeb.webp',tint:'#5FD3CB',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'},
+    wes:{name:'Wes',src:'assets/cutouts/wes.webp',tint:'#14968C',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'},
+    magnus:{name:'Magnus',src:'assets/cutouts/magnus.webp',tint:'#1E6F9F',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'}
+  };
+  var shown='piper', pinned=null;
+  function showAgent(id){
+    if(!cast[id]||!actorImg) return;
+    if(id===shown) return;
+    shown=id;
+    var who=cast[id];
+    if(reduce) actorImg.style.opacity='0';
+    actorImg.src=who.src;
+    actorName.textContent=who.name;
+    actor.style.setProperty('--tint', who.tint);
+    actorJob.innerHTML=who.icon;
+    actorCard.classList.remove('is-in');
+    void actorCard.offsetWidth;
+    actorCard.classList.add('is-in');
+    if(reduce) requestAnimationFrame(function(){ actorImg.style.opacity='1'; });
+  }
+  if(tl){
+    var items=tl.querySelectorAll('li');
+    function mark(li){
+      items.forEach(function(item){ item.classList.toggle('on', item===li); });
+      showAgent(li.getAttribute('data-agent'));
+    }
+    function day(){
+      var r=tl.getBoundingClientRect(), vh=window.innerHeight, mid=vh*0.45;
+      var p=Math.max(0, Math.min(1, (mid-r.top)/Math.max(r.height,1)));
+      tl.style.setProperty('--p', p.toFixed(3));
+      var best=items[0], bd=1e9;
+      items.forEach(function(li){
+        var b=li.getBoundingClientRect();
+        if(b.bottom<80||b.top>vh) return;
+        var d=Math.abs(b.top+b.height/2-mid);
+        if(d<bd){ bd=d; best=li; }
+      });
+      if(pinned) return;
+      mark(best);
+    }
+    items.forEach(function(li){
+      li.addEventListener('pointerenter', function(e){ if(e.pointerType && e.pointerType!=='mouse') return; pinned=li; mark(li); });
+      li.addEventListener('pointerleave', function(e){ if(e.pointerType && e.pointerType!=='mouse') return; if(pinned===li){ pinned=null; day(); } });
+      li.addEventListener('focus', function(){ pinned=li; mark(li); });
+      li.addEventListener('blur', function(){ if(pinned===li){ pinned=null; day(); } });
+      li.addEventListener('click', function(){ mark(li); });
+    });
+    window.addEventListener('scroll', function(){ requestAnimationFrame(day); }, {passive:true});
+    day();
+  }
+  var hours=document.getElementById('hm-hours');
+  var week=document.getElementById('hm-week');
+  var month=document.getElementById('hm-month');
+  function save(){
+    var w=parseFloat(hours.value)||0;
+    week.textContent=String(w);
+    month.textContent=(w*4.33).toFixed(1);
+  }
+  if(hours){ hours.addEventListener('input', save); save(); }
+  var n=document.querySelector('[data-count]');
+  if(n && !reduce && 'IntersectionObserver' in window){
+    n.textContent='0';
+    new IntersectionObserver(function(es,o){
+      if(!es[0].isIntersecting) return;
+      o.disconnect();
+      var t0=performance.now();
+      function step(now){ var k=Math.min(1,(now-t0)/700); n.textContent=String(Math.round(25*k)); if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    },{threshold:.6}).observe(n);
+  }
+  document.querySelectorAll('#hm-pkgs .hm-pkg').forEach(function(card){
+    card.addEventListener('pointerenter', function(){
+      document.querySelectorAll('#hm-pkgs .hm-pkg').forEach(function(c){ c.classList.toggle('on', c===card); });
+    });
+  });
+})();
+</script>
+
+
 </body>
 </html>
