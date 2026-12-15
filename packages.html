@@ -205,6 +205,52 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       },
       "uploadDate": "2026-12-15",
       "duration": "PT58S"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://youtu.be/8svhDLEDqtM",
+      "name": "Growth Bundle: Site, Reviews, Social | Amplified Agents",
+      "description": "Want one package that does more? Meet Growth Bundle, from Amplified Agents.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/8svhDLEDqtM/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/8svhDLEDqtM",
+      "contentUrl": "https://youtu.be/8svhDLEDqtM",
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "creator": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "author": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.youtube.com/@amplifiedagents#channel"
+      },
+      "uploadDate": "2026-12-15",
+      "duration": "PT58S"
+    },
+    {
+      "@type": "VideoObject",
+      "@id": "https://youtu.be/GH8bZFwIMz4",
+      "name": "Full Workforce: All 7 AI Agents, Premium | Amplified Agents",
+      "description": "Your full AI workforce. All seven AI agents, at Premium. Meet Full Workforce, from Amplified Agents.",
+      "thumbnailUrl": "https://i.ytimg.com/vi/GH8bZFwIMz4/hqdefault.jpg",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/GH8bZFwIMz4",
+      "contentUrl": "https://youtu.be/GH8bZFwIMz4",
+      "publisher": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "creator": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "author": {
+        "@id": "https://amplifiedagents.ai/#organization"
+      },
+      "isPartOf": {
+        "@id": "https://www.youtube.com/@amplifiedagents#channel"
+      },
+      "uploadDate": "2026-12-15",
+      "duration": "PT1M"
     }
   ]
 }
@@ -274,7 +320,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </article>
 <article class="pt hot reveal" style="--rd:200ms">
 <span class="tag">Most popular</span>
-<div class="pt-video vframe" id="vid-growth-bundle" data-video=""><span class="pt-slot" aria-hidden="true">Growth Bundle</span></div>
+<div class="pt-video vframe" id="vid-growth-bundle" data-video="8svhDLEDqtM" data-title="Growth Bundle: Site, Reviews, Social | Amplified Agents"></div>
 <p class="style">Site + presence</p>
 <h3 id="growth-bundle">Growth Bundle</h3>
 <p class="pr">$1,699<small>/mo</small></p>
@@ -292,7 +338,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <p><a href="https://login.amplifyedge.co/public/store/WAMP/default/package/SOL-6dfef42e-3d88-488c-81ba-e5ea96d9381e" target="_blank" rel="noopener">View package details</a></p></div></div>
 </article>
 <article class="pt reveal" style="--rd:300ms">
-<div class="pt-video vframe" id="vid-full-workforce" data-video=""><span class="pt-slot" aria-hidden="true">Full Workforce</span></div>
+<div class="pt-video vframe" id="vid-full-workforce" data-video="GH8bZFwIMz4" data-title="Full Workforce: All 7 AI Agents, Premium | Amplified Agents"></div>
 <p class="style">AI handles it all</p>
 <h3 id="full-workforce">Full Workforce</h3>
 <p class="pr">$2,499<small>/mo</small></p>
@@ -483,7 +529,7 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
     if(slot) slot.hidden=true;
     var card=box.closest('article');
     var heading=card && card.querySelector('h3');
-    var title=(heading ? heading.textContent.trim() : 'Package') + ' video';
+    var title=box.getAttribute('data-title') || ((heading ? heading.textContent.trim() : 'Package') + ' video');
     var btn=document.createElement('button');
     btn.className='yt-lite';
     btn.type='button';
