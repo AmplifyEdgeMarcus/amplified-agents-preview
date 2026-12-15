@@ -332,7 +332,7 @@ def package_offers() -> list[dict]:
             "Growth Bundle",
             "1699",
             "1,000",
-            "Everything in Site Starter and Presence Power, plus Campaigns Pro. Comes with Wes, Callie, Piper, Reggie, and Sunny. Jeb is not included.",
+            "Everything in Site Starter and Presence Power. Comes with Wes, Callie, Piper, Reggie, and Sunny. Jeb is not included, and neither are email and text campaigns.",
         ),
         monthly_offer(
             "full-workforce",

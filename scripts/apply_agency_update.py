@@ -191,7 +191,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
         "Site Starter is $899 a month and comes with Wes, Website and Report Builder. "
         "Presence Power is $1,199 a month and comes with Callie, Chat Receptionist; Piper, Voice Receptionist; "
         "Reggie, Reputation Specialist; and Sunny, Social Media and Content Manager. "
-        "The Growth Bundle is $1,699 a month and comes with those five agents, plus Campaigns Pro for email and SMS. "
+        "The Growth Bundle is $1,699 a month and comes with those five agents. Email and text campaigns are part of Full Workforce. "
         "Full Workforce is $2,499 a month: all 7 agents at their Premium level, Callie, Piper, Sunny, Reggie, Jeb, Magnus, and Wes, "
         "including Social AI Premium, plus everything in the other three. "
         "One-time setup is $600 for Site Starter on its own. If our team builds the website instead, add $500, for a total setup fee of $1,100. "

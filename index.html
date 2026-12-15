@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--navy:#0E1A2B;--navy2:#16263D;--deep:#0A1320;--teal:#12A39A;--teal-d:#0C7F78;--teal-l:#E3F5F3;--mint:#5FD3CB;--ink:#0E1A2B;--muted:#5B6777;--line:#E2E7EC;--bg:#F6F8FA;--r:20px;--header-h:70px}
+:root{--navy:#0E1A2B;--navy2:#16263D;--deep:#0A1320;--teal:#12A39A;--teal-d:#0C7F78;--teal-l:#E3F5F3;--mint:#5FD3CB;--ink:#0E1A2B;--muted:#5B6777;--line:#E2E7EC;--bg:#F6F8FA;--r:20px;--header-h:70px;--hero-stack:18px;--hero-cta-gap:36px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:var(--teal-d)}
@@ -74,13 +74,14 @@ footer.site .brand .logo{height:64px;max-width:100%}
   background:radial-gradient(800px 480px at 15% 0%,rgba(18,163,154,.30),transparent 60%),radial-gradient(900px 600px at 90% 30%,rgba(95,211,203,.16),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%)}
 @supports not (min-height:1svh){.hero{min-height:calc(100vh - 71px)}}
 .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 30%,transparent 75%);pointer-events:none}
-.hero .eyebrow{color:var(--mint);margin-bottom:10px}
+.hero .eyebrow{color:var(--mint);margin-bottom:var(--hero-stack)}
 .htext{position:relative;text-align:center;max-width:1100px;margin:0 auto;width:100%}
-.hero h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.04;margin:0 0 12px}
+.hero h1{font-size:clamp(2rem,4vw,3.4rem);font-weight:900;line-height:1.04;margin:0 0 var(--hero-stack)}
 .hero h1 .t{display:block;background:linear-gradient(90deg,#5FD3CB,#12A39A 50%,#9BE8E2);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
-.hero .lead{color:#C5D2E0;margin:0 auto 16px;font-size:1.08rem;max-width:720px}
-.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .lead{color:#C5D2E0;margin:0 auto;font-size:1.08rem;max-width:720px}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:var(--hero-cta-gap)}
+p:has(> .btn){margin-top:var(--hero-cta-gap)}
 .checks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:12px 0 0;color:#B9C6D6;font-size:.92rem}
 .checks li::before{content:"✓";color:var(--mint);font-weight:800;margin-right:7px}
 /* lineup: equal size, even spacing, subtle center lift, grounded floor */
@@ -107,8 +108,8 @@ footer.site .brand .logo{height:64px;max-width:100%}
 .chip-chat{left:0;bottom:0}.chip-call{right:0;bottom:0;animation-delay:-3s}
 @media (max-height:820px) and (min-width:901px){
   .hero{padding-top:14px}
-  .hero h1{font-size:clamp(1.9rem,3.5vw,3rem);margin:0 0 10px}
-  .hero .lead{margin-bottom:12px;font-size:1.02rem}
+  .hero h1{font-size:clamp(1.9rem,3.5vw,3rem);margin:0 0 var(--hero-stack)}
+  .hero .lead{font-size:1.02rem}
   .checks{margin-top:10px}
   .char{width:clamp(72px,11.6vw,150px)}
   .stage{padding-bottom:128px}
@@ -287,7 +288,7 @@ section{position:relative}
 .pkg-mini .who{margin:10px 0 0;color:var(--ink);font-size:.88rem;line-height:1.4;font-weight:600}
 .pkg-mini.hot .who{color:#E7F7F5}
 .pkg-mini .tag{position:absolute;top:-13px;right:18px;background:var(--teal);color:#fff;font:800 .72rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.pkg-cta{text-align:center;margin:32px 0 0}
+.pkg-cta{text-align:center;margin:var(--hero-cta-gap) 0 0}
 .pkg-cta .btn{min-width:220px;justify-content:center}
 @media (max-width:1100px){.pkg-strip{grid-template-columns:repeat(2,1fr);gap:24px}}
 @media (max-width:640px){.pkg-strip{grid-template-columns:1fr}}
@@ -362,7 +363,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .fsa-band h2,.fsa-band h3{color:#fff}
 .fsa-band .eyebrow{color:#5FD3CB}
 .fsa-band p,.fsa-band li{color:#C5D2E0}
-.fsa-band .hbtns{justify-content:flex-start;margin-top:8px}
+.fsa-band .hbtns{justify-content:flex-start;margin-top:var(--hero-cta-gap)}
 .fsa-band .fsa-card{max-width:860px}
 .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 0}
 .statrow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -398,7 +399,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 /* home: four steps, getting started strip, where they work, control */
 .steps.four{grid-template-columns:repeat(4,1fr)}.steps.four::before{left:12%;right:12%}
 .steps .ico{color:var(--teal-d);margin-bottom:10px}
-.morelink{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.morelink{margin-top:var(--hero-cta-gap);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .start{margin-top:48px;display:grid;grid-template-columns:auto repeat(3,1fr);gap:14px;align-items:stretch;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px}
 .start>b{align-self:center;font:800 1rem Montserrat,sans-serif;padding:0 10px}
 .start div{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line);font-size:.92rem;color:var(--muted)}
@@ -451,14 +452,15 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .sec{padding:80px 0}
 }
 @media (max-width:600px){
+ :root{--hero-stack:14px;--hero-cta-gap:26px}
  .wrap{padding:0 18px}
- .hero{min-height:0;padding-top:10px;padding-bottom:76px}.hero .lead{font-size:.95rem;line-height:1.45;margin-bottom:12px}
+ .hero{min-height:0;padding-top:10px;padding-bottom:76px}.hero .lead{font-size:.95rem;line-height:1.45}
  .checks{gap:6px 12px;font-size:.8rem;margin-top:8px}
  .stage{order:-1;margin:0 auto 8px;padding:2px 8px 16px;width:100%}
  .lineup{flex-wrap:wrap;max-width:400px;margin:0 auto;gap:4px 6px;align-items:flex-end}
  .char{width:calc((100% - 18px) / 4);max-width:88px;margin:0;transform:none}
  .stage::after{bottom:4px;height:56px}
- .hero h1{font-size:1.9rem;margin:0 0 8px}.hero .eyebrow{font-size:.64rem;margin-bottom:6px}.hbtns{gap:8px}.hbtns .btn{padding:10px 16px}
+ .hero h1{font-size:1.9rem;margin:0 0 var(--hero-stack)}.hero .eyebrow{font-size:.64rem;margin-bottom:var(--hero-stack)}.hbtns{gap:8px}.hbtns .btn{padding:10px 16px}
  .cluster img{width:17vw;margin:0 -3vw}.cluster img:nth-child(odd){margin-bottom:14px}
  .char .tag{display:none}
  .snap{padding:20px;border-radius:20px}.snap form{grid-template-columns:1fr;grid-template-areas:"biz" "web" "name" "phone" "email" "consent" "go" "fine"}.snap .go{width:100%;justify-self:stretch}
@@ -1040,7 +1042,7 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
           "@id": "https://amplifiedagents.ai/packages#growth-bundle",
           "name": "Growth Bundle",
           "url": "https://amplifiedagents.ai/packages#growth-bundle",
-          "description": "Everything in Site Starter and Presence Power, plus Campaigns Pro. Comes with Wes, Callie, Piper, Reggie, and Sunny. Jeb is not included. One-time setup fee of $1,000.",
+          "description": "Everything in Site Starter and Presence Power. Comes with Wes, Callie, Piper, Reggie, and Sunny. Jeb is not included, and neither are email and text campaigns. One-time setup fee of $1,000.",
           "priceCurrency": "USD",
           "priceSpecification": {
             "@type": "UnitPriceSpecification",
@@ -1255,8 +1257,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.2v9.6l8-4.8z"/></svg></span>
     </button>
    </div>
-  </div>
- </div>
+  </div> </div>
 </section>
 
 <section class="hm-sec hm-pop hm-need" id="need">
@@ -1292,8 +1293,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="hm-card" type="button" data-agent="wes" style="--i:6;--tint:#14968C"><span class="hm-card-inner"><span class="hm-front"><img src="assets/cutouts/wes.webp" alt="" width="720" height="720"><b>Wes</b><span>Websites and reports</span></span><span class="hm-back"><b>Wes</b><p>Builds pages and reports from a plain description, then updates them when you ask.</p><a href="/agents/wes-website-report-builder">See Wes</a></span></span></button>
    </div>
   </div>
-  <div class="hm-nav"><button type="button" id="hm-prev" aria-label="Previous agent">‹</button><button type="button" id="hm-next" aria-label="Next agent">›</button></div>
- </div>
+  <div class="hm-nav"><button type="button" id="hm-prev" aria-label="Previous agent">‹</button><button type="button" id="hm-next" aria-label="Next agent">›</button></div> </div>
 </section>
 
 <section class="hm-sec hm-pop hm-how" id="how">
@@ -1359,8 +1359,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hm-grid" id="hm-pkgs">
    <a class="hm-pkg hm-pop on" href="/packages#site-starter"><b>Site Starter</b><div class="pr">$899<small>/mo</small></div><p>Your website, with Wes. Setup $600, or $1,100 if we build it.</p></a>
    <a class="hm-pkg hm-pop" href="/packages#presence-power"><b>Presence Power</b><div class="pr">$1,199<small>/mo</small></div><p>Listings, reviews, social, and the receptionists. No website.</p></a>
-   <a class="hm-pkg hm-pop" href="/packages#growth-bundle"><b>Growth Bundle</b><div class="pr">$1,699<small>/mo</small></div><p>Site, presence, and campaigns. Optional $500 website setup.</p></a>
-   <a class="hm-pkg hm-pop" href="/packages#full-workforce"><b>Full Workforce</b><div class="pr">$2,499<small>/mo</small></div><p>All seven AI agents. Optional $500 website setup.</p></a>
+   <a class="hm-pkg hm-pop" href="/packages#growth-bundle"><b>Growth Bundle</b><div class="pr">$1,699<small>/mo</small></div><p>Site plus presence. No email or text campaigns. Setup $1,000.</p></a>
+   <a class="hm-pkg hm-pop" href="/packages#full-workforce"><b>Full Workforce</b><div class="pr">$2,499<small>/mo</small></div><p>All seven AI agents. Setup $2,000. Website build is $500 more.</p></a>
   </div>
   <div class="hbtns" style="justify-content:center"><a class="btn btn-teal" href="/packages">See packages</a><a class="btn btn-navy" href="/products">See all products</a></div>
  </div>
@@ -1418,11 +1418,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <label class="fld-biz">Business name<input required name="business-name" autocomplete="organization"></label>
     <label class="fld-web">Website<input name="website" type="url" placeholder="https://" autocomplete="url"></label>
     <label class="fld-name">Your name<input required name="name" autocomplete="name"></label>
-    <label class="fld-phone">Phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel"></label>
+    <label class="fld-phone">Phone <span class="opt">(optional)</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel"></label>
     <label class="fld-email">Email<input required name="email" type="email" autocomplete="email"></label>
     <label class="consent"><input type="checkbox" name="sms-consent" value="yes"><span>I agree to receive text messages from Amplified Agents about my request, scheduling and offers. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms</a>.</span></label>
     <button class="btn btn-teal go" type="submit">Send my Snapshot Report</button>
-    <p class="fine">No obligation. We'll only use your details to send your report.</p>
+    <p class="fine">No obligation. We'll only use your details to send your report. <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></p>
    </form>
   </div>
  </div>
@@ -1465,8 +1465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <nav class="fsocial" aria-label="Social media"><a href="https://www.facebook.com/amplifiedagents" target="_blank" rel="noopener" aria-label="Amplified Agents on Facebook"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a><a href="https://www.linkedin.com/company/amplifiedagents/" target="_blank" rel="noopener" aria-label="Amplified Agents on LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a><a href="https://www.youtube.com/@amplifiedagents" target="_blank" rel="noopener" aria-label="Amplified Agents on YouTube"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
   </nav></div>
   <div><p class="fhead">Team</p><ul><li><a href="/agents/callie-chat-receptionist">Callie · Chat Receptionist</a></li><li><a href="/agents/piper-voice-receptionist">Piper · Voice Receptionist</a></li><li><a href="/agents/sunny-social-media-content-manager">Sunny · Social Media &amp; Content Manager</a></li><li><a href="/agents/reggie-reputation-specialist">Reggie · Reputation Specialist</a></li><li><a href="/agents/jeb-ai-sales-assistant">Jeb · AI Sales Assistant</a></li><li><a href="/agents/magnus-brand-visibility-specialist">Magnus · Brand Visibility Specialist</a></li><li><a href="/agents/wes-website-report-builder">Wes · Website &amp; Report Builder</a></li></ul></div>
-  <div><p class="fhead">Company</p><ul><li><a href="/how-it-works">How It Works</a></li><li><a href="/packages">Packages</a></li><li><a href="/products">Products</a></li><li><a href="/marketing-agency">Agency</a></li><li><a href="/videos">Videos</a></li><li><a href="/blog">Blog</a></li><li><a href="/time-savings-calculator">Time Savings Calculator</a></li><li><a href="/maps-ranking">Rank Faster on Google Maps</a></li><li><a href="https://bookmenow.info/book/laurawillis/45-minute" target="_blank" rel="noopener noreferrer">Book a demo</a></li><li><a href="#snapshot">Free Snapshot Report</a></li><li><a href="/faq">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/sitemap">Sitemap</a></li></ul></div>
- </div>
+  <div><p class="fhead">Company</p><ul><li><a href="/how-it-works">How It Works</a></li><li><a href="/packages">Packages</a></li><li><a href="/products">Products</a></li><li><a href="/marketing-agency">Agency</a></li><li><a href="/videos">Videos</a></li><li><a href="/blog">Blog</a></li><li><a href="/time-savings-calculator">Time Savings Calculator</a></li><li><a href="/maps-ranking">Rank Faster on Google Maps</a></li><li><a href="https://bookmenow.info/book/laurawillis/45-minute" target="_blank" rel="noopener noreferrer">Book a demo</a></li><li><a href="#snapshot">Free Snapshot Report</a></li><li><a href="/faq">FAQ</a></li><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms</a></li><li><a href="/sitemap">Sitemap</a></li></ul></div> </div>
  <div class="sister"><span>© 2026 Amplified Agents · amplifiedagents.ai</span></div>
 </div></footer>
 
