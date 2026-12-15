@@ -1118,13 +1118,13 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
 <style>.yt-more{margin:10px 0 0;text-align:center;font:600 .92rem/1.4 Inter,system-ui,sans-serif}.yt-more a{color:#0C7F78}.saveband .yt-more a,.ahero .yt-more a{color:#5FD3CB}
 /* Homepage 3D concept. Scoped to main.hm so other pages are unchanged. */
 @media (min-width:901px){
- main.hm .hm-split{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);grid-template-areas:"copy scene" "video scene";align-items:center;gap:28px 48px}
+ main.hm .hm-split{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);grid-template-areas:"copy scene";align-items:center;gap:48px}
  main.hm .hm-copy{grid-area:copy}
  main.hm .hm-stage3d{grid-area:scene;align-self:center}
- main.hm .hm-video-wrap{grid-area:video;max-width:420px}
 }
-main.hm .hm-watch{margin:22px 0 8px;font:700 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5FD3CB}
-main.hm .hm-hero .hm-video{margin-top:0}
+main.hm .hm-show{background:#fff;text-align:center}
+main.hm .hm-show h2{margin-bottom:36px}
+main.hm .hm-show .hm-video{max-width:880px;margin:0 auto;transform:none}
 main.hm .hm-stage3d{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin-inline:auto;border-radius:32px;overflow:hidden;background:#0E1A2B;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 1px rgba(95,211,203,.4)}
 main.hm .hm-stage3d-still,main.hm .hm-stage3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 main.hm .hm-stage3d-still{object-fit:cover}
@@ -1155,7 +1155,6 @@ main.hm .hm-pkgs .hbtns,
 main.hm .hm-slider .btn{margin-top:36px}
 main.hm .hm-hero h1{margin-bottom:22px}
 main.hm .hm-hero .lead + .hbtns{margin-top:48px}
-main.hm .hm-watch{margin:48px 0 16px}
 main.hm .hm-slider p:last-of-type{margin-bottom:0}
 main.hm .snap > p{margin-bottom:0}
 main.hm .snap form{margin-top:20px}
@@ -1177,15 +1176,15 @@ main.hm .marq{background:#fff}
 @keyframes hmDash{50%{transform:translateY(-8px)}}
 @media (max-width:900px){
  main.hm .hm-stage3d{aspect-ratio:4/3;max-width:none}
- main.hm .hm-video-wrap{max-width:none}
+ main.hm .hm-show h2{margin-bottom:24px}
+ main.hm .hm-show .hm-video{max-width:none}
  main.hm .lead + .hbtns,
  main.hm .lead + .hm-chips,
  main.hm .lead + .hm-slider,
  main.hm .hm-cta,
  main.hm .hm-pkgs .hbtns,
  main.hm .hm-slider .btn{margin-top:26px}
- main.hm .hm-hero .lead + .hbtns,
- main.hm .hm-watch{margin-top:32px}
+ main.hm .hm-hero .lead + .hbtns{margin-top:32px}
  main.hm .snap .go{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -1229,15 +1228,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    </div>
    <p class="hm-stage3d-name" id="hm-scene-name" aria-hidden="true">Seven AI agents. One team.</p>
   </div>
-  <div class="hm-video-wrap">
-   <p class="hm-watch">Watch the team</p>
-   <div class="hm-video">
-    <button class="yt-lite" type="button" data-id="jCa2G5Ujong" data-title="Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing" aria-label="Play video: Meet Your AI Marketing Team">
-     <img src="https://i.ytimg.com/vi/jCa2G5Ujong/hqdefault.jpg" alt="" width="480" height="360" decoding="async">
-     <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.2v9.6l8-4.8z"/></svg></span>
-    </button>
-   </div>
-  </div> </div>
+ </div>
+</section>
+
+<section class="hm-sec hm-pop hm-show" id="watch">
+ <div class="wrap">
+  <h2>See how it works</h2>
+  <div class="hm-video">
+   <button class="yt-lite" type="button" data-id="jCa2G5Ujong" data-title="Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing" aria-label="Play video: Meet Your AI Marketing Team">
+    <img src="https://i.ytimg.com/vi/jCa2G5Ujong/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path fill="#fff" d="M9 7.2v9.6l8-4.8z"/></svg></span>
+   </button>
+  </div>
+ </div>
 </section>
 
 <section class="hm-sec hm-pop hm-need" id="need">
