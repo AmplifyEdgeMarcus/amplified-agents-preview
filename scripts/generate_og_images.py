@@ -5,7 +5,7 @@ One template: navy background, white headline, teal bar, small logo.
 Regenerate with:  python3 scripts/generate_og_images.py
 
 Inter is bundled under scripts/fonts/ (SIL Open Font License).
-The logo is assets/logo/lockup-on-dark.png (transparent, for dark backgrounds).
+The logo is logo-footer-dark.png (transparent, for dark backgrounds).
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "og"
 FONT_BOLD = Path(__file__).resolve().parent / "fonts" / "Inter-Bold.ttf"
 FONT_SEMI = Path(__file__).resolve().parent / "fonts" / "Inter-SemiBold.ttf"
-LOGO = ROOT / "assets" / "logo" / "lockup-on-dark.png"
+LOGO = ROOT / "logo-footer-dark.png"
 
 W, H = 1200, 630
 NAVY = (14, 26, 43, 255)
