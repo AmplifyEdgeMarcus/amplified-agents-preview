@@ -1213,8 +1213,11 @@ main.hm .marq{background:#fff}
 .aa-cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;opacity:0}
 .aa-cursor.is-on{opacity:1}
 .aa-cursor.is-native,.aa-cursor.is-off{opacity:0}
-.aa-cursor-bot{position:fixed;left:0;top:0;width:36px;height:44px;pointer-events:none}
+.aa-cursor-bot{position:fixed;left:0;top:0;width:36px;height:44px;pointer-events:none;transform-origin:16% 18%}
 .aa-cursor-bot svg{display:block;width:36px;height:44px}
+.aa-cursor-bot .aac-flame{transform-box:fill-box;transform-origin:center top;animation:aacFlicker .16s steps(2,end) infinite}
+.aa-cursor-bot .aac-flame-b{animation-duration:.12s;animation-delay:.04s}
+@keyframes aacFlicker{0%,100%{opacity:1;transform:scaleY(1)}50%{opacity:.45;transform:scaleY(.62)}}
 .aa-cursor-bot .aac-ring,.aa-cursor-bot .aac-core,.aa-cursor-bot .aac-glow{transform-box:fill-box;transform-origin:center}
 .aa-cursor-bot .aac-ring{animation:aacSpin 6s linear infinite}
 .aa-cursor-bot .aac-ring-rev{animation-direction:reverse;animation-duration:4.2s}
@@ -1227,7 +1230,7 @@ main.hm .marq{background:#fff}
 .aa-cursor.is-idle .aa-cursor-dot{opacity:0 !important;transition:opacity .45s linear}
 @media (prefers-reduced-motion:reduce){
  .aa-cursor-dot{display:none}
- .aa-cursor-bot .aac-ring,.aa-cursor-bot .aac-core,.aa-cursor-bot .aac-glow{animation:none}
+ .aa-cursor-bot .aac-ring,.aa-cursor-bot .aac-core,.aa-cursor-bot .aac-glow,.aa-cursor-bot .aac-flame{animation:none}
 }
 @media (pointer:coarse){
  .aa-cursor{display:none}
