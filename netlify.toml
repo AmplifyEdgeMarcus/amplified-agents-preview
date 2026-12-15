@@ -141,6 +141,12 @@
   force = true
 
 [[redirects]]
+  from = "/marketing-agency.html"
+  to = "/marketing-agency"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/time-savings-calculator.html"
   to = "/time-savings-calculator"
   status = 301
