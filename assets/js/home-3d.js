@@ -455,7 +455,7 @@
   function bootCursor(reduced) {
     var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!fine) return;
-    var count = reduced ? 0 : 10;
+    var count = reduced ? 0 : 12;
     var root = document.createElement("div");
     root.className = "aa-cursor";
     root.setAttribute("aria-hidden", "true");
@@ -468,7 +468,7 @@
     }
     var bot = document.createElement("div");
     bot.className = "aa-cursor-bot";
-    bot.innerHTML = '<svg viewBox="0 50 400 300" aria-hidden="true"><rect x="12" y="170" width="40" height="80" rx="20" fill="#12A39A"/><rect x="348" y="170" width="40" height="80" rx="20" fill="#12A39A"/><rect x="36" y="64" width="328" height="268" rx="124" fill="#fff" stroke="#0E1A2B" stroke-width="12"/><rect x="68" y="100" width="264" height="196" rx="90" fill="#0E1A2B"/><rect x="92" y="124" width="216" height="148" rx="74" fill="none" stroke="#12A39A" stroke-width="10"/><circle cx="156" cy="186" r="28" fill="#12A39A" opacity=".55"/><circle cx="244" cy="186" r="28" fill="#12A39A" opacity=".55"/><circle cx="156" cy="186" r="14" fill="#fff"/><circle cx="244" cy="186" r="14" fill="#fff"/><path d="M170 226 Q200 254 230 226" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>';
+    bot.innerHTML = '<svg viewBox="0 0 180 220" aria-hidden="true"><defs><linearGradient id="aacShell" x1="30" y1="20" x2="150" y2="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#E7F7F5"/></linearGradient><radialGradient id="aacUnder" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#12A39A" stop-opacity=".7"/><stop offset="1" stop-color="#12A39A" stop-opacity="0"/></radialGradient><radialGradient id="aacEye" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#F4FFFE"/><stop offset=".4" stop-color="#5FD3CB"/><stop offset="1" stop-color="#12A39A"/></radialGradient></defs><ellipse cx="104" cy="204" rx="46" ry="12" fill="url(#aacUnder)"/><path d="M122 142 C156 132 168 112 160 94" fill="none" stroke="url(#aacShell)" stroke-width="15" stroke-linecap="round"/><circle cx="160" cy="88" r="11" fill="#0E1A2B"/><circle cx="160" cy="88" r="6.5" fill="none" stroke="#5FD3CB" stroke-width="2.4"/><path d="M82 136 C50 100 30 62 22 30" fill="none" stroke="url(#aacShell)" stroke-width="15" stroke-linecap="round"/><circle cx="18" cy="22" r="12" fill="#0E1A2B"/><circle cx="18" cy="22" r="7" fill="none" stroke="#5FD3CB" stroke-width="2.4"/><ellipse cx="104" cy="160" rx="34" ry="38" fill="url(#aacShell)" stroke="#0E1A2B" stroke-width="2"/><ellipse cx="92" cy="148" rx="12" ry="8" fill="#fff" opacity=".85"/><rect x="90" y="118" width="28" height="16" rx="7" fill="#0E1A2B"/><ellipse cx="104" cy="72" rx="60" ry="48" fill="url(#aacShell)" stroke="#0E1A2B" stroke-width="2"/><ellipse cx="82" cy="52" rx="22" ry="13" fill="#fff" opacity=".8"/><circle cx="46" cy="74" r="15" fill="#fff" stroke="#0E1A2B" stroke-width="2"/><circle cx="46" cy="74" r="7.5" fill="none" stroke="#12A39A" stroke-width="3"/><circle cx="162" cy="74" r="15" fill="#fff" stroke="#0E1A2B" stroke-width="2"/><circle cx="162" cy="74" r="7.5" fill="none" stroke="#12A39A" stroke-width="3"/><rect x="50" y="40" width="108" height="54" rx="20" fill="none" stroke="#5FD3CB" stroke-width="3.5"/><rect x="55" y="45" width="98" height="44" rx="16" fill="#0E1A2B"/><ellipse cx="86" cy="67" rx="8" ry="11" fill="url(#aacEye)"/><ellipse cx="122" cy="67" rx="8" ry="11" fill="url(#aacEye)"/><path d="M104 168c0 0-12-9-12-16 0-5 5-8 12-3 7-5 12-2 12 3 0 7-12 16-12 16z" fill="#12A39A"/></svg>';
     root.appendChild(bot);
     document.body.appendChild(root);
     document.documentElement.classList.add("aa-cursor-on");
@@ -491,7 +491,9 @@
       var ease = reduced ? 1 : 0.32;
       bx += (mx - bx) * ease;
       by += (my - by) * ease;
-      place(bot, bx, by);
+      var bob = reduced ? 0 : Math.sin(now / 420) * 1.4;
+      var tilt = reduced ? 0 : Math.max(-10, Math.min(10, (mx - bx) * 0.35));
+      bot.style.transform = "translate3d(" + bx.toFixed(1) + "px," + (by + bob).toFixed(1) + "px,0) rotate(" + tilt.toFixed(1) + "deg)";
       if (!dots.length) return;
       var prevX = bx;
       var prevY = by;
