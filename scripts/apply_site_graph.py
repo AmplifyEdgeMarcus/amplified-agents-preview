@@ -796,9 +796,9 @@ def home_graph(html: str, catalog: dict) -> dict:
             "telephone": "+1-945-307-4221",
             "logo": {
                 "@type": "ImageObject",
-                "url": ORIGIN + "/assets/logo/lockup-wide-on-white.png",
+                "url": ORIGIN + "/logo-header-static.png",
             },
-            "image": ORIGIN + "/assets/og/home.png",
+            "image": ORIGIN + "/og-image.png",
             "areaServed": country(),
             "knowsAbout": [
                 "AI agents for marketing",
@@ -832,7 +832,7 @@ def home_graph(html: str, catalog: dict) -> dict:
             "isPartOf": ref(SITE),
             "about": org_ref(),
             "publisher": org_ref(),
-            "primaryImageOfPage": ORIGIN + "/assets/og/home.png",
+            "primaryImageOfPage": ORIGIN + "/og-image.png",
             "subjectOf": [ref(video["@id"]) for video in videos],
         },
         offer_catalog(),
