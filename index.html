@@ -827,6 +827,20 @@ main.hm .hm-tl li.on{opacity:1}
 main.hm .hm-tl li::before{content:"";position:absolute;left:8px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--tint,#12A39A);box-shadow:0 0 0 6px rgba(18,163,154,.25)}
 main.hm .hm-tl time{display:block;font:800 .8rem Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5FD3CB}
 main.hm .hm-tl h3{margin:2px 0 4px;font-size:1.25rem}
+main.hm .hm-day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,320px);gap:36px;align-items:start}
+main.hm .hm-tl li{cursor:pointer}
+main.hm .hm-tl li:focus{outline:none}
+main.hm .hm-tl li:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
+main.hm .hm-actor{position:sticky;top:96px}
+main.hm .hm-actor-card{position:relative;border-radius:32px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 18px 22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px rgba(95,211,203,.35),0 24px 60px rgba(0,0,0,.28);overflow:hidden}
+main.hm .hm-actor-glow{position:absolute;left:8%;right:8%;top:8%;height:62%;border-radius:50%;background:radial-gradient(circle,var(--tint,#12A39A),transparent 68%);filter:blur(2px);opacity:.9}
+main.hm .hm-actor-img{position:relative;width:min(100%,260px);height:300px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:hmBob 4.6s ease-in-out infinite}
+main.hm .hm-actor-card.is-in .hm-actor-img{animation:hmSlide .48s ease,hmBob 4.6s ease-in-out .48s infinite}
+main.hm .hm-job{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:#12A39A;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(18,163,154,.4);animation:hmBob 3.2s ease-in-out infinite}
+main.hm .hm-job svg{width:22px;height:22px}
+main.hm .hm-actor-name{position:relative;margin-top:8px;font:800 1.35rem Montserrat,sans-serif}
+@keyframes hmBob{50%{transform:translateY(-10px) rotateY(-8deg) rotateX(4deg)}}
+@keyframes hmSlide{from{opacity:0;transform:translateX(36px) rotateY(-16deg)}to{opacity:1;transform:none}}
 main.hm .hm-save{background:linear-gradient(180deg,#F3FFFD,#E3F7F5)}
 main.hm .hm-slider{background:#fff;border-radius:28px;padding:28px;max-width:640px;box-shadow:0 16px 40px rgba(18,163,154,.15)}
 main.hm .hm-slider input{width:100%;accent-color:#12A39A}
@@ -865,6 +879,12 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
  main.hm .hm-spin{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;transform:none !important;padding-bottom:12px}
  main.hm .hm-card{position:relative;left:auto;top:auto;margin:0;flex:0 0 78%;height:300px;scroll-snap-align:center;transform:none !important}
  main.hm .hm-sec{padding:72px 0}
+ main.hm .hm-day-grid{grid-template-columns:1fr}
+ main.hm .hm-actor{position:sticky;top:64px;z-index:3;order:-1}
+ main.hm .hm-actor-card{min-height:0;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 14px;margin-bottom:8px}
+ main.hm .hm-actor-glow{height:100%;top:0}
+ main.hm .hm-actor-img{width:92px;height:92px;object-fit:cover;object-position:center 15%;border-radius:22px}
+ main.hm .hm-job{right:10px;top:10px;width:34px;height:34px}
  main.hm .snap form{grid-template-columns:1fr;grid-template-areas:"biz" "web" "name" "phone" "email" "consent" "go" "fine"}
 }
 @media (prefers-reduced-motion: reduce){
@@ -873,6 +893,8 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
  main.hm .hm-stage{height:auto;perspective:none}
  main.hm .hm-spin{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;transform:none !important}
  main.hm .hm-card{position:relative;left:auto;top:auto;margin:0;width:auto;height:280px;transform:none !important}
+ main.hm .hm-actor-img,main.hm .hm-job,main.hm .hm-actor-card.is-in .hm-actor-img{animation:none}
+ main.hm .hm-actor-img{transition:opacity .25s}
 }
 
 </style>
@@ -1200,15 +1222,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <span class="eyebrow">A day with your team</span>
   <h2>One day, seven jobs.</h2>
   <p class="lead">A picture of how the day can go. These moments are examples, not a promise of results.</p>
+  <div class="hm-day-grid">
   <ol class="hm-tl" id="hm-tl">
-   <li style="--tint:#1AA8C9"><time>2:00 am</time><h3>Piper answers a call</h3><p>Someone calls after hours. Piper takes a message and the caller's name.</p></li>
-   <li style="--tint:#12A39A"><time>7:30 am</time><h3>Callie catches a chat</h3><p>A visitor asks a question on the site. Callie answers from the facts you gave her.</p></li>
-   <li style="--tint:#0E7C8A"><time>9:00 am</time><h3>Reggie asks for a review</h3><p>After a finished job, Reggie sends a review request and can draft a reply.</p></li>
-   <li style="--tint:#3EC6B8"><time>12:00 pm</time><h3>Sunny drafts a post</h3><p>Sunny writes a social post for you to look at before it goes out.</p></li>
-   <li style="--tint:#5FD3CB"><time>2:00 pm</time><h3>Jeb follows up</h3><p>Jeb checks in with someone who called earlier and updates the customer list.</p></li>
-   <li style="--tint:#14968C"><time>4:00 pm</time><h3>Wes updates a page</h3><p>You describe a change. Wes updates the page and the report.</p></li>
-   <li style="--tint:#1E6F9F"><time>6:00 pm</time><h3>Magnus checks how you show up</h3><p>Magnus looks at search and AI answers and lists what he would change.</p></li>
+   <li class="on" tabindex="0" data-agent="piper" style="--tint:#1AA8C9"><time>2:00 am</time><h3>Piper answers a call</h3><p>Someone calls after hours. Piper takes a message and the caller's name.</p></li>
+   <li tabindex="0" data-agent="callie" style="--tint:#12A39A"><time>7:30 am</time><h3>Callie catches a chat</h3><p>A visitor asks a question on the site. Callie answers from the facts you gave her.</p></li>
+   <li tabindex="0" data-agent="reggie" style="--tint:#0E7C8A"><time>9:00 am</time><h3>Reggie asks for a review</h3><p>After a finished job, Reggie sends a review request and can draft a reply.</p></li>
+   <li tabindex="0" data-agent="sunny" style="--tint:#3EC6B8"><time>12:00 pm</time><h3>Sunny drafts a post</h3><p>Sunny writes a social post for you to look at before it goes out.</p></li>
+   <li tabindex="0" data-agent="jeb" style="--tint:#5FD3CB"><time>2:00 pm</time><h3>Jeb follows up</h3><p>Jeb checks in with someone who called earlier and updates the customer list.</p></li>
+   <li tabindex="0" data-agent="wes" style="--tint:#14968C"><time>4:00 pm</time><h3>Wes updates a page</h3><p>You describe a change. Wes updates the page and the report.</p></li>
+   <li tabindex="0" data-agent="magnus" style="--tint:#1E6F9F"><time>6:00 pm</time><h3>Magnus checks how you show up</h3><p>Magnus looks at search and AI answers and lists what he would change.</p></li>
   </ol>
+  <aside class="hm-actor" id="hm-actor" style="--tint:#1AA8C9">
+   <div class="hm-actor-card is-in" id="hm-actor-card">
+    <span class="hm-actor-glow" aria-hidden="true"></span>
+    <span class="hm-job" id="hm-job" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+    <img class="hm-actor-img" id="hm-actor-img" src="assets/cutouts/piper.webp" alt="" width="720" height="720">
+    <b class="hm-actor-name" id="hm-actor-name">Piper</b>
+   </div>
+  </aside>
+  </div>
  </div>
 </section>
 
@@ -1536,14 +1568,63 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
     }
   });
   var tl=document.getElementById('hm-tl');
+  var actor=document.getElementById('hm-actor');
+  var actorImg=document.getElementById('hm-actor-img');
+  var actorName=document.getElementById('hm-actor-name');
+  var actorJob=document.getElementById('hm-job');
+  var actorCard=document.getElementById('hm-actor-card');
+  var cast={
+    piper:{name:'Piper',src:'assets/cutouts/piper.webp',tint:'#1AA8C9',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>'},
+    callie:{name:'Callie',src:'assets/cutouts/chat.webp',tint:'#12A39A',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>'},
+    reggie:{name:'Reggie',src:'assets/cutouts/reggie.webp',tint:'#0E7C8A',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'},
+    sunny:{name:'Sunny',src:'assets/cutouts/sunny.webp',tint:'#3EC6B8',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>'},
+    jeb:{name:'Jeb',src:'assets/cutouts/jeb.webp',tint:'#5FD3CB',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>'},
+    wes:{name:'Wes',src:'assets/cutouts/wes.webp',tint:'#14968C',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>'},
+    magnus:{name:'Magnus',src:'assets/cutouts/magnus.webp',tint:'#1E6F9F',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>'}
+  };
+  var shown='piper', pinned=null;
+  function showAgent(id){
+    if(!cast[id]||!actorImg) return;
+    if(id===shown) return;
+    shown=id;
+    var who=cast[id];
+    if(reduce) actorImg.style.opacity='0';
+    actorImg.src=who.src;
+    actorName.textContent=who.name;
+    actor.style.setProperty('--tint', who.tint);
+    actorJob.innerHTML=who.icon;
+    actorCard.classList.remove('is-in');
+    void actorCard.offsetWidth;
+    actorCard.classList.add('is-in');
+    if(reduce) requestAnimationFrame(function(){ actorImg.style.opacity='1'; });
+  }
   if(tl){
     var items=tl.querySelectorAll('li');
+    function mark(li){
+      items.forEach(function(item){ item.classList.toggle('on', item===li); });
+      showAgent(li.getAttribute('data-agent'));
+    }
     function day(){
       var r=tl.getBoundingClientRect(), vh=window.innerHeight, mid=vh*0.45;
       var p=Math.max(0, Math.min(1, (mid-r.top)/Math.max(r.height,1)));
       tl.style.setProperty('--p', p.toFixed(3));
-      items.forEach(function(li){ var b=li.getBoundingClientRect(); li.classList.toggle('on', b.top<mid && b.bottom>80); });
+      var best=items[0], bd=1e9;
+      items.forEach(function(li){
+        var b=li.getBoundingClientRect();
+        if(b.bottom<80||b.top>vh) return;
+        var d=Math.abs(b.top+b.height/2-mid);
+        if(d<bd){ bd=d; best=li; }
+      });
+      if(pinned) return;
+      mark(best);
     }
+    items.forEach(function(li){
+      li.addEventListener('pointerenter', function(e){ if(e.pointerType && e.pointerType!=='mouse') return; pinned=li; mark(li); });
+      li.addEventListener('pointerleave', function(e){ if(e.pointerType && e.pointerType!=='mouse') return; if(pinned===li){ pinned=null; day(); } });
+      li.addEventListener('focus', function(){ pinned=li; mark(li); });
+      li.addEventListener('blur', function(){ if(pinned===li){ pinned=null; day(); } });
+      li.addEventListener('click', function(){ mark(li); });
+    });
     window.addEventListener('scroll', function(){ requestAnimationFrame(day); }, {passive:true});
     day();
   }
