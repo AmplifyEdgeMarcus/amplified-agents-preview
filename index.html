@@ -35,7 +35,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-:root{--navy:#0E1A2B;--navy2:#16263D;--deep:#0A1320;--teal:#12A39A;--teal-d:#0C7F78;--teal-l:#E3F5F3;--mint:#5FD3CB;--ink:#0E1A2B;--muted:#5B6777;--line:#E2E7EC;--bg:#F6F8FA;--r:20px;--header-h:70px}
+:root{--navy:#0E1A2B;--navy2:#16263D;--deep:#0A1320;--teal:#12A39A;--teal-d:#0C7F78;--teal-l:#E3F5F3;--mint:#5FD3CB;--ink:#0E1A2B;--muted:#5B6777;--line:#E2E7EC;--bg:#F6F8FA;--r:20px;--header-h:70px;--hero-stack:18px;--hero-cta-gap:36px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:var(--teal-d)}
@@ -80,7 +80,8 @@ footer.site .brand .logo{height:64px;max-width:100%}
 .hero h1 .t{display:block;background:linear-gradient(90deg,#5FD3CB,#12A39A 50%,#9BE8E2);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 8s ease-in-out infinite}
 @keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
 .hero .lead{color:#C5D2E0;margin:0 auto 16px;font-size:1.08rem;max-width:720px}
-.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:var(--hero-cta-gap)}
+p:has(> .btn){margin-top:var(--hero-cta-gap)}
 .checks{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;list-style:none;padding:0;margin:12px 0 0;color:#B9C6D6;font-size:.92rem}
 .checks li::before{content:"✓";color:var(--mint);font-weight:800;margin-right:7px}
 /* lineup: equal size, even spacing, subtle center lift, grounded floor */
@@ -362,7 +363,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
 .fsa-band h2,.fsa-band h3{color:#fff}
 .fsa-band .eyebrow{color:#5FD3CB}
 .fsa-band p,.fsa-band li{color:#C5D2E0}
-.fsa-band .hbtns{justify-content:flex-start;margin-top:8px}
+.fsa-band .hbtns{justify-content:flex-start;margin-top:var(--hero-cta-gap)}
 .fsa-band .fsa-card{max-width:860px}
 .statrow{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 0}
 .statrow div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -451,6 +452,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .sec{padding:80px 0}
 }
 @media (max-width:600px){
+ :root{--hero-stack:14px;--hero-cta-gap:26px}
  .wrap{padding:0 18px}
  .hero{min-height:0;padding-top:10px;padding-bottom:76px}.hero .lead{font-size:.95rem;line-height:1.45;margin-bottom:12px}
  .checks{gap:6px 12px;font-size:.8rem;margin-top:8px}
@@ -776,8 +778,9 @@ main[id],main [id]{scroll-margin-top:calc(var(--header-h) + 20px)}
 
 /* Home redesign */
 main.hm .hm-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(700px 420px at 12% 0%,rgba(95,211,203,.35),transparent 55%),radial-gradient(900px 520px at 90% 20%,rgba(18,163,154,.45),transparent 60%),linear-gradient(165deg,#0E1A2B 0%,#0C3B44 55%,#0E6A64 100%);padding:78px 0 92px}
-main.hm .hm-hero h1{font:900 clamp(2.7rem,6.2vw,5.2rem)/.98 Montserrat,sans-serif;letter-spacing:-.045em;margin:10px 0 16px;max-width:12ch}
-main.hm .hm-hero .lead{max-width:36rem;color:#E4F4F2;font-size:1.15rem}
+main.hm .hm-hero .eyebrow{margin-bottom:var(--hero-stack)}
+main.hm .hm-hero h1{font:900 clamp(2.7rem,6.2vw,5.2rem)/.98 Montserrat,sans-serif;letter-spacing:-.045em;margin:0 0 var(--hero-stack);max-width:12ch}
+main.hm .hm-hero .lead{max-width:36rem;color:#E4F4F2;font-size:1.15rem;margin:0}
 main.hm .hm-split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.9fr);gap:48px;align-items:center}
 main.hm .hm-video{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.35);transform:perspective(1100px) rotateY(-7deg);border:2px solid transparent;background:linear-gradient(#0E1A2B,#0E1A2B) padding-box,linear-gradient(120deg,#5FD3CB,#12A39A,#1AA8C9) border-box}
 main.hm .yt-lite{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;background:#0E1A2B;cursor:pointer;color:#fff}
@@ -845,6 +848,8 @@ main.hm .hm-save{background:linear-gradient(180deg,#F3FFFD,#E3F7F5)}
 main.hm .hm-slider{background:#fff;border-radius:28px;padding:28px;max-width:640px;box-shadow:0 16px 40px rgba(18,163,154,.15)}
 main.hm .hm-slider input{width:100%;accent-color:#12A39A}
 main.hm .hm-slider strong{font:900 3rem Montserrat,sans-serif;color:#0E1A2B}
+main.hm .hm-slider > p:last-of-type{margin-bottom:0}
+main.hm .hm-slider > .btn{margin-top:var(--hero-cta-gap)}
 main.hm .hm-pkgs{background:#fff}
 main.hm .hm-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
 main.hm .hm-pkg{display:block;text-decoration:none;color:#0E1A2B;background:#fff;border-radius:24px;padding:22px 18px;border:2px solid #E2E7EC;transition:transform .25s,border-color .25s,box-shadow .25s}
@@ -1270,7 +1275,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <a class="hm-pkg" href="/packages#growth-bundle"><b>Growth Bundle</b><div class="pr">$1,699<small>/mo</small></div><p>Your website and online presence, together, for less.</p></a>
    <a class="hm-pkg" href="/packages#full-workforce"><b>Full Workforce</b><div class="pr">$2,499<small>/mo</small></div><p>All seven AI agents. Optional $500 website setup.</p></a>
   </div>
-  <div class="hbtns" style="justify-content:center;margin-top:26px"><a class="btn btn-teal" href="/packages">See packages</a><a class="btn btn-navy" href="/products">See all products</a></div>
+  <div class="hbtns" style="justify-content:center"><a class="btn btn-teal" href="/packages">See packages</a><a class="btn btn-navy" href="/products">See all products</a></div>
  </div>
 </section>
 
@@ -1305,7 +1310,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <details><summary><h3>Does any package promise a ranking?</h3></summary><p>No. No package, Maps option, or SEO/AEO tier promises a ranking, a map position, or a mention in an AI answer.</p></details>
   <details><summary><h3>How is the agency different from the packages?</h3></summary><p>The four packages are sets of tools and agents you can run yourself, work on with our team, or have us run. The agency plan is our team running the marketing for an agency fee.</p></details>
   <details><summary><h3>How do I get started?</h3></summary><p>Book a demo, or get a free Snapshot Report. Call (945) 307-4221 or email info@amplifiedagents.ai.</p></details>
-  <p style="margin-top:16px"><a class="btn btn-navy" href="/faq">See all questions</a></p>
+  <p><a class="btn btn-navy" href="/faq">See all questions</a></p>
  </div>
 </section>
 
