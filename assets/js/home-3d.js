@@ -4,6 +4,7 @@
  * Three.js r170 is vendored at /assets/js/vendor/three.module.min.js (MIT).
  */
 (function () {
+  hideVendorCredit();
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobileQuery = window.matchMedia("(max-width: 900px)");
   var root = document.getElementById("hm-scene");
@@ -333,6 +334,31 @@
     }, false);
 
     resize();
+  }
+
+  function hideVendorCredit() {
+    function sweep(root) {
+      if (!root || !root.querySelectorAll) return;
+      root.querySelectorAll("a, span, p, div").forEach(function (el) {
+        var text = "";
+        for (var i = 0; i < el.childNodes.length; i++) {
+          if (el.childNodes[i].nodeType === 3) text += el.childNodes[i].nodeValue;
+        }
+        if (/amplify\s*edge/i.test(text)) el.style.display = "none";
+      });
+    }
+    function pass() {
+      sweep(document);
+      document.querySelectorAll("iframe").forEach(function (frame) {
+        try { sweep(frame.contentDocument); } catch (err) {}
+      });
+    }
+    pass();
+    var ticks = 0;
+    var timer = setInterval(function () {
+      pass();
+      if (++ticks > 20) clearInterval(timer);
+    }, 500);
   }
 
   function bootPops(mainEl, reduced) {
