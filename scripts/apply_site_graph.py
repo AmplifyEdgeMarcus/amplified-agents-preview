@@ -793,7 +793,7 @@ def home_graph(html: str, catalog: dict) -> dict:
             "url": ORIGIN,
             "description": desc,
             "email": "info@amplifiedagents.ai",
-            "telephone": "+1-469-215-9582",
+            "telephone": "+1-945-307-4221",
             "logo": {
                 "@type": "ImageObject",
                 "url": ORIGIN + "/assets/logo/lockup-wide-on-white.png",
