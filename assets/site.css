@@ -268,17 +268,22 @@ section{position:relative}
 .cluster img{width:clamp(70px,7vw,108px);height:auto;margin:0 -10px;filter:drop-shadow(0 14px 20px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite;animation-delay:calc(var(--i) * -.7s);-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .cluster img:nth-child(odd){margin-bottom:24px}
 /* footer */
-footer.site{background:var(--deep);color:#9FB0C3;padding:64px 0 28px;font-size:.92rem}
-.fgrid{display:grid;grid-template-columns:1.3fr 1.2fr 1fr;gap:40px}
-footer h4,footer .fhead{color:#fff;font-size:.95rem;margin:0 0 14px;font-weight:800}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
-.fcontact{margin-top:18px!important;gap:10px!important}.fcontact a,.fcontact .floc{display:inline-flex;align-items:center;gap:10px;font-weight:600}.fcontact svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(18,163,154,.16);color:var(--mint);flex:none;transition:background .2s}.fcontact a:hover svg{background:rgba(18,163,154,.32)}
-.fsocial{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
-.fsocial a{display:inline-flex;color:#C5D2E0;line-height:0}
+footer.site{background:#0E1A2B;color:#D6DEE8;padding:36px 0 22px;font-size:.95rem}
+footer a{color:#fff;text-decoration:none}footer a:hover{color:#5FD3CB}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:28px 40px}
+.fbrand{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fbrand p{margin:0;max-width:28rem;color:#D6DEE8}
+.freach{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 18px}
+.freach>a{font-weight:700;white-space:nowrap}
+.fsocial{display:flex;align-items:center;gap:4px}
+.fsocial a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#fff}
 .fsocial a:hover{color:#12A39A}
 .fsocial svg{width:20px;height:20px;display:block}
-.sister{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);margin-top:44px;padding-top:22px}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+.flinks a{font-weight:600}
+.flegal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);color:#9FB0C3;font-size:.82rem}
+.flegal a{color:#9FB0C3;font-weight:600}
+.flegal a:hover{color:#5FD3CB}
 /* chat widget */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;width:66px;height:66px;border-radius:50%;border:0;padding:0;background:var(--teal);box-shadow:0 12px 30px rgba(14,26,43,.35),0 0 0 4px rgba(18,163,154,.25);cursor:pointer;overflow:visible;transition:transform .2s}
 .chat-fab:hover{transform:scale(1.07)}
@@ -407,7 +412,10 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .nav .dd .dd-menu b{color:#fff}.nav .dd .dd-menu span{color:#9FB0C3}.nav .dd .dd-menu img{width:30px;height:30px}
  .nav .dd .dd-menu .all{grid-column:1/-1}.nav .dd .dd-menu .all a{border-top-color:rgba(255,255,255,.1);color:var(--mint)}
  .steps,.pteaser{grid-template-columns:1fr}.steps::before{display:none}.where{grid-template-columns:1fr 1fr}
- .faqw,.ctag{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}
+ .faqw,.ctag{grid-template-columns:1fr}
+ .fbar{flex-direction:column;align-items:flex-start}
+ .freach{justify-content:flex-start}
+ .flinks a,.flegal a,.freach>a{display:inline-flex;align-items:center;min-height:44px}
  .agent{flex:0 1 calc(50% - 14px);min-width:0}.team{gap:44px 14px}
  .sec{padding:80px 0}
 }
@@ -430,7 +438,7 @@ footer a{color:#C5D2E0;text-decoration:none}footer a:hover{color:var(--mint)}
  .flip,.flip-back{font-size:.78rem;padding:9px 8px}
  .back{padding:16px 14px}.back li{font-size:.82rem;padding-left:18px}.back li::before{width:9px;height:9px}.back .mini{width:42px;height:42px}
  .tl{padding-left:26px}.tl-item{grid-template-columns:1fr;gap:6px;padding:12px 14px}.tl-item img{position:absolute;right:12px;top:12px;width:40px;height:40px}.tl-item::before{left:-22px}.tl-item p{padding-right:44px}
- .fgrid{grid-template-columns:1fr}
+ .flinks{gap:0 14px}
  .steps.four,.ctrlg,.start{grid-template-columns:1fr}.where{grid-template-columns:1fr 1fr;gap:10px}.wt{padding:14px}.wt p{font-size:.82rem}
  .chat-fab{width:58px;height:58px;right:14px;bottom:14px} /* lineup is at the top on mobile, so the fab is clear of faces */
 }
