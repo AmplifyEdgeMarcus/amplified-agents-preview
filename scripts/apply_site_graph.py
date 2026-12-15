@@ -802,7 +802,7 @@ def home_graph(html: str, catalog: dict) -> dict:
             "areaServed": country(),
             "knowsAbout": [
                 "AI agents for marketing",
-                "AI marketing for small businesses",
+                "AI marketing for businesses of any size",
                 "local SEO",
                 "Google Maps ranking",
                 "AI search visibility (AEO)",

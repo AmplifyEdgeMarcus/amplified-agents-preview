@@ -194,8 +194,8 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
         "The Growth Bundle is $1,699 a month and comes with those five agents, plus Campaigns Pro for email and SMS. "
         "Full Workforce is $2,499 a month: all 7 agents at their Premium level, Callie, Piper, Sunny, Reggie, Jeb, Magnus, and Wes, "
         "including Social AI Premium, plus everything in the other three. "
-        "One-time setup is $600 for Site Starter (we set up your tools, then it is DIY; $500 if you want help setting up your website), "
-        "$800 for Presence Power, $1,000 for the Growth Bundle, and $2,000 for Full Workforce. "
+        "One-time setup is $600 for Site Starter on its own. If our team builds the website instead, add $500, for a total setup fee of $1,100. "
+        "Setup is $800 for Presence Power, $1,000 for the Growth Bundle, and $2,000 for Full Workforce. "
         "Growth Bundle and Full Workforce can add a one-time $500 website setup, separate from their regular setup fee."
     )
     extras = (
@@ -525,7 +525,7 @@ def home_sections() -> None:
  <div class="faq reveal" style="--rd:120ms">
   <details><summary>Are the agents real people?</summary><p>No. They're AI tools, each set up for one job. Real marketers on our team can run them with you.</p></details>
   <details><summary>Can your team run our marketing?</summary><p>Yes. Run the tools yourself, work with our team, or have us run everything for you.</p></details>
-  <details><summary>How much do the packages cost?</summary><p>Site Starter is $899 a month plus a $600 setup. Presence Power is $1,199 a month plus an $800 setup. Growth Bundle is $1,699 a month plus a $1,000 setup. Full Workforce is $2,499 a month plus a $2,000 setup.</p></details>
+  <details><summary>How much do the packages cost?</summary><p>Site Starter is $899 a month plus a $600 setup for the package alone. If our team builds the website, add $500, for a total setup fee of $1,100. Presence Power is $1,199 a month plus an $800 setup. Growth Bundle is $1,699 a month plus a $1,000 setup. Full Workforce is $2,499 a month plus a $2,000 setup.</p></details>
   <details><summary>Will anything post without my OK?</summary><p>Not unless you want it to. Sunny can save posts as drafts. Reggie holds sensitive review replies. Magnus lists changes for your approval.</p></details>
   <details><summary>What happens when an agent doesn't know the answer?</summary><p>It says so instead of guessing, and your team can follow up.</p></details>
   <details><summary>How do I get started?</summary><p>Book a demo, or get a free Snapshot Report. Call (945) 307-4221 or email info@amplifiedagents.ai.</p></details>
