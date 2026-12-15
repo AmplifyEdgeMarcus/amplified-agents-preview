@@ -32,6 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="twitter:description" content="A full marketing agency: AI agents that work around the clock, plus a professional team that can plan, build, and run your marketing.">
 <!-- /social -->
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#0E1A2B"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
@@ -39,7 +40,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff;line-height:1.55;font-size:16px;overflow-x:hidden}
 img{max-width:100%;display:block}a{color:var(--teal-d)}
-h1,h2,h3,h4{font-family:Montserrat,Inter,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+@font-face{font-family:"Montserrat Fallback";src:local("Arial");size-adjust:107%;ascent-override:92%;descent-override:22%;line-gap-override:0%}
+h1,h2,h3,h4{font-family:Montserrat,"Montserrat Fallback",Inter,sans-serif;line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
 h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:800}h3{font-size:1.15rem;font-weight:800}
 p{margin:0 0 1em}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}.center{text-align:center}
 .eyebrow{display:inline-block;font:700 .78rem Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px}
@@ -834,11 +836,10 @@ main.hm .hm-tl li{cursor:pointer}
 main.hm .hm-tl li:focus{outline:none}
 main.hm .hm-tl li:focus-visible h3{text-decoration:underline;text-underline-offset:3px}
 main.hm .hm-actor{position:sticky;top:96px}
-main.hm .hm-actor-card{position:relative;border-radius:32px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 18px 22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:2px solid transparent;background-clip:padding-box;box-shadow:0 0 0 1px rgba(95,211,203,.35),0 24px 60px rgba(0,0,0,.28);overflow:hidden}
-main.hm .hm-actor-glow{position:absolute;left:8%;right:8%;top:8%;height:62%;border-radius:50%;background:radial-gradient(circle,var(--tint,#12A39A),transparent 68%);filter:blur(2px);opacity:.9}
-main.hm .hm-actor-img{position:relative;width:min(100%,260px);height:300px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 18px 24px rgba(0,0,0,.35));animation:hmBob 4.6s ease-in-out infinite}
-main.hm .hm-actor-card.is-in .hm-actor-img{animation:hmSlide .48s ease,hmBob 4.6s ease-in-out .48s infinite}
-main.hm .hm-job{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:#12A39A;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(18,163,154,.4);animation:hmBob 3.2s ease-in-out infinite}
+main.hm .hm-actor-card{position:relative;border-radius:32px;min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:24px 18px 22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(95,211,203,.35);overflow:hidden}
+main.hm .hm-actor-glow{position:absolute;left:8%;right:8%;top:8%;height:62%;border-radius:50%;background:radial-gradient(circle,var(--tint,#12A39A),transparent 68%);opacity:.9}
+main.hm .hm-actor-img{position:relative;width:min(100%,260px);height:300px;object-fit:contain;object-position:center bottom}
+main.hm .hm-job{position:absolute;right:18px;top:18px;width:46px;height:46px;border-radius:50%;background:#12A39A;color:#fff;display:grid;place-items:center}
 main.hm .hm-job svg{width:22px;height:22px}
 main.hm .hm-actor-name{position:relative;margin-top:8px;font:800 1.35rem Montserrat,sans-serif}
 @keyframes hmBob{50%{transform:translateY(-10px) rotateY(-8deg) rotateX(4deg)}}
@@ -1117,9 +1118,11 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
 </script>
 <style>.yt-more{margin:10px 0 0;text-align:center;font:600 .92rem/1.4 Inter,system-ui,sans-serif}.yt-more a{color:#0C7F78}.saveband .yt-more a,.ahero .yt-more a{color:#5FD3CB}
 /* Homepage hero. Scoped to main.hm so other pages are unchanged. */
+main.hm .hm-hero .eyebrow{color:#5FD3CB;font:800 .95rem/1.2 Inter,sans-serif;letter-spacing:.12em}
 main.hm .hm-hero .hm-split{display:block}
-main.hm .hm-hero h1{max-width:18ch}
+main.hm .hm-hero h1{max-width:14ch}
 main.hm .hm-hero .hbtns{justify-content:flex-start}
+main.hm .hm-hero-portrait{display:none}
 main.hm .hm-rot{display:grid;margin:8px 0 32px}
 main.hm .hm-rot-hold,main.hm .hm-rot-live{grid-area:1/1;display:grid;grid-template-columns:116px minmax(0,1fr);align-items:center;gap:22px;min-width:0}
 main.hm .hm-rot-hold{visibility:hidden;user-select:none}
@@ -1128,11 +1131,23 @@ main.hm .hm-rot-face img{position:absolute;inset:0;width:100%;height:100%;object
 main.hm .hm-rot-face img.is-on{opacity:1}
 main.hm .hm-rot-copy{min-width:0;flex:1}
 main.hm .hm-rot-line,main.hm .hm-rot-role{margin:0}
-main.hm .hm-rot-line{font:800 clamp(1.65rem,3vw,2.55rem)/1.15 Montserrat,sans-serif;letter-spacing:-.03em;color:#fff}
+main.hm .hm-rot-line{font:800 clamp(1.65rem,3vw,2.55rem)/1.15 Montserrat,"Montserrat Fallback",sans-serif;letter-spacing:-.03em;color:#fff}
 main.hm .hm-rot-role{margin-top:8px;font:700 1rem/1.3 Inter,sans-serif;color:#5FD3CB}
 main.hm .hm-rot-text{display:block;transition:opacity .42s ease,transform .42s ease}
 main.hm .hm-rot-text.is-out{opacity:0;transform:translateY(-12px)}
 main.hm .hm-rot-text.is-prep{transition:none;opacity:0;transform:translateY(14px)}
+main.hm .hm-hero-portrait{position:relative;width:min(420px,100%);aspect-ratio:1;margin-inline:auto;border-radius:50%;background:#fff;border:4px solid #12A39A;box-shadow:0 0 0 16px rgba(18,163,154,.22),0 28px 70px rgba(14,26,43,.28);overflow:hidden}
+main.hm .hm-hero-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;opacity:0;transition:opacity .55s ease}
+main.hm .hm-hero-portrait img.is-on{opacity:1}
+main.hm .hm-proof{display:flex;flex-wrap:wrap;gap:12px 28px;margin:28px 0 0;padding:0;list-style:none;color:#fff;font:600 1rem/1.35 Inter,sans-serif}
+main.hm .hm-proof li{display:flex;align-items:center;gap:8px}
+main.hm .hm-proof li::before{content:"";width:20px;height:20px;flex:none;border-radius:50%;background:#12A39A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.4 2.4L12 5.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (min-width:901px){
+ main.hm .hm-hero .hm-split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,440px);gap:36px 48px;align-items:center}
+ main.hm .hm-hero-portrait{display:block}
+ main.hm .hm-rot-face{display:none}
+ main.hm .hm-rot-hold,main.hm .hm-rot-live{grid-template-columns:minmax(0,1fr)}
+}
 main.hm .hm-show{background:#fff;text-align:center}
 main.hm .hm-show h2{margin-bottom:36px}
 main.hm .hm-show .hm-video{max-width:880px;margin:0 auto;transform:none}
@@ -1156,16 +1171,15 @@ main.hm .snap form{margin-top:20px}
 main.hm .snap .go{margin-top:24px}
 main.hm .marq{background:#fff}
 @media (prefers-reduced-motion:no-preference){
- main.hm .marq{perspective:1200px}
- main.hm .marq .mrow{transform:rotateX(8deg);transform-origin:center center}
- main.hm .mp{transform-style:preserve-3d}
- main.hm .mp:hover{transform:translateY(-10px) rotateX(8deg) scale(1.05);box-shadow:0 16px 28px rgba(14,26,43,.14)}
- .js main.hm .hm-pop{opacity:0;transform:perspective(1000px) translate3d(0,42px,-40px) rotateX(8deg) scale(.94);transform-origin:center top;transition:opacity .65s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+ main.hm .mp:hover{transform:translateY(-6px)}
+ .js main.hm .hm-pop{opacity:0;transform:translate3d(0,16px,0);transition:opacity .35s var(--ease),transform .35s var(--ease);transition-delay:var(--d,0ms)}
  .js main.hm .hm-pop.is-in{opacity:1;transform:none}
- .js main.hm .hm-step.hm-pop.is-in:hover,.js main.hm .hm-pkg.hm-pop.is-in:hover,.js main.hm .hm-trust-row article.hm-pop.is-in:hover,.js main.hm .hm-chip.hm-pop.is-in:hover,.js main.hm .hm-slider.hm-pop.is-in:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-4deg) scale(1.02)}
+ .js main.hm .hm-step.hm-pop.is-in:hover,.js main.hm .hm-pkg.hm-pop.is-in:hover,.js main.hm .hm-trust-row article.hm-pop.is-in:hover,.js main.hm .hm-chip.hm-pop.is-in:hover,.js main.hm .hm-slider.hm-pop.is-in:hover{transform:translate3d(0,-6px,0)}
 }
 @media (max-width:900px){
- main.hm .hm-rot{margin:4px 0 26px}
+ main.hm .hm-hero-portrait{display:none}
+ main.hm .hm-proof{flex-direction:column;align-items:flex-start;gap:12px;margin-top:22px}
+ main.hm .hm-rot{margin:4px 0 26px;min-height:124px}
  main.hm .hm-rot-hold,main.hm .hm-rot-live{grid-template-columns:84px minmax(0,1fr);gap:14px}
  main.hm .hm-rot-face{width:84px;height:84px}
  main.hm .hm-show h2{margin-bottom:24px}
@@ -1181,7 +1195,26 @@ main.hm .marq{background:#fff}
 }
 @media (prefers-reduced-motion:reduce){
  main.hm .marq .mrow,main.hm .mp:hover,main.hm .hm-pop{transform:none}
- main.hm .hm-rot-text,main.hm .hm-rot-face img{transition:none}
+ main.hm .hm-rot-text,main.hm .hm-rot-face img,main.hm .hm-hero-portrait img{transition:none}
+}
+@media (hover:hover) and (pointer:fine){
+ html.aa-cursor-on,html.aa-cursor-on body{cursor:none}
+ html.aa-cursor-on a,html.aa-cursor-on button,html.aa-cursor-on summary,html.aa-cursor-on label,html.aa-cursor-on [role="button"],html.aa-cursor-on .yt-lite{cursor:pointer}
+ html.aa-cursor-on input,html.aa-cursor-on textarea,html.aa-cursor-on select{cursor:text}
+}
+.aa-cursor{position:fixed;left:0;top:0;z-index:80;pointer-events:none;opacity:0}
+.aa-cursor.is-on{opacity:1}
+.aa-cursor.is-native,.aa-cursor.is-off{opacity:0}
+.aa-cursor-bot{position:fixed;left:0;top:0;width:36px;height:36px;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(14,26,43,.35))}
+.aa-cursor-bot svg{display:block;width:36px;height:36px}
+.aa-cursor-dot{position:fixed;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#12A39A;box-shadow:0 0 10px rgba(18,163,154,.85);pointer-events:none;opacity:0}
+.aa-cursor.is-idle .aa-cursor-dot{opacity:0 !important;transition:opacity .45s linear}
+@media (prefers-reduced-motion:reduce){
+ .aa-cursor-dot{display:none}
+}
+@media (pointer:coarse){
+ .aa-cursor{display:none}
+ html.aa-cursor-on,html.aa-cursor-on body{cursor:auto}
 }
 </style>
 </head>
@@ -1201,7 +1234,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main id="main" class="hm">
 <section class="hm-hero" id="top">
- <div class="wrap hm-split">
+ <div class="wrap">
+  <div class="hm-split">
   <div class="hm-copy">
    <span class="eyebrow">AI agents</span>
    <h1>Your marketing team never clocks out.</h1>
@@ -1227,6 +1261,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <p class="lead">Seven AI agents, plus a team with over 25 years of marketing expertise. They answer, follow up, post, and keep you found. You stay in charge.</p>
    <div class="hbtns"><a class="btn btn-teal" href="https://bookmenow.info/book/laurawillis/45-minute" target="_blank" rel="noopener noreferrer">Book a demo</a><a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a></div>
   </div>
+  <div class="hm-hero-portrait" aria-hidden="true">
+   <img class="is-on" src="/assets/piper-256.webp" alt="" width="256" height="256">
+   <img src="/assets/piper-256.webp" alt="" width="256" height="256">
+  </div>
+  </div>
+  <ul class="hm-proof">
+   <li>Answers calls and chats 24/7</li>
+   <li>Replies to your reviews</li>
+   <li>Posts to your social pages</li>
+  </ul>
  </div>
 </section>
 

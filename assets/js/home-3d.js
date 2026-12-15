@@ -12,6 +12,7 @@
 
   if (main) bootPops(main, reduce);
   bootRotator(reduce);
+  bootCursor(reduce);
 
   if (!root) return;
   if (reduce || !webglOk()) return;
@@ -377,8 +378,11 @@
     var texts = root.querySelectorAll(".hm-rot-live .hm-rot-text");
     var line = texts[0];
     var role = texts[1];
-    var imgs = root.querySelectorAll(".hm-rot-live .hm-rot-face img");
-    if (!line || !role || imgs.length < 2) return;
+    var faces = [
+      root.querySelectorAll(".hm-rot-live .hm-rot-face img"),
+      document.querySelectorAll(".hm-hero-portrait img")
+    ];
+    if (!line || !role || faces[0].length < 2) return;
     var index = 0;
     var slot = 0;
     var timer = 0;
@@ -390,11 +394,14 @@
     function paint(item) {
       line.textContent = item.line;
       role.textContent = item.role;
-      var next = imgs[slot ^ 1];
-      var prev = imgs[slot];
-      next.src = item.src;
-      next.classList.add("is-on");
-      prev.classList.remove("is-on");
+      faces.forEach(function (pair) {
+        if (pair.length < 2) return;
+        var next = pair[slot ^ 1];
+        var prev = pair[slot];
+        next.src = item.src;
+        next.classList.add("is-on");
+        prev.classList.remove("is-on");
+      });
       slot ^= 1;
     }
     function show(item, animate) {
@@ -437,7 +444,96 @@
     });
     root.addEventListener("pointerenter", stop);
     root.addEventListener("pointerleave", start);
+    var stage = document.querySelector(".hm-hero-portrait");
+    if (stage) {
+      stage.addEventListener("pointerenter", stop);
+      stage.addEventListener("pointerleave", start);
+    }
     start();
+  }
+
+  function bootCursor(reduced) {
+    var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!fine) return;
+    var count = reduced ? 0 : 10;
+    var root = document.createElement("div");
+    root.className = "aa-cursor";
+    root.setAttribute("aria-hidden", "true");
+    var dots = [];
+    for (var i = 0; i < count; i++) {
+      var dot = document.createElement("span");
+      dot.className = "aa-cursor-dot";
+      root.appendChild(dot);
+      dots.push({ el: dot, x: 0, y: 0 });
+    }
+    var bot = document.createElement("div");
+    bot.className = "aa-cursor-bot";
+    bot.innerHTML = '<svg viewBox="0 50 400 300" aria-hidden="true"><rect x="12" y="170" width="40" height="80" rx="20" fill="#12A39A"/><rect x="348" y="170" width="40" height="80" rx="20" fill="#12A39A"/><rect x="36" y="64" width="328" height="268" rx="124" fill="#fff" stroke="#0E1A2B" stroke-width="12"/><rect x="68" y="100" width="264" height="196" rx="90" fill="#0E1A2B"/><rect x="92" y="124" width="216" height="148" rx="74" fill="none" stroke="#12A39A" stroke-width="10"/><circle cx="156" cy="186" r="28" fill="#12A39A" opacity=".55"/><circle cx="244" cy="186" r="28" fill="#12A39A" opacity=".55"/><circle cx="156" cy="186" r="14" fill="#fff"/><circle cx="244" cy="186" r="14" fill="#fff"/><path d="M170 226 Q200 254 230 226" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>';
+    root.appendChild(bot);
+    document.body.appendChild(root);
+    document.documentElement.classList.add("aa-cursor-on");
+
+    var mx = 0;
+    var my = 0;
+    var bx = 0;
+    var by = 0;
+    var ready = false;
+    var lastMove = 0;
+    var raf = 0;
+    var interactive = "a, button, input, textarea, select, summary, label, iframe, [role='button']";
+
+    function place(el, x, y, scale) {
+      el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)" + (scale ? " scale(" + scale + ")" : "");
+    }
+
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      var ease = reduced ? 1 : 0.32;
+      bx += (mx - bx) * ease;
+      by += (my - by) * ease;
+      place(bot, bx, by);
+      if (!dots.length) return;
+      var prevX = bx;
+      var prevY = by;
+      var idle = now - lastMove > 1000;
+      root.classList.toggle("is-idle", idle);
+      if (idle) return;
+      for (var i = 0; i < dots.length; i++) {
+        var dot = dots[i];
+        var pull = 0.2;
+        dot.x += (prevX - dot.x) * pull;
+        dot.y += (prevY - dot.y) * pull;
+        var scale = 1 - i / (dots.length + 1);
+        place(dot.el, dot.x, dot.y, scale);
+        dot.el.style.opacity = String((1 - i / dots.length) * 0.72);
+        prevX = dot.x;
+        prevY = dot.y;
+      }
+    }
+
+    function onMove(e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      mx = e.clientX;
+      my = e.clientY;
+      lastMove = performance.now();
+      if (!ready) {
+        ready = true;
+        bx = mx;
+        by = my;
+        dots.forEach(function (dot) { dot.x = mx; dot.y = my; });
+      }
+      root.classList.add("is-on");
+      root.classList.remove("is-off", "is-idle");
+      var node = e.target && e.target.closest ? e.target.closest(interactive) : null;
+      root.classList.toggle("is-native", !!node);
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () {
+      root.classList.add("is-off");
+      root.classList.remove("is-on");
+    });
   }
 
   function bootPops(mainEl, reduced) {
@@ -455,7 +551,7 @@
         return el.classList && el.classList.contains("hm-pop");
       });
       list.forEach(function (el, index) {
-        if (list.length > 1) el.style.setProperty("--d", (index * 80) + "ms");
+        if (list.length > 1) el.style.setProperty("--d", (index * 40) + "ms");
       });
     });
     function show(el) { el.classList.add("is-in"); }
@@ -465,14 +561,14 @@
         show(entry.target);
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
     nodes.forEach(function (el) { io.observe(el); });
     function sweep() {
       var vh = window.innerHeight || 1;
       nodes.forEach(function (el) {
         if (el.classList.contains("is-in")) return;
         var rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.9 && rect.bottom > 0) show(el);
+        if (rect.top < vh * 1.25 && rect.bottom > 0) show(el);
       });
     }
     requestAnimationFrame(sweep);
