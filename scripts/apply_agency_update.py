@@ -126,7 +126,7 @@ META = {
 
 # id, title, iso duration, upload date, who label, who href
 TEAM = [
-    ("jCa2G5Ujong", "Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing", "PT1M24S", "2026-12-12", None, None),
+    ("qZgYIdU3WSE", "Meet Your AI Marketing Team: 7 AI Agents That Run Your Marketing", "PT1M24S", "2026-12-15", None, None),
     ("u8N2tU2qtsM", "A Day in the Life of Your AI Team: 7 AI Agents Working for a Local Business", "PT2M8S", "2026-12-12", None, None),
     ("_pgCuUKyEvg", "How Callie, the AI Chat Receptionist, Works", "PT51S", "2026-12-12", "Callie, Chat Receptionist", "/agents/callie-chat-receptionist"),
     ("Eeb_vVVHxAM", "How Piper, the Voice Receptionist, Answers Calls and Books Appointments", "PT1M9S", "2026-12-12", "Piper, Voice Receptionist", "/agents/piper-voice-receptionist"),
