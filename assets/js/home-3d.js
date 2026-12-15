@@ -11,7 +11,7 @@
   var main = document.querySelector("main.hm");
 
   if (main) bootPops(main, reduce);
-  bootFeed(reduce);
+  bootRotator(reduce);
 
   if (!root) return;
   if (reduce || !webglOk()) return;
@@ -362,51 +362,82 @@
     }, 500);
   }
 
-  function bootFeed(reduced) {
-    var feed = document.getElementById("hm-feed");
-    if (!feed) return;
-    var cards = [].slice.call(feed.querySelectorAll(".hm-feed-card"));
-    if (!cards.length || reduced) return;
-    feed.classList.add("is-run");
-    var cursor = 0;
-    var shown = [];
+  function bootRotator(reduced) {
+    var root = document.getElementById("hm-rot");
+    if (!root) return;
+    var items = [
+      { line: "Piper just answered a\u00A0call", role: "Voice Receptionist", src: "/assets/piper-256.webp" },
+      { line: "Reggie just replied to a\u00A0review", role: "Reputation", src: "/assets/reggie-256.webp" },
+      { line: "Sunny just posted to Facebook", role: "Social and content", src: "/assets/sunny-256.webp" },
+      { line: "Callie just answered a\u00A0chat", role: "Chat Receptionist", src: "/assets/chat-256.webp" },
+      { line: "Jeb just followed\u00A0up", role: "Sales follow-up", src: "/assets/jeb-256.webp" },
+      { line: "Magnus just checked how you show\u00A0up", role: "Search and AI answers", src: "/assets/magnus-256.webp" },
+      { line: "Wes just updated a\u00A0page", role: "Websites and reports", src: "/assets/wes-256.webp" }
+    ];
+    var texts = root.querySelectorAll(".hm-rot-live .hm-rot-text");
+    var line = texts[0];
+    var role = texts[1];
+    var imgs = root.querySelectorAll(".hm-rot-live .hm-rot-face img");
+    if (!line || !role || imgs.length < 2) return;
+    var index = 0;
+    var slot = 0;
     var timer = 0;
-    function paint(entering) {
-      cards.forEach(function (card) {
-        card.classList.remove("is-on", "is-front", "is-enter");
-      });
-      shown.forEach(function (card, slot) {
-        card.classList.add("is-on");
-        card.classList.toggle("is-front", slot === 0);
-        card.style.setProperty("--slot", String(slot));
-      });
-      if (entering) {
-        entering.classList.remove("is-enter");
-        void entering.offsetWidth;
-        entering.classList.add("is-enter");
+    var busy = false;
+    items.forEach(function (item) {
+      var preload = new Image();
+      preload.src = item.src;
+    });
+    function paint(item) {
+      line.textContent = item.line;
+      role.textContent = item.role;
+      var next = imgs[slot ^ 1];
+      var prev = imgs[slot];
+      next.src = item.src;
+      next.classList.add("is-on");
+      prev.classList.remove("is-on");
+      slot ^= 1;
+    }
+    function show(item, animate) {
+      if (!animate) {
+        paint(item);
+        return;
       }
+      busy = true;
+      line.classList.add("is-out");
+      role.classList.add("is-out");
+      window.setTimeout(function () {
+        line.classList.remove("is-out");
+        role.classList.remove("is-out");
+        line.classList.add("is-prep");
+        role.classList.add("is-prep");
+        paint(item);
+        void line.offsetWidth;
+        line.classList.remove("is-prep");
+        role.classList.remove("is-prep");
+        busy = false;
+      }, 400);
     }
     function step() {
-      var card = cards[cursor % cards.length];
-      cursor += 1;
-      shown = [card].concat(shown.filter(function (item) { return item !== card; })).slice(0, 3);
-      paint(card);
+      if (busy || document.hidden) return;
+      index = (index + 1) % items.length;
+      show(items[index], true);
     }
     function start() {
-      if (!timer) timer = setInterval(step, 2200);
+      if (timer || reduced || document.hidden) return;
+      timer = window.setInterval(step, 3200);
     }
     function stop() {
-      clearInterval(timer);
+      window.clearInterval(timer);
       timer = 0;
     }
-    step();
-    start();
-    feed.addEventListener("pointerenter", stop);
-    feed.addEventListener("pointerleave", start);
+    if (reduced) return;
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) stop();
       else start();
     });
+    root.addEventListener("pointerenter", stop);
+    root.addEventListener("pointerleave", start);
+    start();
   }
 
   function bootPops(mainEl, reduced) {
