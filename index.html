@@ -1120,27 +1120,29 @@ main.hm .center .lead,main.hm .center .hbtns{margin-left:auto;margin-right:auto}
 @media (min-width:901px){
  main.hm .hm-split{grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);grid-template-areas:"copy scene" "video scene";align-items:center;gap:28px 48px}
  main.hm .hm-copy{grid-area:copy}
- main.hm .hm-stage3d{grid-area:scene;align-self:center}
+ main.hm .hm-feed{grid-area:scene;align-self:center}
  main.hm .hm-video-wrap{grid-area:video;max-width:420px}
 }
 main.hm .hm-watch{margin:22px 0 8px;font:700 .78rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5FD3CB}
 main.hm .hm-hero .hm-video{margin-top:0}
-main.hm .hm-stage3d{position:relative;width:100%;max-width:560px;aspect-ratio:1;margin-inline:auto;border-radius:32px;overflow:hidden;background:#0E1A2B;box-shadow:0 30px 70px rgba(0,0,0,.35),inset 0 0 0 1px rgba(95,211,203,.4)}
-main.hm .hm-stage3d-still,main.hm .hm-stage3d-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-main.hm .hm-stage3d-still{object-fit:cover}
-main.hm .hm-stage3d-canvas{opacity:0;pointer-events:none}
-main.hm .hm-stage3d.is-live .hm-stage3d-canvas{opacity:1;transition:opacity .45s linear}
-main.hm .hm-stage3d.is-live .hm-stage3d-still{visibility:hidden}
-main.hm .hm-stage3d-name{position:absolute;left:0;right:0;bottom:0;z-index:3;margin:0;padding:28px 16px 14px;background:linear-gradient(transparent,rgba(8,16,24,.78));text-align:center;color:#fff;font:700 .95rem Inter,sans-serif}
-main.hm .hm-dash-slot{position:absolute;left:50%;top:46%;z-index:2;width:min(230px,52%);transform:translate(-50%,-50%) translate3d(calc(var(--mx,0) * 12px),calc(var(--my,0) * 8px),0);pointer-events:none}
-main.hm .hm-dash{background:rgba(14,26,43,.9);border:1px solid rgba(95,211,203,.7);border-radius:18px;padding:14px 16px 12px;color:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35),0 0 32px rgba(18,163,154,.28)}
-main.hm .hm-dash b{display:block;color:#5FD3CB;font:800 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-main.hm .hm-dash span{display:block;font:700 1rem Montserrat,sans-serif;margin:4px 0 8px}
-main.hm .hm-dash ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-main.hm .hm-dash li{font-size:.8rem;color:#E7F6F4}
-main.hm .hm-dash li::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#12A39A}
-main.hm .hm-orbit-labels{position:absolute;inset:0;z-index:2;pointer-events:none}
-main.hm .hm-orbit-labels span{position:absolute;left:0;top:0;color:#fff;font:700 .8rem Inter,sans-serif;text-shadow:0 2px 8px #0E1A2B;white-space:nowrap}
+main.hm .hm-feed{width:100%;max-width:460px;margin-inline:auto;background:#fff;color:#0E1A2B;border-radius:28px;padding:22px 20px 18px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
+main.hm .hm-feed-label{margin:0 0 14px;font:800 .72rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0C7F78}
+main.hm .hm-feed-stack{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+main.hm .hm-feed-card{display:flex;align-items:center;gap:12px;margin:0;padding:10px 12px;background:#fff;border:1px solid #E2E7EC;border-radius:18px;box-shadow:0 8px 20px rgba(14,26,43,.06)}
+main.hm .hm-feed-card:nth-child(n+4){display:none}
+main.hm .hm-feed-card img{width:52px;height:52px;flex:none;border-radius:50%;object-fit:contain;object-position:center;background:#E7F6F4;border:2px solid #12A39A}
+main.hm .hm-feed-copy{min-width:0;font-size:.95rem;line-height:1.35;color:#0E1A2B}
+main.hm .hm-feed-copy b{display:block;font:800 .95rem Montserrat,sans-serif}
+main.hm .hm-feed-mark{margin-left:auto;flex:none;font:700 .75rem Inter,sans-serif;color:#0C7F78;white-space:nowrap}
+main.hm .hm-feed-mark .now{display:none}
+main.hm .hm-feed-card.is-front .hm-feed-mark .now{display:inline}
+main.hm .hm-feed-card.is-front .hm-feed-mark .done{display:none}
+main.hm .hm-feed-mark .done::before{content:"";display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px;border-radius:50%;background:#12A39A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.4 2.4L12 5.2' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.js main.hm .hm-feed.is-run .hm-feed-stack{position:relative;display:block;height:292px}
+.js main.hm .hm-feed.is-run .hm-feed-card{display:none;position:absolute;left:0;right:0;top:0;transform:translateY(calc(var(--slot,0) * 96px));z-index:calc(8 - var(--slot,0));transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.js main.hm .hm-feed.is-run .hm-feed-card.is-on{display:flex}
+.js main.hm .hm-feed.is-run .hm-feed-card.is-enter{animation:hmFeedIn .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes hmFeedIn{from{opacity:0;transform:translateY(calc(var(--slot,0) * 96px)) translateX(36px)}}
 main.hm .hm-close .hm-email{color:#D5E8E6;margin:14px 0 0}
 main.hm .hm-close .hm-email a{color:#5FD3CB;font-weight:700}
 /* CTA air: 36px under the paragraph on desktop, more in the hero. */
@@ -1164,8 +1166,7 @@ main.hm .marq{background:#fff}
 @media (prefers-reduced-motion:no-preference){
  main.hm .hm-split{perspective:1400px}
  main.hm .hm-copy{transform:translate3d(calc(var(--mx,0) * -12px),calc(var(--my,0) * -8px + var(--sy,0) * -0.04px),0)}
- main.hm .hm-stage3d{transform:translate3d(0,calc(var(--sy,0) * 0.025px),0)}
- main.hm .hm-dash{animation:hmDash 5.5s ease-in-out infinite}
+ main.hm .hm-feed{transform:translate3d(0,calc(var(--sy,0) * 0.02px),0)}
  main.hm .marq{perspective:1200px}
  main.hm .marq .mrow{transform:rotateX(8deg);transform-origin:center center}
  main.hm .mp{transform-style:preserve-3d}
@@ -1174,9 +1175,8 @@ main.hm .marq{background:#fff}
  .js main.hm .hm-pop.is-in{opacity:1;transform:none}
  .js main.hm .hm-step.hm-pop.is-in:hover,.js main.hm .hm-pkg.hm-pop.is-in:hover,.js main.hm .hm-trust-row article.hm-pop.is-in:hover,.js main.hm .hm-chip.hm-pop.is-in:hover,.js main.hm .hm-slider.hm-pop.is-in:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-4deg) scale(1.02)}
 }
-@keyframes hmDash{50%{transform:translateY(-8px)}}
 @media (max-width:900px){
- main.hm .hm-stage3d{aspect-ratio:4/3;max-width:none}
+ main.hm .hm-feed{max-width:none}
  main.hm .hm-video-wrap{max-width:none}
  main.hm .lead + .hbtns,
  main.hm .lead + .hm-chips,
@@ -1189,8 +1189,10 @@ main.hm .marq{background:#fff}
  main.hm .snap .go{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){
- main.hm .hm-copy,main.hm .hm-stage3d,main.hm .marq .mrow,main.hm .mp:hover,main.hm .hm-pop{transform:none}
- main.hm .hm-dash{animation:none}
+ main.hm .hm-copy,main.hm .hm-feed,main.hm .marq .mrow,main.hm .mp:hover,main.hm .hm-pop{transform:none}
+ main.hm .hm-feed-card,main.hm .hm-feed-card:nth-child(n+4){display:flex;position:relative;transform:none;animation:none}
+ .js main.hm .hm-feed.is-run .hm-feed-stack{height:auto;display:grid;gap:10px}
+ .js main.hm .hm-feed.is-run .hm-feed-card{position:relative;top:auto}
 }
 </style>
 </head>
@@ -1217,17 +1219,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
    <p class="lead">Seven AI agents, plus a team with over 25 years of marketing expertise. They answer, follow up, post, and keep you found. You stay in charge.</p>
    <div class="hbtns"><a class="btn btn-teal" href="https://bookmenow.info/book/laurawillis/45-minute" target="_blank" rel="noopener noreferrer">Book a demo</a><a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a></div>
   </div>
-  <div class="hm-stage3d" id="hm-scene">
-   <img class="hm-stage3d-still" src="/assets/3d/hero-network.webp" alt="Seven AI agents connected in one network: Callie, Piper, Sunny, Reggie, Jeb, Magnus, and Wes." width="1000" height="1000" decoding="async" fetchpriority="high">
-   <canvas class="hm-stage3d-canvas" aria-hidden="true"></canvas>
-   <div class="hm-dash-slot" aria-hidden="true">
-    <div class="hm-dash">
-     <b>Today</b>
-     <span>Seven jobs.<br>One team.</span>
-     <ul><li>Phone</li><li>Chat</li><li>Reviews</li><li>Posts</li></ul>
-    </div>
-   </div>
-   <p class="hm-stage3d-name" id="hm-scene-name" aria-hidden="true">Seven AI agents. One team.</p>
+  <div class="hm-feed" id="hm-feed">
+   <p class="hm-feed-label">Working now</p>
+   <ol class="hm-feed-stack">
+    <li class="hm-feed-card"><img src="/assets/piper-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Piper</b> answered a call</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/chat-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Callie</b> booked a demo from chat</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/reggie-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Reggie</b> replied to a 5-star review</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/sunny-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Sunny</b> posted to Facebook</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/wes-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Wes</b> updated your website</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/magnus-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Magnus</b> sent your monthly report</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+    <li class="hm-feed-card"><img src="/assets/jeb-256.webp" alt="" width="256" height="256"><span class="hm-feed-copy"><b>Jeb</b> updated the CRM</span><span class="hm-feed-mark"><span class="now">just now</span><span class="done">done</span></span></li>
+   </ol>
   </div>
   <div class="hm-video-wrap">
    <p class="hm-watch">Watch the team</p>

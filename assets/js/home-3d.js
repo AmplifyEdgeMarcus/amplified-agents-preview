@@ -11,6 +11,7 @@
   var main = document.querySelector("main.hm");
 
   if (main) bootPops(main, reduce);
+  bootFeed(reduce);
 
   if (!root) return;
   if (reduce || !webglOk()) return;
@@ -359,6 +360,53 @@
       pass();
       if (++ticks > 20) clearInterval(timer);
     }, 500);
+  }
+
+  function bootFeed(reduced) {
+    var feed = document.getElementById("hm-feed");
+    if (!feed) return;
+    var cards = [].slice.call(feed.querySelectorAll(".hm-feed-card"));
+    if (!cards.length || reduced) return;
+    feed.classList.add("is-run");
+    var cursor = 0;
+    var shown = [];
+    var timer = 0;
+    function paint(entering) {
+      cards.forEach(function (card) {
+        card.classList.remove("is-on", "is-front", "is-enter");
+      });
+      shown.forEach(function (card, slot) {
+        card.classList.add("is-on");
+        card.classList.toggle("is-front", slot === 0);
+        card.style.setProperty("--slot", String(slot));
+      });
+      if (entering) {
+        entering.classList.remove("is-enter");
+        void entering.offsetWidth;
+        entering.classList.add("is-enter");
+      }
+    }
+    function step() {
+      var card = cards[cursor % cards.length];
+      cursor += 1;
+      shown = [card].concat(shown.filter(function (item) { return item !== card; })).slice(0, 3);
+      paint(card);
+    }
+    function start() {
+      if (!timer) timer = setInterval(step, 2200);
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = 0;
+    }
+    step();
+    start();
+    feed.addEventListener("pointerenter", stop);
+    feed.addEventListener("pointerleave", start);
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
   }
 
   function bootPops(mainEl, reduced) {
