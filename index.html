@@ -1215,10 +1215,19 @@ main.hm .marq{background:#fff}
 .aa-cursor.is-native,.aa-cursor.is-off{opacity:0}
 .aa-cursor-bot{position:fixed;left:0;top:0;width:36px;height:44px;pointer-events:none}
 .aa-cursor-bot svg{display:block;width:36px;height:44px}
+.aa-cursor-bot .aac-ring,.aa-cursor-bot .aac-core,.aa-cursor-bot .aac-glow{transform-box:fill-box;transform-origin:center}
+.aa-cursor-bot .aac-ring{animation:aacSpin 6s linear infinite}
+.aa-cursor-bot .aac-ring-rev{animation-direction:reverse;animation-duration:4.2s}
+.aa-cursor-bot .aac-core{animation:aacPulse 1.6s ease-in-out infinite}
+.aa-cursor-bot .aac-glow{animation:aacPulse 1.6s ease-in-out infinite}
+.aa-cursor.is-hot .aac-core,.aa-cursor.is-hot .aac-glow{opacity:1}
+@keyframes aacSpin{to{transform:rotate(360deg)}}
+@keyframes aacPulse{0%,100%{opacity:.62}50%{opacity:1}}
 .aa-cursor-dot{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#5FD3CB;box-shadow:0 0 8px #12A39A,0 0 2px #fff;pointer-events:none;opacity:0}
 .aa-cursor.is-idle .aa-cursor-dot{opacity:0 !important;transition:opacity .45s linear}
 @media (prefers-reduced-motion:reduce){
  .aa-cursor-dot{display:none}
+ .aa-cursor-bot .aac-ring,.aa-cursor-bot .aac-core,.aa-cursor-bot .aac-glow{animation:none}
 }
 @media (pointer:coarse){
  .aa-cursor{display:none}
