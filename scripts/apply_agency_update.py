@@ -225,7 +225,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
                 ),
                 (
                     "Can I buy one product on its own?",
-                    "Yes. The packages page lists each product on its own. Some have a listed price. The rest say Ask for pricing. Call (469) 215-9582 or email info@amplifiedagents.ai and we will tell you the price.",
+                    "Yes. The packages page lists each product on its own. Some have a listed price. The rest say Ask for pricing. Call (945) 307-4221 or email info@amplifiedagents.ai and we will tell you the price.",
                 ),
                 (
                     "Does any package promise a ranking?",
@@ -311,7 +311,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
                 ),
                 (
                     "How much does the Done-For-You Website cost?",
-                    "A single price is not listed. It shows as Ask for pricing. Call (469) 215-9582 or email info@amplifiedagents.ai and tell us you want the Done-For-You Website.",
+                    "A single price is not listed. It shows as Ask for pricing. Call (945) 307-4221 or email info@amplifiedagents.ai and tell us you want the Done-For-You Website.",
                 ),
                 (
                     "Is the Done-For-You Website included in a package?",
@@ -325,7 +325,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
             [
                 (
                     "How do I get started?",
-                    "Start with a free Snapshot Report, or book a demo. You can also call (469) 215-9582 or email info@amplifiedagents.ai.",
+                    "Start with a free Snapshot Report, or book a demo. You can also call (945) 307-4221 or email info@amplifiedagents.ai.",
                 ),
                 (
                     "What's in the Snapshot Report?",
@@ -337,7 +337,7 @@ def faq_sections() -> list[tuple[str, str, list[tuple[str, str]]]]:
                 ),
                 (
                     "How do I contact you?",
-                    "Call (469) 215-9582 or email info@amplifiedagents.ai. Every page also has a Book a demo link.",
+                    "Call (945) 307-4221 or email info@amplifiedagents.ai. Every page also has a Book a demo link.",
                 ),
             ],
         ),
@@ -528,7 +528,7 @@ def home_sections() -> None:
   <details><summary>How much do the packages cost?</summary><p>Site Starter is $899 a month plus a $600 setup. Presence Power is $1,199 a month plus an $800 setup. Growth Bundle is $1,699 a month plus a $1,000 setup. Full Workforce is $2,499 a month plus a $2,000 setup.</p></details>
   <details><summary>Will anything post without my OK?</summary><p>Not unless you want it to. Sunny can save posts as drafts. Reggie holds sensitive review replies. Magnus lists changes for your approval.</p></details>
   <details><summary>What happens when an agent doesn't know the answer?</summary><p>It says so instead of guessing, and your team can follow up.</p></details>
-  <details><summary>How do I get started?</summary><p>Book a demo, or get a free Snapshot Report. Call (469) 215-9582 or email info@amplifiedagents.ai.</p></details>
+  <details><summary>How do I get started?</summary><p>Book a demo, or get a free Snapshot Report. Call (945) 307-4221 or email info@amplifiedagents.ai.</p></details>
  </div>
  <p class="reveal" style="margin-top:22px"><a class="btn btn-navy" href="/faq">See all FAQs <span class="arr">→</span></a></p>
 </div></section>"""
@@ -692,7 +692,7 @@ def write_dfy() -> None:
  <div class="shead reveal"><span class="eyebrow">Price</span><h2>Ask for pricing</h2></div>
  <p>A single price is not listed on this page. It is not included in the four packages.</p>
  <p class="prod-ask">Ask for pricing</p>
- <p>Call <a href="tel:+14692159582">(469) 215-9582</a> or email <a href="mailto:info@amplifiedagents.ai?subject=Done-For-You%20Website">info@amplifiedagents.ai</a>.</p>
+ <p>Call <a href="tel:+19453074221">(945) 307-4221</a> or email <a href="mailto:info@amplifiedagents.ai?subject=Done-For-You%20Website">info@amplifiedagents.ai</a>.</p>
 </div></section>
 <section class="sec cta" id="start"><div class="wrap">
  <div class="reveal">
@@ -753,7 +753,7 @@ def faq_html() -> str:
   <p class="lead">Call, email, or book a demo. A real person on our team will answer.</p>
   <div class="hbtns">
    <a class="btn btn-teal" href="/#contact">Book a call <span class="arr">→</span></a>
-   <a class="btn btn-ghost" href="tel:+14692159582">Call (469) 215-9582</a>
+   <a class="btn btn-ghost" href="tel:+19453074221">Call (945) 307-4221</a>
   </div>
   <p class="cta-alt">Email <a href="mailto:info@amplifiedagents.ai">info@amplifiedagents.ai</a></p>
  </div>
