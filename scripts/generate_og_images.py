@@ -34,6 +34,7 @@ PAGES = [
     ("home", "", ["Your marketing team", "never clocks out"]),
     ("packages", "PACKAGES", ["Four ways to work", "with your AI team"]),
     ("products", "PRODUCTS", ["AI agents and", "marketing products"]),
+    ("marketing-agency", "AGENCY", ["Full-service", "marketing agency"]),
     ("maps-ranking", "PRODUCT", ["Rank faster on", "Google Maps"]),
     ("videos", "", ["See your AI team", "in action"]),
     ("citation-builder", "PRODUCT", ["Citation Builder"]),
@@ -74,6 +75,8 @@ PAGES = [
 SLUG_FOR_HTML = {
     "index.html": "home",
     "packages.html": "packages",
+    "products.html": "products",
+    "marketing-agency.html": "marketing-agency",
     "maps-ranking.html": "maps-ranking",
     "videos.html": "videos",
     "citation-builder.html": "citation-builder",
