@@ -33,6 +33,7 @@ MINT = (95, 211, 203, 255)
 PAGES = [
     ("home", "", ["Your marketing team", "never clocks out"]),
     ("packages", "PACKAGES", ["Four ways to work", "with your AI team"]),
+    ("products", "PRODUCTS", ["AI agents and", "marketing products"]),
     ("maps-ranking", "PRODUCT", ["Rank faster on", "Google Maps"]),
     ("videos", "", ["See your AI team", "in action"]),
     ("citation-builder", "PRODUCT", ["Citation Builder"]),
