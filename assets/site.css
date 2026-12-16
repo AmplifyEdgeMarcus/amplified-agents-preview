@@ -1153,3 +1153,24 @@ section.sec#products{border-top:1px solid rgba(14,26,43,.08)}
 #packages.sec{padding-top:56px}
 .pt-video{scroll-margin-top:calc(var(--header-h) + 16px)}
 @media (prefers-reduced-motion:reduce){.pkg-panel{transition:none}}
+
+/* Mobile: no sideways scrolling or panning (time savings calculator fix) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:900px){
+ /* grid columns may shrink below their content, so the input card and results panel always fit the screen */
+ .calc,.calc.ts-calc{grid-template-columns:minmax(0,1fr)}
+ .calc-in,.calc-out{min-width:0;max-width:100%}
+ .calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .calc-tile{min-width:0}
+ .calc-tile b{overflow-wrap:anywhere}
+ .calc-ctx,.calc-note,.calc-how{overflow-wrap:break-word}
+ .calc-out .btn{white-space:normal;text-align:center;max-width:100%;padding-left:14px;padding-right:14px}
+ /* safety net: body overflow-x:hidden stays as the fallback; clip does not create a scroll box, so the sticky header keeps working */
+ body{overflow-x:hidden}
+ @supports (overflow-x:clip){html,body{overflow-x:clip}}
+}
+@media (max-width:420px){.calc-tiles{grid-template-columns:minmax(0,1fr)}}
+/* iOS Safari zooms in when a form field under 16px gets focus, which leaves the page pannable. Keep every field at 16px on phones and tablets */
+@media (max-width:900px),(hover:none) and (pointer:coarse){
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+}
