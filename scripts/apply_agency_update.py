@@ -146,7 +146,7 @@ PRODUCTS = [
     ("TRYScQ8GZp8", "Connect Your CRM, Train Your AI Agents, See Your ROI", "PT1M22S", "2026-12-12", "Self-Updating CRM", "/products/self-updating-crm"),
 ]
 EXPLAIN = [
-    ("Kym9oOzmIIM", "How Much Time and Money Can AI Agents Save You? (Whiteboard)", "PT2M1S", "2026-12-12", None, None),
+    ("vq607DHLhAs", "How Much Time and Money Can AI Agents Save You? (Whiteboard)", "PT2M1S", "2026-12-16", None, None),
     ("uCEqcHB5MVI", 'What "AI-Native" Really Means for Your Small Business', "PT1M5S", "2026-12-12", None, None),
     ("9lSGnjWHZ8E", "Done-for-You Marketing: One AI Team, One Dashboard, One Bill", "PT1M30S", "2026-12-12", None, None),
 ]
