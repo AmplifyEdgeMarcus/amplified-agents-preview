@@ -5,6 +5,9 @@
 # domain). www.amplifiedagents.ai already 301s to that apex in domain settings,
 # so there is no host redirect here. CNAME stays for GitHub Pages.
 #
+# Repo owner (amplifiedagents org) and Netlify team were checked after the
+# Dec 16, 2026 GitHub and Netlify renames; links and deploys still work.
+#
 # Indexing is on. /thank-you keeps a noindex meta and is omitted from
 # sitemap.xml. robots.txt allows crawling and points at the sitemap.
 
