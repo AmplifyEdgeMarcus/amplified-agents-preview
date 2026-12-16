@@ -8,6 +8,9 @@
  function closeMenu(){n.classList.remove('open');btn.setAttribute('aria-expanded','false');collapse();if(hdr)hdr.classList.remove('mnav-open')}
  /* Contact moves into the Call / Book row on phones */
  m.querySelectorAll(':scope > li:not(.dd)').forEach(function(li){var a=li.querySelector(':scope > a');if(a&&/#contact$/.test(a.getAttribute('href')||''))li.classList.add('mnav-hide')});
+ /* Client Login link joins the mobile menu */
+ var lg=n.querySelector('.hdr-login');
+ if(lg){var lli=document.createElement('li');lli.className='mnav-login';var la=lg.cloneNode(true);la.className='';lli.appendChild(la);m.appendChild(lli)}
  var ph=n.querySelector('.hdr-phone'),bk=n.querySelector('.hdr-cta');
  if(ph||bk){var li=document.createElement('li');li.className='mnav-cta';
   if(ph){var c=document.createElement('a');c.className='mnav-call';c.href=ph.getAttribute('href');var num=ph.textContent.trim();if(num)c.setAttribute('aria-label','Call '+num);var ic=ph.querySelector('svg');if(ic)c.appendChild(ic.cloneNode(true));c.appendChild(document.createTextNode('Call'));li.appendChild(c)}
