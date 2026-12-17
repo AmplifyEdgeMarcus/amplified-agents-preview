@@ -1154,7 +1154,7 @@ main.hm .hm-panel li{position:relative;margin:0 0 6px;padding-left:13px;color:#f
 main.hm .hm-panel li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%;background:#5FD3CB}
 main.hm .hm-panel a{color:#5FD3CB;font:700 .78rem/1.2 Inter,sans-serif;text-decoration:none}
 main.hm .hm-panel a:hover{text-decoration:underline;text-underline-offset:2px}
-main.hm .hm-mobile-detail{display:none}
+main.hm .hm-mobile-detail,main.hm .hm-pills{display:none}
 main.hm .hm-agent[data-agent="callie"] .hm-visual{background:radial-gradient(90% 64% at 50% 16%,rgba(95,211,203,.55),transparent 60%),linear-gradient(180deg,#0C4A4A 0%,#0E1A2B 56%,#07141c 100%)}
 main.hm .hm-agent[data-agent="piper"] .hm-visual{background:radial-gradient(90% 64% at 50% 18%,rgba(18,163,154,.5),transparent 62%),linear-gradient(180deg,#0C3B44 0%,#0E1A2B 54%,#07141c 100%)}
 main.hm .hm-agent[data-agent="sunny"] .hm-visual{background:radial-gradient(90% 64% at 50% 14%,rgba(95,211,203,.4),transparent 58%),linear-gradient(180deg,#0C7F78 0%,#0E1A2B 52%,#0A1320 100%)}
@@ -1164,18 +1164,24 @@ main.hm .hm-agent[data-agent="magnus"] .hm-visual{background:radial-gradient(90%
 main.hm .hm-agent[data-agent="wes"] .hm-visual{background:radial-gradient(90% 64% at 50% 14%,rgba(95,211,203,.32),transparent 58%),linear-gradient(180deg,#12343a 0%,#0E1A2B 50%,#0A1320 100%)}
 @media (max-width:859px){
  main.hm .hm-hero{display:block;padding:16px 0 128px}
- main.hm .hm-hero .wrap{display:flex;flex-direction:column;padding-left:20px;padding-right:20px}
- main.hm .hm-strip{order:-2;height:312px;gap:6px;width:calc(100% + 40px);margin:4px -20px 0;padding:0 10px;box-sizing:border-box}
- main.hm .hm-agent{flex:0 0 32px;border-radius:14px}
- main.hm .hm-agent.is-open{flex:1 1 auto;border-radius:18px}
- main.hm .hm-agent:not(.is-open) .hm-name,main.hm .hm-agent:not(.is-open) .hm-role{opacity:0}
+ main.hm .hm-hero .wrap{display:flex;flex-direction:column;padding-left:20px;padding-right:20px;overflow-x:clip}
+ main.hm .hm-strip{order:-3;display:flex;align-items:stretch;height:348px;gap:12px;width:calc(100% + 40px);max-width:100vw;margin:6px -20px 0;padding:6px 20px 10px;padding-right:max(20px,calc(20vw - 20px));box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:20px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
+ main.hm .hm-strip::-webkit-scrollbar{display:none;height:0}
+ main.hm .hm-strip .hm-agent,main.hm .hm-strip .hm-agent.is-open{flex:0 0 80vw;width:80vw;max-width:80vw;min-width:0;height:auto;border-radius:22px;scroll-snap-align:start}
+ main.hm .hm-strip .hm-agent.is-open{box-shadow:inset 0 0 0 2px #5FD3CB,0 10px 28px rgba(18,163,154,.35)}
+ main.hm .hm-agent:not(.is-open) .hm-name,main.hm .hm-agent:not(.is-open) .hm-role{opacity:1}
  main.hm .hm-hero-top{display:block;padding:0}
  main.hm .hm-hero h1{font-size:clamp(2.2rem,9.4vw,2.85rem);line-height:.92}
- main.hm .hm-hit{padding:16px 14px 12px}
- main.hm .hm-name{font-size:1rem;letter-spacing:.04em}
- main.hm .hm-role{max-width:12rem;font-size:.84rem;line-height:1.25}
+ main.hm .hm-hit{padding:18px 16px 14px}
+ main.hm .hm-name{font-size:1.05rem;letter-spacing:.05em}
+ main.hm .hm-role{max-width:16rem;margin-top:6px;font-size:.9rem;line-height:1.25;opacity:1;transform:none}
  main.hm .hm-panel{display:none}
- main.hm .hm-mobile-detail{order:-1;display:block;margin:20px 0 28px;padding:18px 18px 16px;border-radius:16px;background:rgba(7,20,28,.55);border:1px solid rgba(95,211,203,.28)}
+ main.hm .hm-pills{order:-2;display:flex;gap:8px;width:100%;min-width:0;margin:18px 0 0;padding:2px 0 4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ main.hm .hm-pills::-webkit-scrollbar{display:none;height:0}
+ main.hm .hm-pills button{flex:0 0 auto;border:1px solid rgba(95,211,203,.4);background:transparent;color:#E4F4F2;border-radius:999px;padding:9px 14px;font:700 .92rem/1 Inter,sans-serif;cursor:pointer}
+ main.hm .hm-pills button.is-on{background:#12A39A;border-color:#12A39A;color:#fff}
+ main.hm .hm-pills button:focus-visible{outline:3px solid #5FD3CB;outline-offset:2px}
+ main.hm .hm-mobile-detail{order:-1;display:block;margin:16px 0 28px;padding:18px 18px 16px;border-radius:16px;background:rgba(7,20,28,.55);border:1px solid rgba(95,211,203,.28)}
  main.hm .hm-mobile-detail ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
  main.hm .hm-mobile-detail li{position:relative;margin:0;padding-left:18px;color:#fff;font:500 1rem/1.4 Inter,sans-serif}
  main.hm .hm-mobile-detail li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#5FD3CB}
@@ -1336,6 +1342,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <a href="/agents/wes-website-report-builder">See Wes</a>
     </div>
    </article>
+  </div>
+  <div class="hm-pills" id="hm-pills" role="tablist" aria-label="Choose an AI agent">
+   <button type="button" role="tab" id="hm-tab-callie" aria-selected="true" aria-controls="hm-panel-callie" data-agent="callie">Callie</button>
+   <button type="button" role="tab" id="hm-tab-piper" aria-selected="false" aria-controls="hm-panel-piper" data-agent="piper">Piper</button>
+   <button type="button" role="tab" id="hm-tab-sunny" aria-selected="false" aria-controls="hm-panel-sunny" data-agent="sunny">Sunny</button>
+   <button type="button" role="tab" id="hm-tab-reggie" aria-selected="false" aria-controls="hm-panel-reggie" data-agent="reggie">Reggie</button>
+   <button type="button" role="tab" id="hm-tab-jeb" aria-selected="false" aria-controls="hm-panel-jeb" data-agent="jeb">Jeb</button>
+   <button type="button" role="tab" id="hm-tab-magnus" aria-selected="false" aria-controls="hm-panel-magnus" data-agent="magnus">Magnus</button>
+   <button type="button" role="tab" id="hm-tab-wes" aria-selected="false" aria-controls="hm-panel-wes" data-agent="wes">Wes</button>
   </div>
   <div class="hm-mobile-detail" id="hm-mobile-detail" aria-live="polite">
    <ul>
@@ -1837,12 +1852,56 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
           link.textContent=fromLink.textContent.replace(/\s*→\s*$/,'')+' →';
         }
       }
+      var pills=document.getElementById('hm-pills');
+      if(pills){
+        pills.querySelectorAll('button').forEach(function(btn){
+          var on=btn.getAttribute('data-agent')===card.getAttribute('data-agent');
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-selected', on?'true':'false');
+          if(on && !wideQuery.matches){
+            var edge=btn.offsetLeft - pills.clientWidth/2 + btn.offsetWidth/2;
+            pills.scrollTo({left:Math.max(0, edge), behavior:'auto'});
+          }
+        });
+      }
+    }
+    function nearestCard(){
+      var box=strip.getBoundingClientRect();
+      var pad=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0;
+      var best=agents[0], dist=1e9;
+      agents.forEach(function(agent){
+        var d=Math.abs(agent.getBoundingClientRect().left - box.left - pad);
+        if(d<dist){ dist=d; best=agent; }
+      });
+      return best;
+    }
+    function scrollToCard(card){
+      if(wideQuery.matches) return;
+      var pad=parseFloat(getComputedStyle(strip).scrollPaddingLeft)||0;
+      var delta=card.getBoundingClientRect().left - strip.getBoundingClientRect().left - pad;
+      var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      strip.scrollTo({left:strip.scrollLeft+delta, behavior:reduceMotion?'auto':'smooth'});
+    }
+    var scrollLock=0;
+    function syncFromScroll(){
+      if(wideQuery.matches || scrollLock) return;
+      var card=nearestCard();
+      if(card && card!==picked){ picked=card; showAgent(card); }
     }
     showAgent(picked);
     agents.forEach(function(agent){
       var hit=agent.querySelector('.hm-hit');
       if(!hit) return;
-      hit.addEventListener('click', function(){ picked=agent; showAgent(agent); });
+      hit.addEventListener('click', function(){
+        picked=agent;
+        showAgent(agent);
+        if(!wideQuery.matches){
+          scrollLock++;
+          var token=scrollLock;
+          scrollToCard(agent);
+          window.setTimeout(function(){ if(scrollLock===token) scrollLock=0; }, 450);
+        }
+      });
       hit.addEventListener('focus', function(){ showAgent(agent); });
       hit.addEventListener('keydown', function(e){
         var key=e.key;
@@ -1853,6 +1912,12 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
         var next=agents[(i+dir+agents.length)%agents.length];
         picked=next;
         showAgent(next);
+        if(!wideQuery.matches){
+          scrollLock++;
+          var token=scrollLock;
+          scrollToCard(next);
+          window.setTimeout(function(){ if(scrollLock===token) scrollLock=0; }, 450);
+        }
         var nextHit=next.querySelector('.hm-hit');
         if(nextHit) nextHit.focus({preventScroll:true});
       });
@@ -1866,6 +1931,28 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
     strip.addEventListener('focusout', function(e){
       if(!strip.contains(e.relatedTarget)) showAgent(picked);
     });
+    var scrollTick=0;
+    strip.addEventListener('scroll', function(){
+      if(wideQuery.matches) return;
+      if(!scrollTick) scrollTick=requestAnimationFrame(function(){ scrollTick=0; syncFromScroll(); });
+    }, {passive:true});
+    strip.addEventListener('scrollend', function(){ scrollLock=0; syncFromScroll(); });
+    var pills=document.getElementById('hm-pills');
+    if(pills){
+      pills.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var card=strip.querySelector('.hm-agent[data-agent="'+btn.getAttribute('data-agent')+'"]');
+          if(!card) return;
+          picked=card;
+          showAgent(card);
+          scrollLock++;
+          var token=scrollLock;
+          scrollToCard(card);
+          window.setTimeout(function(){ if(scrollLock===token) scrollLock=0; }, 450);
+        });
+      });
+    }
+    wideQuery.addEventListener('change', function(){ if(!wideQuery.matches) syncFromScroll(); });
   }
   /* Keep the Callie chat panel from covering the agent cards. While the strip
      is on screen, shift the widget down so it sits just under the cards. */
