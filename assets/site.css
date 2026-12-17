@@ -312,7 +312,7 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:#5FD3CB}
 .nav .menu>li{flex:none}
 .nav .menu a,.nav .menu .dd-btn{white-space:nowrap}
 /* Videos and Blog sit in the same bar, so the desktop menu tightens before it overflows. */
-@media (min-width:901px) and (max-width:1360px){.nav{gap:12px}.nav .menu{gap:12px}.nav .menu>li>a,.nav .menu .dd-btn,.dd-btn{font-size:.84rem}.hdr-cta{padding-left:12px;padding-right:12px;font-size:.8rem}.brand .logo,.brand svg{height:46px;width:auto}}
+@media (min-width:901px) and (max-width:4000px){.nav{gap:12px}.nav .menu{gap:12px}.nav .menu>li>a,.nav .menu .dd-btn,.dd-btn{font-size:.84rem}.hdr-cta{padding-left:12px;padding-right:12px;font-size:.8rem}.brand .logo,.brand svg{height:46px;width:auto}}
 .hdr-cta{white-space:nowrap;flex-shrink:0}
 .hdr-phone{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 .92rem Inter,sans-serif;white-space:nowrap;flex-shrink:0}
 .hdr-phone svg{color:var(--mint);flex:none}
@@ -1174,3 +1174,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (max-width:900px),(hover:none) and (pointer:coarse){
  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
 }
+
+.pt-agency{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:12px 36px;align-items:center;margin:28px 0 8px;padding:32px 36px;position:relative}
+.pt-agency .tag{top:18px;right:18px}
+.pt-agency > div:last-child{padding-top:34px}
+.pt-agency .pr.pr-ask{font-size:1.65rem;line-height:1.15;margin:8px 0 10px}
+.pt-agency .pt-feats{margin:0 0 16px}
+.pt-agency .pt-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pteaser.p4 .pr.pr-ask{font-size:1.35rem;line-height:1.2;letter-spacing:-.02em}
+.pteaser.p4 .pt-acts{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+@media (max-width:800px){.pt-agency{grid-template-columns:1fr;padding:28px 22px}}
