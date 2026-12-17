@@ -1154,6 +1154,7 @@ main.hm .hm-panel li{position:relative;margin:0 0 6px;padding-left:13px;color:#f
 main.hm .hm-panel li::before{content:"";position:absolute;left:0;top:.45em;width:6px;height:6px;border-radius:50%;background:#5FD3CB}
 main.hm .hm-panel a{color:#5FD3CB;font:700 .78rem/1.2 Inter,sans-serif;text-decoration:none}
 main.hm .hm-panel a:hover{text-decoration:underline;text-underline-offset:2px}
+main.hm .hm-mobile-detail{display:none}
 main.hm .hm-agent[data-agent="callie"] .hm-visual{background:radial-gradient(90% 64% at 50% 16%,rgba(95,211,203,.55),transparent 60%),linear-gradient(180deg,#0C4A4A 0%,#0E1A2B 56%,#07141c 100%)}
 main.hm .hm-agent[data-agent="piper"] .hm-visual{background:radial-gradient(90% 64% at 50% 18%,rgba(18,163,154,.5),transparent 62%),linear-gradient(180deg,#0C3B44 0%,#0E1A2B 54%,#07141c 100%)}
 main.hm .hm-agent[data-agent="sunny"] .hm-visual{background:radial-gradient(90% 64% at 50% 14%,rgba(95,211,203,.4),transparent 58%),linear-gradient(180deg,#0C7F78 0%,#0E1A2B 52%,#0A1320 100%)}
@@ -1162,20 +1163,28 @@ main.hm .hm-agent[data-agent="jeb"] .hm-visual{background:radial-gradient(90% 64
 main.hm .hm-agent[data-agent="magnus"] .hm-visual{background:radial-gradient(90% 64% at 50% 18%,rgba(18,163,154,.4),transparent 62%),linear-gradient(180deg,#0C4A4A 0%,#0E1A2B 56%,#07141c 100%)}
 main.hm .hm-agent[data-agent="wes"] .hm-visual{background:radial-gradient(90% 64% at 50% 14%,rgba(95,211,203,.32),transparent 58%),linear-gradient(180deg,#12343a 0%,#0E1A2B 50%,#0A1320 100%)}
 @media (max-width:859px){
- main.hm .hm-hero{display:block;padding:10px 0 92px}
- main.hm .hm-hero .wrap{display:flex;flex-direction:column;padding-left:12px;padding-right:12px}
- main.hm .hm-strip{order:-1;height:268px;gap:5px;margin-bottom:16px}
- main.hm .hm-agent{flex:0 0 24px;border-radius:12px}
- main.hm .hm-agent.is-open{flex:1 1 auto}
+ main.hm .hm-hero{display:block;padding:16px 0 128px}
+ main.hm .hm-hero .wrap{display:flex;flex-direction:column;padding-left:20px;padding-right:20px}
+ main.hm .hm-strip{order:-2;height:312px;gap:6px;width:calc(100% + 40px);margin:4px -20px 0;padding:0 10px;box-sizing:border-box}
+ main.hm .hm-agent{flex:0 0 32px;border-radius:14px}
+ main.hm .hm-agent.is-open{flex:1 1 auto;border-radius:18px}
  main.hm .hm-agent:not(.is-open) .hm-name,main.hm .hm-agent:not(.is-open) .hm-role{opacity:0}
  main.hm .hm-hero-top{display:block;padding:0}
- main.hm .hm-hero h1{font-size:clamp(2.15rem,9vw,2.7rem)}
- main.hm .hm-hit{padding:12px 8px}
- main.hm .hm-role{font-size:.74rem}
- main.hm .hm-panel{left:8px;right:8px;bottom:8px;width:auto;padding:8px 9px 7px}
- main.hm .hm-panel li{margin-bottom:3px;font-size:.7rem;line-height:1.25}
- main.hm .hm-hero .lead{font-size:.98rem}
- main.hm .hm-proof{flex-direction:column;align-items:flex-start;gap:8px}
+ main.hm .hm-hero h1{font-size:clamp(2.2rem,9.4vw,2.85rem);line-height:.92}
+ main.hm .hm-hit{padding:16px 14px 12px}
+ main.hm .hm-name{font-size:1rem;letter-spacing:.04em}
+ main.hm .hm-role{max-width:12rem;font-size:.84rem;line-height:1.25}
+ main.hm .hm-panel{display:none}
+ main.hm .hm-mobile-detail{order:-1;display:block;margin:20px 0 28px;padding:18px 18px 16px;border-radius:16px;background:rgba(7,20,28,.55);border:1px solid rgba(95,211,203,.28)}
+ main.hm .hm-mobile-detail ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
+ main.hm .hm-mobile-detail li{position:relative;margin:0;padding-left:18px;color:#fff;font:500 1rem/1.4 Inter,sans-serif}
+ main.hm .hm-mobile-detail li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#5FD3CB}
+ main.hm .hm-mobile-detail a{color:#5FD3CB;font:700 1.02rem/1.3 Inter,sans-serif;text-decoration:none}
+ main.hm .hm-mobile-detail a:hover{text-decoration:underline;text-underline-offset:3px}
+ main.hm .hm-hero .lead{margin-top:18px;font-size:1.05rem;line-height:1.55}
+ main.hm .hm-hero .hbtns{flex-direction:column;align-items:stretch;gap:12px}
+ main.hm .hm-hero .hbtns .btn{width:100%;min-height:52px;padding:14px 22px}
+ main.hm .hm-proof{flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}
 }
 @media (min-width:860px) and (max-width:1100px){
  main.hm .hm-hit{padding:12px 8px}
@@ -1229,6 +1238,9 @@ main.hm .marq{background:#fff}
  main.hm .hm-slider .btn{margin-top:26px}
  main.hm .hm-hero .lead + .hbtns{margin-top:16px}
  main.hm .snap .go{margin-top:14px}
+}
+@media (max-width:859px){
+ main.hm .hm-hero .lead + .hbtns{margin-top:24px}
 }
 @media (prefers-reduced-motion:reduce){
  main.hm .marq .mrow,main.hm .mp:hover,main.hm .hm-pop{transform:none}
@@ -1324,6 +1336,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
      <a href="/agents/wes-website-report-builder">See Wes</a>
     </div>
    </article>
+  </div>
+  <div class="hm-mobile-detail" id="hm-mobile-detail" aria-live="polite">
+   <ul>
+    <li>Answers around the clock</li>
+    <li>Saves every lead</li>
+    <li>Books appointments</li>
+   </ul>
+   <a href="/agents/callie-chat-receptionist">See Callie →</a>
   </div>
  </div>
 </section>
@@ -1804,6 +1824,19 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
           else panel.setAttribute('inert','');
         }
       });
+      var bar=document.getElementById('hm-mobile-detail');
+      var source=card.querySelector('.hm-panel');
+      if(bar && source){
+        var list=bar.querySelector('ul');
+        var link=bar.querySelector('a');
+        var fromList=source.querySelector('ul');
+        var fromLink=source.querySelector('a');
+        if(list && fromList) list.innerHTML=fromList.innerHTML;
+        if(link && fromLink){
+          link.href=fromLink.getAttribute('href');
+          link.textContent=fromLink.textContent.replace(/\s*→\s*$/,'')+' →';
+        }
+      }
     }
     showAgent(picked);
     agents.forEach(function(agent){
@@ -1843,16 +1876,17 @@ window.openChat=function(){var id="43fea12b-f349-11f1-8ccc-3e7571a5db54";if(wind
     var applied=0;
     var match=(frame.style.transform||'').match(/translateY\(([-\d.]+)px\)/);
     if(match) applied=parseFloat(match[1])||0;
-    if(window.matchMedia('(max-width:859px)').matches){
-      if(applied) frame.style.transform='';
-      return;
-    }
-    var sr=band.getBoundingClientRect();
+    var mobile=window.matchMedia('(max-width:859px)').matches;
+    var anchor=mobile ? document.querySelector('.hm-hero') : band;
+    if(!anchor) return;
+    var sr=anchor.getBoundingClientRect();
     var fr=frame.getBoundingClientRect();
     var naturalTop=fr.top-applied;
     var naturalBottom=fr.bottom-applied;
-    var covers=sr.bottom>72 && fr.width>160 && naturalTop<sr.bottom-20 && fr.left<sr.right-24 && naturalBottom>sr.top+40;
-    var shift=covers ? Math.max(0, Math.round(sr.bottom-naturalTop+18)) : 0;
+    var covers=mobile
+      ? (sr.bottom>72 && fr.width>40 && naturalTop<sr.bottom-8 && naturalBottom>sr.top+20)
+      : (sr.bottom>72 && fr.width>160 && naturalTop<sr.bottom-20 && fr.left<sr.right-24 && naturalBottom>sr.top+40);
+    var shift=covers ? Math.max(0, Math.round(sr.bottom-naturalTop+(mobile?16:18))) : 0;
     if(Math.abs(shift-applied)>1) frame.style.transform=shift ? 'translateY('+shift+'px)' : '';
   }
   window.addEventListener('scroll', function(){ requestAnimationFrame(parkChat); }, {passive:true});
