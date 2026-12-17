@@ -34,6 +34,128 @@
 # Targets are the extensionless path of the page they already forwarded to,
 # so the address bar does not stop on a *.html URL.
 
+# Legacy host amplify-edge.com (and www). These rules run only when that
+# domain is attached to this site. Host conditions keep them off every
+# amplifiedagents.ai route. Specific paths come before the catch-all.
+# force is set so an existing file at the same path cannot shadow them.
+
+[[redirects]]
+  from = "/services"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/plumbing"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/hvac"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/roofing"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/electrical"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/pest-control"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/landscaping"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/industries"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/industries/*"
+  to = "https://amplifiedagents.ai/#services"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/contact"
+  to = "https://amplifiedagents.ai/#contact"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/audit"
+  to = "https://amplifiedagents.ai/#contact"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/free-audit"
+  to = "https://amplifiedagents.ai/#contact"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
+[[redirects]]
+  from = "/*"
+  to = "https://amplifiedagents.ai/"
+  status = 301
+  force = true
+
+  [redirects.conditions]
+    Host = ["amplify-edge.com", "www.amplify-edge.com"]
+
 [[redirects]]
   from = "/pricing"
   to = "/packages"
