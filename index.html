@@ -1163,33 +1163,34 @@ main.hm .hm-agent[data-agent="jeb"] .hm-visual{background:radial-gradient(90% 64
 main.hm .hm-agent[data-agent="magnus"] .hm-visual{background:radial-gradient(90% 64% at 50% 18%,rgba(18,163,154,.4),transparent 62%),linear-gradient(180deg,#0C4A4A 0%,#0E1A2B 56%,#07141c 100%)}
 main.hm .hm-agent[data-agent="wes"] .hm-visual{background:radial-gradient(90% 64% at 50% 14%,rgba(95,211,203,.32),transparent 58%),linear-gradient(180deg,#12343a 0%,#0E1A2B 50%,#0A1320 100%)}
 @media (max-width:859px){
- main.hm .hm-hero{display:block;padding:16px 0 128px}
+ main.hm .hm-hero{display:block;padding:8px 0 96px}
  main.hm .hm-hero .wrap{display:flex;flex-direction:column;padding-left:20px;padding-right:20px;overflow-x:clip}
- main.hm .hm-strip{order:-3;display:flex;align-items:stretch;height:348px;gap:12px;width:calc(100% + 40px);max-width:100vw;margin:6px -20px 0;padding:6px 20px 10px;padding-right:max(20px,calc(20vw - 20px));box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:20px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
+ main.hm .hm-strip{order:-3;display:flex;align-items:stretch;height:224px;gap:10px;width:calc(100% + 40px);max-width:100vw;margin:2px -20px 0;padding:2px 20px 6px;padding-right:max(20px,calc(28vw - 16px));box-sizing:border-box;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:20px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0}
  main.hm .hm-strip::-webkit-scrollbar{display:none;height:0}
- main.hm .hm-strip .hm-agent,main.hm .hm-strip .hm-agent.is-open{flex:0 0 80vw;width:80vw;max-width:80vw;min-width:0;height:auto;border-radius:22px;scroll-snap-align:start}
+ main.hm .hm-strip .hm-agent,main.hm .hm-strip .hm-agent.is-open{flex:0 0 72vw;width:72vw;max-width:72vw;min-width:0;height:auto;border-radius:18px;scroll-snap-align:start}
+ main.hm .hm-visual img{height:150%;bottom:-28%}
  main.hm .hm-strip .hm-agent.is-open{box-shadow:inset 0 0 0 2px #5FD3CB,0 10px 28px rgba(18,163,154,.35)}
  main.hm .hm-agent:not(.is-open) .hm-name,main.hm .hm-agent:not(.is-open) .hm-role{opacity:1}
  main.hm .hm-hero-top{display:block;padding:0}
- main.hm .hm-hero h1{font-size:clamp(2.2rem,9.4vw,2.85rem);line-height:.92}
- main.hm .hm-hit{padding:18px 16px 14px}
- main.hm .hm-name{font-size:1.05rem;letter-spacing:.05em}
- main.hm .hm-role{max-width:16rem;margin-top:6px;font-size:.9rem;line-height:1.25;opacity:1;transform:none}
+ main.hm .hm-hero h1{font-size:clamp(1.72rem,7.2vw,2.05rem);line-height:.92}
+ main.hm .hm-hit{padding:12px 12px 8px}
+ main.hm .hm-name{font-size:.92rem;letter-spacing:.04em}
+ main.hm .hm-role{max-width:14rem;margin-top:3px;font-size:.78rem;line-height:1.2;opacity:1;transform:none}
  main.hm .hm-panel{display:none}
- main.hm .hm-pills{order:-2;display:flex;gap:8px;width:100%;min-width:0;margin:18px 0 0;padding:2px 0 4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ main.hm .hm-pills{order:-2;display:flex;gap:6px;width:100%;min-width:0;margin:10px 0 0;padding:0 0 2px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
  main.hm .hm-pills::-webkit-scrollbar{display:none;height:0}
- main.hm .hm-pills button{flex:0 0 auto;border:1px solid rgba(95,211,203,.4);background:transparent;color:#E4F4F2;border-radius:999px;padding:9px 14px;font:700 .92rem/1 Inter,sans-serif;cursor:pointer}
+ main.hm .hm-pills button{flex:0 0 auto;border:1px solid rgba(95,211,203,.4);background:transparent;color:#E4F4F2;border-radius:999px;padding:6px 11px;font:700 .8rem/1 Inter,sans-serif;cursor:pointer}
  main.hm .hm-pills button.is-on{background:#12A39A;border-color:#12A39A;color:#fff}
  main.hm .hm-pills button:focus-visible{outline:3px solid #5FD3CB;outline-offset:2px}
- main.hm .hm-mobile-detail{order:-1;display:block;margin:16px 0 28px;padding:18px 18px 16px;border-radius:16px;background:rgba(7,20,28,.55);border:1px solid rgba(95,211,203,.28)}
- main.hm .hm-mobile-detail ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:10px}
- main.hm .hm-mobile-detail li{position:relative;margin:0;padding-left:18px;color:#fff;font:500 1rem/1.4 Inter,sans-serif}
+ main.hm .hm-mobile-detail{order:-1;display:block;margin:10px 0 12px;padding:10px 12px 10px;border-radius:14px;background:rgba(7,20,28,.55);border:1px solid rgba(95,211,203,.28)}
+ main.hm .hm-mobile-detail ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:3px}
+ main.hm .hm-mobile-detail li{position:relative;margin:0;padding-left:14px;color:#fff;font:500 .86rem/1.25 Inter,sans-serif}
  main.hm .hm-mobile-detail li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:#5FD3CB}
- main.hm .hm-mobile-detail a{color:#5FD3CB;font:700 1.02rem/1.3 Inter,sans-serif;text-decoration:none}
+ main.hm .hm-mobile-detail a{color:#5FD3CB;font:700 .86rem/1.25 Inter,sans-serif;text-decoration:none}
  main.hm .hm-mobile-detail a:hover{text-decoration:underline;text-underline-offset:3px}
- main.hm .hm-hero .lead{margin-top:18px;font-size:1.05rem;line-height:1.55}
- main.hm .hm-hero .hbtns{flex-direction:column;align-items:stretch;gap:12px}
- main.hm .hm-hero .hbtns .btn{width:100%;min-height:52px;padding:14px 22px}
+ main.hm .hm-hero .lead{margin-top:8px;font-size:.95rem;line-height:1.4}
+ main.hm .hm-hero .hbtns{flex-direction:column;align-items:stretch;gap:8px}
+ main.hm .hm-hero .hbtns .btn{width:100%;min-height:46px;padding:11px 18px}
  main.hm .hm-proof{flex-direction:column;align-items:flex-start;gap:14px;margin-top:22px}
 }
 @media (min-width:860px) and (max-width:1100px){
@@ -1246,7 +1247,7 @@ main.hm .marq{background:#fff}
  main.hm .snap .go{margin-top:14px}
 }
 @media (max-width:859px){
- main.hm .hm-hero .lead + .hbtns{margin-top:24px}
+ main.hm .hm-hero .lead + .hbtns{margin-top:10px}
 }
 @media (prefers-reduced-motion:reduce){
  main.hm .marq .mrow,main.hm .mp:hover,main.hm .hm-pop{transform:none}
