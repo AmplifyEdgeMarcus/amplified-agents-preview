@@ -284,9 +284,9 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:#5FD3CB}
 .flegal{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);color:#9FB0C3;font-size:.82rem}
 .flegal a{color:#9FB0C3;font-weight:600}
 .flegal a:hover{color:#5FD3CB}
-.fpowered{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 0 auto;color:#D6DEE8;font-size:.92rem;font-weight:600;line-height:1.2}
-.fpowered span{white-space:nowrap}
-.fpowered img{height:26px;width:auto;display:block}
+.fbrand .fpowered{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;max-width:none;margin:4px 0 0;color:#D6DEE8;font:600 .84rem/1.2 Inter,system-ui,sans-serif}
+.fbrand .fpowered img{height:26px;width:auto;max-width:none;flex:none}
+@media (max-width:600px){.fbrand .fpowered{gap:6px 10px}.fbrand .fpowered img{height:24px}}
 /* chat widget */
 .chat-fab{position:fixed;right:24px;bottom:24px;z-index:60;width:66px;height:66px;border-radius:50%;border:0;padding:0;background:var(--teal);box-shadow:0 12px 30px rgba(14,26,43,.35),0 0 0 4px rgba(18,163,154,.25);cursor:pointer;overflow:visible;transition:transform .2s}
 .chat-fab:hover{transform:scale(1.07)}
@@ -419,7 +419,6 @@ footer a{color:#fff;text-decoration:none}footer a:hover{color:#5FD3CB}
  .fbar{flex-direction:column;align-items:flex-start}
  .freach{justify-content:flex-start}
  .flinks a,.flegal a,.freach>a{display:inline-flex;align-items:center;min-height:44px}
- .fpowered{flex-basis:100%;margin:4px 0 0}
  .agent{flex:0 1 calc(50% - 14px);min-width:0}.team{gap:44px 14px}
  .sec{padding:80px 0}
 }
